@@ -65,6 +65,11 @@ Source: [../../research/2026-11-28-bandit-maker-ranking.md](../../research/2026-
 - [ ] After the ranker test: move to a 5% long-term holdout (change weights in the registry) — Daniel — todo
 - [x] Pitch chart `research/img/msprt_peeking.png` (simulated A/A peeking; show next to the real readout, labelled separately) — Daniel — done
 
+## Next (after the experimentation work)
+- [ ] Experiments console: list, detail with chart over time, start/stop + weights (registry to a Supabase table). Plan: build-plan §11 — Daniel — todo
+- [ ] Demo mode: per-viewer switch, example artists only in demo, no emails to examples. Plan: build-plan §12b — Daniel (server, seed) + Dylan (toggle, badge, banner) — todo
+- [ ] Exclude `is_example` makers from live suggestions (needed before any seeding) — Daniel — todo
+
 ## Open decisions (Daniel + Dylan, next sync)
 - [ ] Buyer accounts: email only vs login for both sides (see supabase/SCHEMA.md)
 - [ ] Contact after match: email intro vs anonymous in-app messaging

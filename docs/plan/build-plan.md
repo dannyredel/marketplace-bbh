@@ -205,6 +205,17 @@ Why mSPRT: in a simulated A/A test peeked every 5 visitors, a naive 5% test give
 
 OPE (IPS / doubly robust) of other rankers stays separate: it uses the LinTS slot propensities in the decision log, not the platform.
 
+Libraries checked for the always-valid readout (Sun ~02:00): no maintained JS library exists (npm only has 0.0.x / 0.1.x packages), so the live readout keeps the ~30-line mSPRT in `web/lib/server/stats.ts`, validated against the Python reference. In Python, `spotify-confidence` 4.1.0 (Spotify, Feb 2026) offers group sequential tests, and `savvi` 0.3.1 (anytime-valid, Oct 2024) offers multinomial/Bernoulli-process tests. Use them for offline readouts and cross-checks rather than extending our own code.
+
+**Next: the experiments console (frontend, proposed, not built).** `/admin/experiments` today is a read-only readout. The console version, next to the health dashboard (`/admin/health`, block 10), not inside it:
+
+| Piece | What the admin sees / does | Needs |
+|---|---|---|
+| List | All experiments: status chip, split, days running, exposed visitors per arm, primary status ("keep running" / "treatment better"), split-check flag | Today's readout code |
+| Detail | Per-arm table + **chart over time**: the difference with its always-valid interval narrowing as data comes in (the "peeking is safe" picture), guardrails, split check | Readout computed per day |
+| Controls | Start / stop (kill switch), change weights (e.g. 50/50 → 95/5 long-term holdout), with a reason, logged | Registry moves from code to a Supabase `experiments` table (code config stays as default); changing weights starts a new phase (new `startedAt`) |
+| Not now | Creating experiments in the UI (a new variant needs code anyway), layers, CUPED | |
+
 Pitch line: *"We built a small in-house experimentation platform: experiments are config, assignment is a deterministic hash, every exposure is logged, and readouts use always-valid inference with a sample-ratio check, so we can peek safely. Two experiments run on it today; the next one is a config row."*
 
 ### 12. "See it on your wall", the honest version
@@ -213,6 +224,14 @@ Realistic 3D room previews are **overkill and risk misleading buyers**. The usef
 - **Optional Gemini pass** to match lighting and shadow, with a visible label: "AI preview. Colours and lighting are approximate; size is to scale."
 - **Only for existing pieces whose makers opted in.** Do **not** generate "a painting in this artist's style" for commissions. That is the one thing that would upset artists and the jury.
 - Works for paintings and prints; for ceramics and furniture show dimensions next to a familiar object instead.
+
+### 12b. Demo mode (proposed Sun ~02:00, to do after the experimentation work)
+Example artists and real artists never share a page. A **per-viewer switch** decides which world you see:
+- **Real (default):** only real artists (`makers.is_example = false`) everywhere: browse, search, profiles, suggestions.
+- **Demo:** only example artists (`is_example = true`), with an "Example" badge and a banner "You're viewing demo data". Turned on by a link (`?demo=1`) or a button (footer / admin), stored in a cookie; a button turns it off again.
+- Requests to example artists **never send email**: the server records them and simulates a reply, so the full flow (brief → suggestions → request → accept) can be shown in the pitch video without bothering anyone.
+- Example artists are seeded synthetic profiles (no real names, photos we have the rights to), excluded from all numbers (as `is_example` already is).
+- Owners: Daniel = seed data, one server helper that scopes every maker query by mode, suggestion and request handling. Dylan = toggle, badge, banner, and using the helper on his pages. Brief for Dylan: `_inbox/2026-11-29-demo-mode-for-dylan.md`.
 
 ### 13. Admin & moderation
 - **MVP:** password-protected admin page: approve makers, see briefs, confirm top-3 suggestions, see requests waiting > 12 h and nudge, mark M2/M3 manually from replies.
