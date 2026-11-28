@@ -46,5 +46,6 @@ _inbox/           drop zone
 
 - **Contract between halves:** `supabase/SCHEMA.md` + `web/lib/shared/` types. If a field changes, the owner tells the other person first.
 - **Git:** branches `daniel/...` and `dylan/...`; merge to `main` at least every 2 h (at each sync). `main` auto-deploys.
+- **Merging (Vercel Hobby plan):** Vercel only deploys commits authored by Daniel. So **Dylan never merges to `main` himself** (no push to `main`, no merging his own PR). Dylan pushes a `dylan/...` branch and opens a PR; **Daniel merges it with "Create a merge commit"** (not squash, not rebase), so the commit on `main` is Daniel's and deploys. Dylan previews locally with `npm run dev` (Vercel preview links fail for his branches).
 - **Secrets:** only in `web/.env.local` (git-ignored) and Vercel env vars. Key names in `.env.example`.
 - **Personal data:** never commit real names, emails or phone numbers. `growth/crm/*.csv` is git-ignored.
