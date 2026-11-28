@@ -1,8 +1,10 @@
-# Context: art and design commission marketplace
+# Context: Mecenas, an art and design commission marketplace
 
 Date: 2026-11-28 · Owner: Dylan · Purpose: shared product context for writing the Google Stitch prompt and for building the site.
 
 ## 1. What we are building
+**Name: Mecenas** (Spanish for "patron", after Maecenas, the Roman patron of the arts). Buyers become patrons of the artists they commission. Based in Berlin.
+
 A two-sided marketplace where **consumers commission art and design pieces from artists**. Artists (suppliers) show a portfolio; consumers browse, search or brief what they want; the two agree a commission through the platform.
 
 | Side | Who | What they want |
