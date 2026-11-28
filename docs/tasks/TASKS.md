@@ -50,6 +50,9 @@ Source: [../../research/2026-11-28-bandit-maker-ranking.md](../../research/2026-
 - [x] ~~`ranker_log` columns on `requests`~~: not needed, `events.results_shown` carries policy, propensity, score, position and posterior_version — Daniel — done
 - [x] LinTS decision layer live behind `/api/briefs/suggest` (`web/lib/server/ranker.ts`; Gemini fit score as prior, maker effect learned from answered requests) — Daniel — done
 - [ ] Join `results_shown` to the brief/requests it led to (same `anon_id`, next `brief_sent`) and run `ope.py` on real logs Sunday morning — Daniel — todo
+- [ ] Hash holdout: ~15% of visitors get plain fit-order suggestions (arm `fit_holdout`), logged the same way — Daniel — doing
+- [ ] Always-valid A/B readouts (mSPRT, ~30 lines numpy) for voice vs text brief; dashboard tile "keep running / A / B" — Daniel — todo
+- [ ] Optional: check Gemini fit scores against real accepts (LLM-judge calibration) — Daniel — todo
 - [ ] Tell Dylan: suggestion order now varies between calls by design; response shape unchanged — Daniel — todo
 
 ## Open decisions (Daniel + Dylan, next sync)

@@ -7,3 +7,4 @@
 | 2026-11-28 | 2026-11-28-design-tooling.md | `design/TOOLING.md` |
 | 2026-11-28 | 2026-11-28-repo-structure.md | Executed (folders, READMEs, `.env.example`, `.gitignore`, `CLAUDE.md`); original kept here |
 | 2026-11-28 | 2026-11-28-bandit-maker-ranking.md | Newer version merged into `research/2026-11-28-bandit-maker-ranking.md` (adds §7 industry practice; image path fixed); pointer in `research/recsys.md`; modelling tasks in `docs/tasks/TASKS.md`; original kept here |
+| 2026-11-29 | 2026-11-28-industry-ideas-for-marketplace.md | `research/2026-11-28-industry-experimentation-ideas.md` (status note added); linked from `research/ab-testing.md` and `research/bandits.md`; tasks (holdout, mSPRT, LLM-judge check) in `docs/tasks/TASKS.md`; original kept here |
