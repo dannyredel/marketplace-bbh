@@ -176,6 +176,37 @@ Honest take on the original ideas:
 
 Pitch angle: *"We built the experimentation layer a marketplace needs on day one: every ranking decision is logged with its propensity, so from day one we can evaluate new rankers off-policy."* Logging propensities is a cheap, impressive detail for an Almedia jury.
 
+#### Proposal (Sun 00:10, Daniel): a thin in-house experimentation platform
+
+**Status: planned (Sun 00:45), not built yet; build items in `docs/tasks/TASKS.md`.** Instead of hard-coding each test, build a small experimentation platform (the shape of Spotify Confidence, Eppo or GrowthBook), so experiment A and B are its first two entries and any later test is a config row. Full reasoning and the peeking simulation are in [`research/2026-11-28-industry-experimentation-ideas.md`](../../research/2026-11-28-industry-experimentation-ideas.md).
+
+| Piece | What it does | How | Effort |
+|---|---|---|---|
+| 1. Registry | One row per experiment: key, unit (`visitor` or `brief`), variants + weights, primary metric, guardrails, status (draft / running / stopped), start time, mSPRT τ | Supabase table `experiments` (typed config file if short on time) | 30 min |
+| 2. Assignment | `getVariant(key, unitId)` = hash(salt + key + unitId) → variant. Deterministic and sticky; status "stopped" returns control (kill switch) | One server-side TS function | 30 min |
+| 3. Exposure logging | `exposure` event (experiment, variant, unit, time) when the user actually sees the variant, not at assignment | Events table (ClickHouse) | 30 min |
+| 4. Metrics | Metric = numerator event / denominator event per unit within a window | One parameterised SQL template | 1 h |
+| 5. Readout page | Per experiment: n and rate per variant, difference, **mSPRT always-valid interval** and status (keep running / B better / A better), guardrails, sample ratio mismatch check | TS function + one dashboard page | 1.5 h |
+
+Not this weekend: layers/namespaces, CUPED, a UI for creating experiments.
+
+**First two experiments:**
+
+| | A. Ranker | B. Voice vs text brief |
+|---|---|---|
+| Unit | Visitor (anon id; already how `gemini_only` is assigned) | Visitor (anon id) |
+| Control | `gemini_only`: top 3 by Gemini fit score after hard filters, deterministic, no learning | Text-only brief form |
+| Treatment | `lints`: fit-score prior + learned P(accept), posterior-sampled slate, capacity price, exposure floor; slot propensities logged | Voice-first brief (Gradium) with text fallback |
+| Primary DV | ≥1 suggested maker accepts a request within 48 h (1/0 per brief; pending at readout reported separately) | `brief_submitted` / `brief_started` |
+| Guardrails | Decline rate; makers over capacity | Drop-off at the voice step |
+| Split | Currently 15% holdout. With ~30 briefs that is ~5 control briefs, so 50/50 is better for this weekend's readout | 50/50 |
+
+Why mSPRT: in a simulated A/A test peeked every 5 visitors, a naive 5% test gives 21% false positives at 60 per arm and 38% at 500; mSPRT stays under 2%. At our n it will say "inconclusive", which is the honest readout. Keep simulated and real numbers on separate, labelled charts.
+
+OPE (IPS / doubly robust) of other rankers stays separate: it uses the LinTS slot propensities in the decision log, not the platform.
+
+Pitch line: *"We built a small in-house experimentation platform: experiments are config, assignment is a deterministic hash, every exposure is logged, and readouts use always-valid inference with a sample-ratio check, so we can peek safely. Two experiments run on it today; the next one is a config row."*
+
 ### 12. "See it on your wall", the honest version
 Realistic 3D room previews are **overkill and risk misleading buyers**. The useful version:
 - **MVP-stretch:** buyer uploads a photo of their wall, marks a known reference (an A4 sheet taped to the wall, or a door width), and we place an **existing piece** at its **true scale** with a deterministic 2D overlay (perspective handles). Scale is honest because it comes from real measurements.

@@ -55,6 +55,15 @@ Source: [../../research/2026-11-28-bandit-maker-ranking.md](../../research/2026-
 - [x] Hash holdout: ~15% of visitors get plain fit-order suggestions (arm `gemini_only`), logged the same way — Daniel — done
 - [ ] Tell Dylan: suggestion order now varies between calls by design; response shape unchanged — Daniel — todo
 
+## Experimentation platform (plan: build-plan.md "a thin in-house experimentation platform")
+- [ ] 1. Registry: `experiments` config (key, unit, variants + weights, primary metric, guardrails, status, start, mSPRT τ); typed config file first, Supabase table if time — Daniel — todo
+- [ ] 2. Assignment: `getVariant(key, unitId)` = hash(salt + key + unitId), sticky, "stopped" returns control; move the ranker holdout onto it (same salt, so the same visitors keep their arm) — Daniel — todo
+- [ ] 3. Exposure logging: `exposure` event when the variant is actually seen — Daniel — todo
+- [ ] 4. Metrics: one parameterised SQL template (numerator / denominator event per unit in a window) — Daniel — todo
+- [ ] 5. Readout page: n and rate per arm, difference, mSPRT always-valid interval + status, guardrails, sample-ratio check — Daniel — todo
+- [ ] Experiment B (voice vs text brief) as the second config row; needs the voice step from Dylan's brief form — Daniel + Dylan — todo
+- [ ] Pitch chart: simulated A/A peeking table next to the real readout, labelled separately — Daniel — todo
+
 ## Open decisions (Daniel + Dylan, next sync)
 - [ ] Buyer accounts: email only vs login for both sides (see supabase/SCHEMA.md)
 - [ ] Contact after match: email intro vs anonymous in-app messaging

@@ -7,4 +7,5 @@
 | 2026-11-28 | 2026-11-28-design-tooling.md | `design/TOOLING.md` |
 | 2026-11-28 | 2026-11-28-repo-structure.md | Executed (folders, READMEs, `.env.example`, `.gitignore`, `CLAUDE.md`); original kept here |
 | 2026-11-28 | 2026-11-28-bandit-maker-ranking.md | Newer version merged into `research/2026-11-28-bandit-maker-ranking.md` (adds §7 industry practice; image path fixed); pointer in `research/recsys.md`; modelling tasks in `docs/tasks/TASKS.md`; original kept here |
-| 2026-11-29 | 2026-11-28-industry-ideas-for-marketplace.md | **On hold** (Daniel still designing): processed by mistake, derived note and tasks removed; this is the earlier draft, the live version is back in `_inbox/` |
+| 2026-11-29 | 2026-11-28-industry-ideas-for-marketplace.md | Earlier draft (processed by mistake, then held); superseded by -v2 |
+| 2026-11-29 | 2026-11-28-industry-ideas-for-marketplace-v2.md | `research/2026-11-28-industry-experimentation-ideas.md` (status note added); platform plan committed in `docs/plan/build-plan.md`; platform build items + open split decision in `docs/tasks/TASKS.md`; linked from `research/ab-testing.md`, `research/bandits.md`; original kept here |
