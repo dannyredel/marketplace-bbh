@@ -3,14 +3,17 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { createServerSupabase } from "@/lib/server/supabase";
+import { createAdminSupabase, createServerSupabase } from "@/lib/server/supabase";
 import { getCategories, getCurrentMaker } from "@/lib/server/makers";
 import { formatEuro, formatSize, pieceImageUrl } from "@/lib/shared/format";
 import { ui } from "@/lib/shared/ui";
 import { ProfileForm } from "@/components/dashboard/profile-form";
 import { AddPieceForm } from "@/components/dashboard/add-piece-form";
+import { InfoSheetForm } from "@/components/dashboard/info-sheet-form";
+import { parseCommissionInfo, completeness } from "@/lib/shared/commission-info";
 import { deletePiece } from "./actions";
 import { answerRequest } from "./request-actions";
+import { answerQuestion } from "./info-actions";
 
 export const metadata = { title: "Your studio" };
 
@@ -24,6 +27,10 @@ const MESSAGES: Record<string, string> = {
   "answered=accept": "Accepted! We've emailed you both each other's contact details.",
   "answered=decline": "Declined. We've let the buyer know kindly.",
   "error=answer": "That request was already answered or couldn't be updated.",
+  "saved=info": "Information sheet saved. It's on your profile now.",
+  "saved=answered": "Answered. It's been added to your information sheet, so the assistant knows next time.",
+  "saved=dismissed": "Question dismissed.",
+  "error=answer_empty": "Please write an answer, or dismiss the question.",
 };
 
 export default function DashboardPage(props: PageProps<"/dashboard">) {
@@ -64,17 +71,35 @@ async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
     );
   }
 
-  const [{ data: pieces }, { data: priv }, { data: makerCats }, { data: requests }] = await Promise.all([
+  const [{ data: pieces }, { data: priv }, { data: makerCats }, { data: requests }, { data: questions }] = await Promise.all([
     supabase.from("pieces").select("id, title, image_path, price, width_cm, height_cm, depth_cm").eq("maker_id", maker.id).order("sort_order"),
     supabase.from("maker_private").select("name, contact_email, phone").eq("maker_id", maker.id).maybeSingle(),
     supabase.from("maker_categories").select("category_id").eq("maker_id", maker.id),
     supabase
       .from("requests")
-      .select("id, status, message, created_at, pieces(title), briefs(description, budget_band, deadline)")
+      .select("id, status, message, created_at, pieces(title), briefs(description, budget_band, deadline, generated_image_path, reference_image_paths)")
       .eq("maker_id", maker.id)
       .order("created_at", { ascending: false })
       .limit(20),
+    supabase
+      .from("maker_questions")
+      .select("id, question, created_at")
+      .eq("maker_id", maker.id)
+      .eq("status", "open")
+      .order("created_at", { ascending: false })
+      .limit(20),
   ]);
+  // Brief images live in the private "briefs" bucket: sign them for 1 hour (only for this artist's requests).
+  const briefPaths = (requests ?? []).flatMap((r) =>
+    r.briefs ? [r.briefs.generated_image_path, ...(r.briefs.reference_image_paths ?? [])].filter((p): p is string => !!p) : [],
+  );
+  const signed = new Map<string, string>();
+  if (briefPaths.length) {
+    const { data } = await createAdminSupabase().storage.from("briefs").createSignedUrls(briefPaths, 3600);
+    for (const d of data ?? []) if (d.path && d.signedUrl) signed.set(d.path, d.signedUrl);
+  }
+  const info = parseCommissionInfo(maker.commission_info);
+  const sheetPct = completeness(info);
   const pending = (requests ?? []).filter((r) => r.status === "pending");
   const pieceCount = pieces?.length ?? 0;
 
@@ -112,6 +137,21 @@ async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
                   <span className="rounded-full bg-surface-container px-space-sm py-0.5 font-label-sm text-label-sm uppercase text-on-surface-variant">{r.status}</span>
                 </div>
                 {r.briefs?.description && <p className="font-body-md text-body-md text-on-surface">{r.briefs.description}</p>}
+                {r.briefs && (r.briefs.generated_image_path || (r.briefs.reference_image_paths ?? []).length > 0) && (
+                  <div className="flex flex-wrap gap-space-sm">
+                    {[r.briefs.generated_image_path, ...(r.briefs.reference_image_paths ?? [])]
+                      .filter((p): p is string => !!p && signed.has(p))
+                      .map((p) => (
+                        <a key={p} href={signed.get(p)} target="_blank" rel="noopener" className="relative block h-24 w-24 overflow-hidden rounded-lg border border-outline-variant bg-surface-container">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={signed.get(p)} alt={p === r.briefs!.generated_image_path ? "AI reference sketch" : "Buyer's photo"} className="h-full w-full object-cover" />
+                          {p === r.briefs!.generated_image_path && (
+                            <span className="absolute inset-x-0 bottom-0 bg-surface/90 px-1 text-center font-label-sm text-label-sm text-on-surface-variant">AI sketch</span>
+                          )}
+                        </a>
+                      ))}
+                  </div>
+                )}
                 <blockquote className="border-l-2 border-outline-variant pl-space-md font-body-md text-body-md italic text-on-surface">{r.message}</blockquote>
                 {r.status === "pending" && (
                   <div className="flex gap-space-sm pt-space-xs">
@@ -132,6 +172,42 @@ async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
           </div>
         )}
       </section>
+
+      {(questions ?? []).length > 0 && (
+        <section id="questions" className="flex scroll-mt-24 flex-col gap-space-md">
+          <h2 className="font-headline-md text-headline-md text-on-surface">
+            Questions from buyers <span className="text-primary">({questions!.length})</span>
+          </h2>
+          <p className={ui.hint}>
+            Our assistant couldn&apos;t answer these from your information sheet. Answer once and it&apos;s added to your
+            sheet, so the assistant can answer it for everyone after.
+          </p>
+          {questions!.map((qn) => (
+            <form key={qn.id} action={answerQuestion} className={`${ui.card} flex flex-col gap-space-sm`}>
+              <input type="hidden" name="id" value={qn.id} />
+              <span className={ui.label}>
+                Asked {new Date(qn.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+              </span>
+              <p className="font-body-lg text-body-lg text-on-surface">“{qn.question}”</p>
+              <textarea name="answer" rows={2} maxLength={1200} placeholder="Your answer" className={ui.input} />
+              <div className="flex gap-space-sm">
+                <button name="action" value="answer" className={ui.primary}>Answer</button>
+                <button name="action" value="dismiss" className={ui.secondary}>Dismiss</button>
+              </div>
+            </form>
+          ))}
+        </section>
+      )}
+
+      <details id="info-sheet" className="group scroll-mt-24" open={sheetPct < 40 || q.saved === "info"}>
+        <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-space-sm">
+          <h2 className="font-headline-md text-headline-md text-on-surface">Information sheet</h2>
+          <span className={ui.hint}>{sheetPct}% complete · what buyers can learn about you before asking</span>
+        </summary>
+        <div className="mt-space-md">
+          <InfoSheetForm info={info} />
+        </div>
+      </details>
 
       <section className="flex flex-col gap-space-md">
         <div className="flex items-baseline justify-between">

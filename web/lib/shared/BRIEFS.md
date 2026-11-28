@@ -1,0 +1,28 @@
+# Briefs: suggest artists and send (contract for the frontend)
+
+Used by step 2 of `/brief` (`web/components/brief/send-brief.tsx`). A buyer who arrives with a brief (not a specific artist) gets artist suggestions and sends the brief to up to 3.
+
+## `POST /api/briefs/suggest` (JSON)
+Body: `description` (required, ≥10 chars), `medium`, `mood`, `colours`, `imageNotes`.
+- `200 { ok: true, makers: [{ id, alias, slug, district, priceRange, image, reason, verified }] }` (up to 5, best first)
+- Ranking: Gemini reads every live artist who takes commissions (categories, bio, information sheet incl. "won't do", pieces) and picks the best fits with a one-line reason. Without Gemini it falls back to word overlap. Code: `web/lib/server/matching.ts`.
+- `400 invalid_input` · `429 rate_limited` (30 per visitor per day). Logs `brief_suggest` with the ids shown.
+
+## `POST /api/briefs` (JSON)
+| Field | Required | Notes |
+|---|---|---|
+| `description` | yes | ≥10 chars |
+| `makerIds` | yes | 1 to 3 artist ids |
+| `buyerName`, `buyerEmail` | yes | |
+| `privacyAccepted` | yes | `true` |
+| `medium`, `mood`, `colours`, `imageNotes` | no | |
+| `generatedPath` | no | chosen render (`renders/<anon_id>/…`) → `briefs.generated_image_path` |
+| `uploadPaths` | no | buyer uploads (`uploads/<anon_id>/…`, max 6) → `briefs.reference_image_paths` (+ first in `reference_image_path`) |
+| `budget` | no | `<100` / `100-300` / `300-800` / `800+` |
+| `deadline` | no | `YYYY-MM-DD` |
+| `inputMode` | no | `form` / `voice` |
+| `website` | no | honeypot |
+
+- Creates/reuses the `buyer_contacts` row, inserts the `briefs` row, then one request per artist through `createRequest` (source `suggestion`), so each artist gets the usual accept/decline email.
+- `201 { ok: true, briefId, sent: [ids], failed: [{ makerId, error }] }` · `400 invalid_input | invalid_email | privacy | no_makers` · `409` if no request could be sent
+- Logs `brief_sent`. Artists see the brief text and images (signed for 1 h) on their dashboard.

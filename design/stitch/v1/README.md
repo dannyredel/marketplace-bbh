@@ -23,8 +23,9 @@ Each folder: `code.html` (Stitch HTML + Tailwind, reference only, not production
 ## Known issues to fix in the build
 - ~~Orange accents~~ **Fixed:** all 9 screens recoloured to the Mecenas palette (theme tokens + leftover literals; Plus Jakarta Sans → Manrope); previews re-rendered. Only warm tones left are inside artwork photos, the taupe tag tint `#F1EADF` and the error red `#B3261E` (delete/errors only).
 - ~~Leftover "Atelier" name~~ **Fixed:** every "Atelier" replaced with "Mecenas" (text, studio names, folder and file names).
-- Copy mentions **escrow / payments secured** (home, sign-up, brief, piece detail…). The challenge rules forbid holding money this weekend: reword (e.g. "Payment is agreed directly between you and the artist").
-- No "Artist portfolio" screen in this export (directory and piece detail exist).
+- ~~Escrow / "payments secured" copy~~ **Fixed:** reworded everywhere to direct payment between buyer and artist ("Mecenas never holds your money"), per the challenge rules.
+- ~~No artist portfolio screen~~ **Built in the app:** `web/app/m/[slug]/page.tsx` (profile, portfolio, information sheet, "Ask about this artist", request form) in the same style.
+- ~~"ATELIER" lettering in the Illustration category image~~ **Fixed:** swapped for the botanical relief print.
 
 ## Mecenas palette (theme tokens used in every screen)
 | Role | Hex | Used for |

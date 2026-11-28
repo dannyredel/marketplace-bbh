@@ -84,3 +84,48 @@ export function buildRefinePrompt(instruction: string): string {
     "Keep everything else the same. No text, no logos, no signature, no watermark.",
   ].join("\n");
 }
+
+// ---------------------------------------------------------------- text (JSON) for the assistant and matching
+// Override with GEMINI_TEXT_MODEL; "gemini-flash-latest" always points at the current Flash model.
+const DEFAULT_TEXT_MODEL = "gemini-flash-latest";
+
+export type JsonResult<T> =
+  | { ok: true; data: T }
+  | { ok: false; error: "not_configured" | "blocked" | "upstream" | "timeout" | "bad_json"; detail?: string };
+
+/** One Gemini call that must return JSON. `system` sets the rules; `turns` is the conversation (user/model). */
+export async function generateJson<T>(
+  system: string,
+  turns: { role: "user" | "model"; text: string }[],
+  opts: { temperature?: number; timeoutMs?: number } = {},
+): Promise<JsonResult<T>> {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return { ok: false, error: "not_configured" };
+  const model = process.env.GEMINI_TEXT_MODEL || DEFAULT_TEXT_MODEL;
+
+  let res: Response;
+  try {
+    res = await fetch(`${API}/${model}:generateContent`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: system }] },
+        contents: turns.map((t) => ({ role: t.role, parts: [{ text: t.text }] })),
+        generationConfig: { responseMimeType: "application/json", temperature: opts.temperature ?? 0.3 },
+      }),
+      signal: AbortSignal.timeout(opts.timeoutMs ?? 25_000),
+    });
+  } catch (e) {
+    const timeout = e instanceof Error && e.name === "TimeoutError";
+    return { ok: false, error: timeout ? "timeout" : "upstream", detail: String(e) };
+  }
+  const body = await res.json().catch(() => null);
+  if (!res.ok) return { ok: false, error: "upstream", detail: `${res.status} ${JSON.stringify(body?.error ?? body)}` };
+  if (body?.promptFeedback?.blockReason) return { ok: false, error: "blocked", detail: body.promptFeedback.blockReason };
+  const text: string = (body?.candidates?.[0]?.content?.parts ?? []).map((p: Part) => p.text ?? "").join("");
+  try {
+    return { ok: true, data: JSON.parse(text.replace(/^```(?:json)?\s*|\s*```$/g, "")) as T };
+  } catch {
+    return { ok: false, error: "bad_json", detail: text.slice(0, 300) };
+  }
+}

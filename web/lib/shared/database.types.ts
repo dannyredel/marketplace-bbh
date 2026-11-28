@@ -54,6 +54,7 @@ export type Database = {
           input_mode: string
           ref: string | null
           reference_image_path: string | null
+          reference_image_paths: string[]
           size_notes: string | null
           status: string
           style_words: string[]
@@ -74,6 +75,7 @@ export type Database = {
           input_mode?: string
           ref?: string | null
           reference_image_path?: string | null
+          reference_image_paths?: string[]
           size_notes?: string | null
           status?: string
           style_words?: string[]
@@ -94,6 +96,7 @@ export type Database = {
           input_mode?: string
           ref?: string | null
           reference_image_path?: string | null
+          reference_image_paths?: string[]
           size_notes?: string | null
           status?: string
           style_words?: string[]
@@ -253,6 +256,50 @@ export type Database = {
           },
         ]
       }
+      maker_questions: {
+        Row: {
+          answer: string | null
+          answered_at: string | null
+          anon_id: string | null
+          created_at: string
+          id: string
+          maker_id: string
+          question: string
+          ref: string | null
+          status: string
+        }
+        Insert: {
+          answer?: string | null
+          answered_at?: string | null
+          anon_id?: string | null
+          created_at?: string
+          id?: string
+          maker_id: string
+          question: string
+          ref?: string | null
+          status?: string
+        }
+        Update: {
+          answer?: string | null
+          answered_at?: string | null
+          anon_id?: string | null
+          created_at?: string
+          id?: string
+          maker_id?: string
+          question?: string
+          ref?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "maker_questions_maker_id_fkey"
+            columns: ["maker_id"]
+            isOneToOne: false
+            referencedRelation: "makers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       maker_private: {
         Row: {
           contact_email: string | null
@@ -294,6 +341,7 @@ export type Database = {
           approved_at: string | null
           bio: string | null
           commission_income_share: number | null
+          commission_info: Json
           created_at: string
           customisation_level: string | null
           district: string | null
@@ -323,6 +371,7 @@ export type Database = {
           approved_at?: string | null
           bio?: string | null
           commission_income_share?: number | null
+          commission_info?: Json
           created_at?: string
           customisation_level?: string | null
           district?: string | null
@@ -352,6 +401,7 @@ export type Database = {
           approved_at?: string | null
           bio?: string | null
           commission_income_share?: number | null
+          commission_info?: Json
           created_at?: string
           customisation_level?: string | null
           district?: string | null

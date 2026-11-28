@@ -50,9 +50,12 @@ Cross-cutting filters (material, use, style, customisation) are **attributes on 
 | `handmade_pledge_at` | Agreed "made by hand, no AI-generated work" |
 | `phone_verified_at` | Vonage verify; "Verified" badge |
 | `image_consent_at`, `approved_at` | |
+| `commission_info` | **Information sheet** (jsonb): answers keyed by question id from `web/lib/shared/commission-info.ts`, plus `faq: [{q, a}]` from answered buyer questions. Public; the artist edits it. Contract: `web/lib/shared/ASSISTANT.md` |
 | `embedding`, `is_example`, `ref` | |
 
 Makers can't set `status`, `approved_at`, `phone_verified_at`, `embedding` or `is_example` themselves; only admin/API can.
+
+**maker_questions** (artist and server only): `maker_id`, `question`, `answer`, `status` (`open` → `answered` / `dismissed`), `anon_id`, `ref`, `answered_at`. Questions the "Ask about this artist" assistant couldn't answer from the sheet; inserted by the server, answered by the artist (answers join `commission_info.faq`).
 
 **maker_private** (owner and server only): `maker_id`, `name` (real name), `contact_email`, `phone`.
 
@@ -91,7 +94,8 @@ What a buyer wants, saved as one record, however they told us: typed form, chat 
 | `budget_band` | `<100` / `100-300` / `300-800` / `800+` |
 | `deadline` | Date needed by |
 | `size_notes`, `style_words`, `description` | |
-| `reference_image_path` | Buyer's own photo |
+| `reference_image_path` | Buyer's own photo (first one) |
+| `reference_image_paths` | All the buyer's own images (up to 6) |
 | `generated_image_path` | AI reference visual of the *buyer's idea* (never "in the style of" a maker) |
 | `input_mode`, `transcript` | `form` / `chat` / `voice`; raw text if chat/voice |
 | `status` | `open` → `matched` → `closed` |
