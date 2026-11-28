@@ -12,9 +12,7 @@ const MOODS = ["Calm", "Warm", "Bold", "Playful", "Minimal", "Moody"];
 
 const ERRORS: Record<string, string> = {
   invalid_input: "Please describe your idea in a sentence or two.",
-  style_reference:
-    "Please describe the idea itself rather than another artist's style. Artists here make their own work.",
-  photo_invalid: "That photo didn't work. Please use a JPG or PNG under 4 MB.",
+  photo_invalid: "That image didn't work. Please use a JPG, PNG or WebP photo.",
   rate_limited: "You've made a lot of images today. Please come back tomorrow, or send your brief as it is.",
   blocked: "We can't make that image. Please try a different description.",
   no_image: "No image came back that time. Please try again.",
@@ -24,10 +22,13 @@ const ERRORS: Record<string, string> = {
   server: "Something went wrong on our side. Please try again.",
 };
 
-/** Shrink a photo in the browser (max 1024 px, JPEG) so uploads stay small. */
+const MAX_IMAGES = 6;
+type Upload = { path: string; url: string; name: string };
+
+/** Shrink a photo in the browser (max 1600 px, JPEG) so uploads stay small. */
 async function shrinkPhoto(file: File): Promise<string> {
   const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, 1024 / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
@@ -40,7 +41,9 @@ export function BriefStudio() {
   const [medium, setMedium] = useState("");
   const [mood, setMood] = useState("");
   const [colours, setColours] = useState("");
-  const [photo, setPhoto] = useState<string | null>(null);
+  const [uploads, setUploads] = useState<Upload[]>([]);
+  const [uploading, setUploading] = useState(0);
+  const [imageNotes, setImageNotes] = useState("");
   const [refine, setRefine] = useState("");
   const [renders, setRenders] = useState<Render[]>([]);
   const [current, setCurrent] = useState(0);
@@ -74,9 +77,63 @@ export function BriefStudio() {
     }
   }
 
+  /** Remember what the brief form (next step) needs: chosen render, uploads, description. */
+  function remember(next: { chosen?: Render | null; uploads?: Upload[] }) {
+    try {
+      const u = next.uploads ?? uploads;
+      const c = next.chosen === undefined ? chosen : next.chosen;
+      sessionStorage.setItem(
+        "mecenas_brief_image",
+        JSON.stringify({ path: c?.path ?? null, uploads: u.map((x) => x.path), imageNotes, description }),
+      );
+    } catch {}
+  }
+
+  async function onFiles(files: FileList | null) {
+    if (!files?.length) return;
+    setError(null);
+    const room = MAX_IMAGES - uploads.length;
+    const picked = Array.from(files).slice(0, room);
+    if (files.length > room) setError(`You can add up to ${MAX_IMAGES} images.`);
+    setUploading((n) => n + picked.length);
+    for (const file of picked) {
+      try {
+        const image = await shrinkPhoto(file);
+        const res = await fetch("/api/brief/upload", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ image }),
+        });
+        const data = await res.json();
+        if (data.ok && data.url) {
+          setUploads((u) => {
+            const next = [...u, { path: data.path, url: data.url, name: file.name }];
+            remember({ uploads: next });
+            return next;
+          });
+        } else setError(ERRORS[data.error] ?? ERRORS.server);
+      } catch {
+        setError(ERRORS.photo_invalid);
+      } finally {
+        setUploading((n) => n - 1);
+      }
+    }
+  }
+
+  function removeUpload(path: string) {
+    setUploads((u) => {
+      const next = u.filter((x) => x.path !== path);
+      remember({ uploads: next });
+      return next;
+    });
+  }
+
   function onRender(e: React.FormEvent) {
     e.preventDefault();
-    call({ description, medium, mood, colours, photo }, `Version ${renders.length + 1}`);
+    call(
+      { description, medium, mood, colours, imagePaths: uploads.map((u) => u.path), imageNotes },
+      `Version ${renders.length + 1}`,
+    );
   }
 
   function onRefine(e: React.FormEvent) {
@@ -88,10 +145,7 @@ export function BriefStudio() {
 
   function choose(r: Render) {
     setChosen(r);
-    try {
-      // Handed to the brief form (next step) so it can save briefs.generated_image_path.
-      sessionStorage.setItem("mecenas_brief_image", JSON.stringify({ path: r.path, description }));
-    } catch {}
+    remember({ chosen: r }); // the brief form saves it as briefs.generated_image_path
   }
 
   return (
@@ -172,18 +226,64 @@ export function BriefStudio() {
         </div>
 
         <div className="flex flex-col gap-space-xs">
-          <label htmlFor="photo" className={ui.label}>Your photo (optional)</label>
+          <span className={ui.label}>Your images (optional, up to {MAX_IMAGES})</span>
+          <p className={ui.hint}>
+            Add anything that helps: the pet or person, a style or artwork you love, colours, the room it&apos;s for.
+            They go with your brief to the artist and help shape your preview.
+          </p>
+
+          <div className="grid grid-cols-3 gap-space-xs sm:grid-cols-4">
+            {uploads.map((u) => (
+              <div key={u.path} className="group relative aspect-square overflow-hidden rounded-lg border border-outline-variant bg-surface-container">
+                {/* eslint-disable-next-line @next/next/no-img-element -- signed Supabase URL */}
+                <img src={u.url} alt={u.name} className="h-full w-full object-cover" />
+                <button
+                  type="button"
+                  onClick={() => removeUpload(u.path)}
+                  aria-label={`Remove ${u.name}`}
+                  className="absolute right-1 top-1 flex h-7 w-7 items-center justify-center rounded-full bg-surface-container-lowest/90 text-on-surface shadow-sm hover:text-error"
+                >
+                  <span className="material-symbols-outlined text-[18px]">close</span>
+                </button>
+              </div>
+            ))}
+            {Array.from({ length: uploading }).map((_, i) => (
+              <div key={`up-${i}`} className="flex aspect-square items-center justify-center rounded-lg border border-dashed border-outline-variant bg-surface-container font-label-sm text-label-sm text-on-surface-variant">
+                Uploading…
+              </div>
+            ))}
+            {uploads.length + uploading < MAX_IMAGES && (
+              <label
+                htmlFor="images"
+                className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-outline bg-surface-container-low text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
+              >
+                <span className="material-symbols-outlined">add_photo_alternate</span>
+                <span className="font-label-sm text-label-sm">Add images</span>
+              </label>
+            )}
+          </div>
           <input
-            id="photo"
+            id="images"
             type="file"
+            multiple
             accept="image/jpeg,image/png,image/webp"
-            onChange={async (e) => {
-              const f = e.target.files?.[0];
-              setPhoto(f ? await shrinkPhoto(f).catch(() => null) : null);
+            className="sr-only"
+            onChange={(e) => {
+              onFiles(e.target.files);
+              e.target.value = "";
             }}
-            className={ui.hint}
           />
-          <p className={ui.hint}>For example the pet, person or room the piece is for. Used only to make your preview.</p>
+
+          {uploads.length > 0 && (
+            <input
+              value={imageNotes}
+              onChange={(e) => setImageNotes(e.target.value)}
+              onBlur={() => remember({})}
+              maxLength={500}
+              placeholder="What should we take from them? e.g. my dog from photo 1, the colours of photo 2"
+              className={ui.input}
+            />
+          )}
         </div>
 
         <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
