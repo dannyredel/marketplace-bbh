@@ -52,17 +52,18 @@ Source: [../../research/2026-11-28-bandit-maker-ranking.md](../../research/2026-
 - [x] Link `results_shown` to the brief it led to (`brief_sent.properties.results_shown_id`) — Daniel — done
 - [x] Ranker counts requests pending > 48 h as "no answer" (nothing sets `expired` yet) — Daniel — done
 - [ ] Run `ope.py` on real logs Sunday morning — Daniel — todo
-- [x] Hash holdout: ~15% of visitors get plain fit-order suggestions (arm `gemini_only`), logged the same way — Daniel — done
+- [x] Ranker experiment: 50/50 by visitor hash (`gemini_only` vs `lints_v1`), slate of 3 — Daniel — done
 - [ ] Tell Dylan: suggestion order now varies between calls by design; response shape unchanged — Daniel — todo
 
 ## Experimentation platform (plan: build-plan.md "a thin in-house experimentation platform")
-- [ ] 1. Registry: `experiments` config (key, unit, variants + weights, primary metric, guardrails, status, start, mSPRT τ); typed config file first, Supabase table if time — Daniel — todo
-- [ ] 2. Assignment: `getVariant(key, unitId)` = hash(salt + key + unitId), sticky, "stopped" returns control; move the ranker holdout onto it (same salt, so the same visitors keep their arm) — Daniel — todo
-- [ ] 3. Exposure logging: `exposure` event when the variant is actually seen — Daniel — todo
-- [ ] 4. Metrics: one parameterised SQL template (numerator / denominator event per unit in a window) — Daniel — todo
-- [ ] 5. Readout page: n and rate per arm, difference, mSPRT always-valid interval + status, guardrails, sample-ratio check — Daniel — todo
-- [ ] Experiment B (voice vs text brief) as the second config row; needs the voice step from Dylan's brief form — Daniel + Dylan — todo
-- [ ] Pitch chart: simulated A/A peeking table next to the real readout, labelled separately — Daniel — todo
+- [x] 1. Registry: typed config `web/lib/shared/experiments.ts` (key, unit, variants + weights, metrics, guardrails, status, start, mSPRT τ) — Daniel — done
+- [x] 2. Assignment: `getVariant(key, unitId)` = hash(salt + key + unitId), sticky, "stopped" returns control; move the ranker holdout onto it (same salt, so the same visitors keep their arm) — Daniel — done
+- [x] 3. Exposure logging: `exposure` event when the variant is actually seen — Daniel — done
+- [x] 4. Metrics: one parameterised SQL template (numerator / denominator event per unit in a window) — Daniel — done
+- [x] 5. Readout page `/admin/experiments`: n and rate per arm, difference, mSPRT always-valid interval + status, guardrails, sample-ratio check — Daniel — done
+- [ ] Experiment B (voice vs text) is registered as `draft`; to start: the brief form calls `getVariant("brief_mode", anonId)` + `logExposure`, then set status `running` and `startedAt` — Daniel + Dylan — todo
+- [ ] After the ranker test: move to a 5% long-term holdout (change weights in the registry) — Daniel — todo
+- [x] Pitch chart `research/img/msprt_peeking.png` (simulated A/A peeking; show next to the real readout, labelled separately) — Daniel — done
 
 ## Open decisions (Daniel + Dylan, next sync)
 - [ ] Buyer accounts: email only vs login for both sides (see supabase/SCHEMA.md)

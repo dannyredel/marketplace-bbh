@@ -7,7 +7,7 @@ import { createAdminSupabase } from "@/lib/server/supabase";
 import { generateJson } from "@/lib/server/gemini";
 import { parseCommissionInfo, completeness } from "@/lib/shared/commission-info";
 import { formatEuro, pieceImageUrl } from "@/lib/shared/format";
-import { rankSlate, type RankInput, type RankResult } from "@/lib/server/ranker";
+import { rankSlate, SLATE_SIZE, type RankInput, type RankResult } from "@/lib/server/ranker";
 
 export type BriefQuery = { description: string; medium?: string; mood?: string; colours?: string; imageNotes?: string };
 export type Suggestion = {
@@ -121,7 +121,7 @@ Reply as JSON: {"matches": [{"id": string, "fit": number, "reason": string}]}`;
   return scored.length ? scored.slice(0, MAX_SCORED) : null;
 }
 
-export async function suggestMakers(brief: BriefQuery, n = 5, unit: string | null = null): Promise<{ makers: Suggestion[]; ranking: RankResult | null }> {
+export async function suggestMakers(brief: BriefQuery, n = SLATE_SIZE, unit: string | null = null): Promise<{ makers: Suggestion[]; ranking: RankResult | null }> {
   const list = await candidates();
   if (list.length === 0) return { makers: [], ranking: null };
   const query = [brief.description, brief.medium, brief.mood, brief.colours, brief.imageNotes].filter(Boolean).join(". ");

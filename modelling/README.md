@@ -13,6 +13,7 @@ Notebook: [notebooks/01_maker_ranking.ipynb](notebooks/01_maker_ranking.ipynb) (
 | `bandits/policies.py` | Random, fit score, Beta-TS, greedy, LinUCB, LinTS (+ capacity price, relevance floor, ε-uniform). Each returns a slate **and a propensity per candidate**. `BayesLinear.snapshot()` is the JSON a server would load |
 | `bandits/simulate.py` | Online loop with daily feedback; with `log=True` it writes `requests`, `matches` and `events.results_shown` in schema shape |
 | `experiments/ope.py` | Off-policy evaluation from the logged tables: IPS, SNIPS, DM, doubly robust, with bootstrap CIs |
+| `experiments/msprt.py` | Always-valid A/B readout (mSPRT) + A/A peeking simulation → `research/img/msprt_peeking.png`; reference values for the TS port `web/lib/server/stats.ts` |
 | `bandits/sim_maker_ranking.py` | Original toy sim behind `research/img/bandit_results.png` (kept as is) |
 
 ### Run
