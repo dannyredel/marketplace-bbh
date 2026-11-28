@@ -47,8 +47,10 @@ Source: [../../research/2026-11-28-bandit-maker-ranking.md](../../research/2026-
 - [x] Policies: fit, greedy, LinUCB, LinTS + capacity price + propensities (`modelling/bandits/`) — Daniel — done
 - [x] Off-policy evaluation: IPS / SNIPS / DR (`modelling/experiments/ope.py`) — Daniel — done
 - [x] Notebook `modelling/notebooks/01_maker_ranking.ipynb` + figures for the pitch (marked simulated) — Daniel — done
-- [ ] Later: `ranker_log` columns on `requests` (policy, propensity, score, position, posterior_version) — Daniel — todo
-- [ ] Later: port LinTS scoring to `web/lib/server/matching.ts` (fit score from embeddings as prior) — Daniel — todo
+- [x] ~~`ranker_log` columns on `requests`~~: not needed, `events.results_shown` carries policy, propensity, score, position and posterior_version — Daniel — done
+- [x] LinTS decision layer live behind `/api/briefs/suggest` (`web/lib/server/ranker.ts`; Gemini fit score as prior, maker effect learned from answered requests) — Daniel — done
+- [ ] Join `results_shown` to the brief/requests it led to (same `anon_id`, next `brief_sent`) and run `ope.py` on real logs Sunday morning — Daniel — todo
+- [ ] Tell Dylan: suggestion order now varies between calls by design; response shape unchanged — Daniel — todo
 
 ## Open decisions (Daniel + Dylan, next sync)
 - [ ] Buyer accounts: email only vs login for both sides (see supabase/SCHEMA.md)

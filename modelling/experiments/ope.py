@@ -11,6 +11,10 @@ Item-level estimators for slates (the buyer requests every shown maker, so rewar
     DM    = mean_b  sum_{a eligible} pi_target(a) q(x_b, a)        (q = reward model fitted on the logs)
     DR    = DM + mean_b sum_{a in S_b} w_a (r_a - q(x_b, a))       (Dudík, Langford & Li 2011)
 Bootstrap over briefs for intervals.
+
+Live data note: in production `results_shown` is logged by /api/briefs/suggest *before* the brief exists
+(entity_type = 'brief_suggest', no entity_id). To evaluate on real logs, attach each results_shown row to the
+next `brief_sent` event with the same anon_id, then to that brief's requests (source = 'suggestion').
 """
 from __future__ import annotations
 

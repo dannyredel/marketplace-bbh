@@ -5,8 +5,8 @@ Used by step 2 of `/brief` (`web/components/brief/send-brief.tsx`). A buyer who 
 ## `POST /api/briefs/suggest` (JSON)
 Body: `description` (required, ≥10 chars), `medium`, `mood`, `colours`, `imageNotes`.
 - `200 { ok: true, makers: [{ id, alias, slug, district, priceRange, image, reason, verified }] }` (up to 5, best first)
-- Ranking: Gemini reads every live artist who takes commissions (categories, bio, information sheet incl. "won't do", pieces) and picks the best fits with a one-line reason. Without Gemini it falls back to word overlap. Code: `web/lib/server/matching.ts`.
-- `400 invalid_input` · `429 rate_limited` (30 per visitor per day). Logs `brief_suggest` with the ids shown.
+- Ranking, in two layers. **Fit:** Gemini reads every live artist who takes commissions (categories, bio, information sheet incl. "won't do", pieces), scores up to 10 plausible ones 0–100 and gives a one-line reason; without Gemini, word overlap. **Decision:** a Thompson-sampling ranker picks the 5 to show from those, using fit, how responsive each artist has been, how full they are this month (artists at `monthly_capacity` are left out) and a little exploration, so **the order can differ between two identical calls; that is by design.** Code: `web/lib/server/matching.ts`, `web/lib/server/ranker.ts`.
+- `400 invalid_input` · `429 rate_limited` (30 per visitor per day). Logs `brief_suggest` with the ids shown, and `results_shown` (experiment `ranker`) with each slot's position, score, fit and propensity.
 
 ## `POST /api/briefs` (JSON)
 | Field | Required | Notes |
