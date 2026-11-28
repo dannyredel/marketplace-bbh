@@ -172,7 +172,7 @@ Append-only log for funnels, channels, ranking and experiments. In Postgres now,
 | `ref` | Channel |
 | `experiment`, `arm` | e.g. `brief_mode` / `voice` |
 | `entity_type`, `entity_id` | What it's about |
-| `properties` | JSON. `search`: the query. `results_shown`: `{policy, holdout_share, posterior_version, n_eligible, k, results: [{maker_id, position, score, fit, propensity, is_promoted}]}`. **propensity** = probability the ranker puts that maker in the slate, for off-policy evaluation and checking that ads don't hurt matches. Written by `/api/briefs/suggest` (`experiment = ranker`, `arm` = `lints_v1` or the 15% hash holdout `fit_holdout`) |
+| `properties` | JSON. `search`: the query. `results_shown`: `{policy, holdout_share, posterior_version, n_eligible, k, results: [{maker_id, position, score, fit, propensity, is_promoted}]}`. **propensity** = probability the ranker puts that maker in the slate, for off-policy evaluation and checking that ads don't hurt matches. Written by `/api/briefs/suggest` (`experiment = ranker`, `arm` = `lints_v1` or the 15% hash holdout `gemini_only`) |
 
 ## Who can see what
 

@@ -52,7 +52,7 @@ Source: [../../research/2026-11-28-bandit-maker-ranking.md](../../research/2026-
 - [x] Link `results_shown` to the brief it led to (`brief_sent.properties.results_shown_id`) — Daniel — done
 - [x] Ranker counts requests pending > 48 h as "no answer" (nothing sets `expired` yet) — Daniel — done
 - [ ] Run `ope.py` on real logs Sunday morning — Daniel — todo
-- [x] Hash holdout: ~15% of visitors get plain fit-order suggestions (arm `fit_holdout`), logged the same way — Daniel — done
+- [x] Hash holdout: ~15% of visitors get plain fit-order suggestions (arm `gemini_only`), logged the same way — Daniel — done
 - [ ] Tell Dylan: suggestion order now varies between calls by design; response shape unchanged — Daniel — todo
 
 ## Open decisions (Daniel + Dylan, next sync)

@@ -11,7 +11,7 @@
 import { createAdminSupabase } from "@/lib/server/supabase";
 
 export const POLICY = "lints_v1";
-export const HOLDOUT_POLICY = "fit_holdout";
+export const HOLDOUT_POLICY = "gemini_only";
 // Share of visitors who get the plain fit-score order instead (the MVP), assigned by a hash of their anon id:
 // fixed per visitor, never adaptive, so the two arms can be compared directly and the bandit can't drift unseen.
 export const HOLDOUT_SHARE = 0.15;
