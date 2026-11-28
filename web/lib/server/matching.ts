@@ -121,7 +121,7 @@ Reply as JSON: {"matches": [{"id": string, "fit": number, "reason": string}]}`;
   return scored.length ? scored.slice(0, MAX_SCORED) : null;
 }
 
-export async function suggestMakers(brief: BriefQuery, n = 5): Promise<{ makers: Suggestion[]; ranking: RankResult | null }> {
+export async function suggestMakers(brief: BriefQuery, n = 5, unit: string | null = null): Promise<{ makers: Suggestion[]; ranking: RankResult | null }> {
   const list = await candidates();
   if (list.length === 0) return { makers: [], ranking: null };
   const query = [brief.description, brief.medium, brief.mood, brief.colours, brief.imageNotes].filter(Boolean).join(". ");
@@ -138,7 +138,7 @@ export async function suggestMakers(brief: BriefQuery, n = 5): Promise<{ makers:
   }));
   let ranking: RankResult | null = null;
   try {
-    ranking = await rankSlate(inputs, n);
+    ranking = await rankSlate(inputs, n, unit);
   } catch (e) {
     console.error("ranker failed, using fit order", e);
   }

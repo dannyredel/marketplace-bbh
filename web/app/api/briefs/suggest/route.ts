@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
     mood: str(body.mood, 80),
     colours: str(body.colours, 120),
     imageNotes: str(body.imageNotes, 500),
-  });
+  }, 5, anonId);
   await logEvent({
     name: "brief_suggest",
     anon_id: visitor,

@@ -11,6 +11,10 @@
 import { createAdminSupabase } from "@/lib/server/supabase";
 
 export const POLICY = "lints_v1";
+export const HOLDOUT_POLICY = "fit_holdout";
+// Share of visitors who get the plain fit-score order instead (the MVP), assigned by a hash of their anon id:
+// fixed per visitor, never adaptive, so the two arms can be compared directly and the bandit can't drift unseen.
+export const HOLDOUT_SHARE = 0.15;
 
 const BETA = { intercept: 0.15, fit: 0.45, load: -0.2, verified: 0.04 }; // linear P(accept)
 const NOISE_VAR = 0.2; // Bernoulli variance, roughly
@@ -24,7 +28,14 @@ const DRAWS = 200; // Monte Carlo draws for the propensities
 export type RankInput = { id: string; fit: number; verified: boolean; capacity: number | null };
 export type MakerState = { uMean: number; uSd: number; loadRatio: number };
 export type RankedSlot = { maker_id: string; position: number; score: number; fit: number; propensity: number; is_promoted: false };
-export type RankResult = { policy: string; posterior_version: string; n_eligible: number; k: number; results: RankedSlot[] };
+export type RankResult = {
+  policy: string;
+  holdout_share: number;
+  posterior_version: string;
+  n_eligible: number;
+  k: number;
+  results: RankedSlot[];
+};
 
 /** Per maker: answered requests (accepted = 1; declined or expired = 0) and accepts this calendar month. */
 async function makerStates(inputs: RankInput[]): Promise<Map<string, MakerState & { n: number; acc: number }>> {
@@ -127,15 +138,36 @@ function hash(s: string): string {
   return (h >>> 0).toString(16);
 }
 
-/** Rank Gemini-scored candidates into a slate of k. Makers at monthly capacity are left out (unless all are). */
-export async function rankSlate(inputs: RankInput[], k = 5): Promise<RankResult> {
+/** Which ranking arm a visitor is in: stable hash of their anon id. */
+export function assignArm(unit: string | null): string {
+  if (!unit) return POLICY;
+  const h = parseInt(hash(`${unit}:ranker-holdout`), 16) % 1000;
+  return h < HOLDOUT_SHARE * 1000 ? HOLDOUT_POLICY : POLICY;
+}
+
+/** Plain fit order (the MVP), deterministic: propensity 1 for the shown slots. */
+function fitSlate(fits: number[], k: number) {
+  const slate = topK(fits, k);
+  return { slate, propensity: fits.map((_, i) => (slate.includes(i) ? 1 : 0)), score: fits };
+}
+
+/** Rank Gemini-scored candidates into a slate of k. Makers at monthly capacity are left out (unless all are).
+ *  `unit` (the visitor's anon id) decides the arm: Thompson sampling, or the fit-order holdout. */
+export async function rankSlate(inputs: RankInput[], k = 5, unit: string | null = null): Promise<RankResult> {
   const states = await makerStates(inputs);
   let eligible = inputs.filter((c) => states.get(c.id)!.loadRatio < 1);
   if (eligible.length === 0) eligible = inputs;
-  const { slate, propensity, score } = thompsonSlate(
-    eligible.map((c) => ({ fit: c.fit, verified: c.verified, state: states.get(c.id)! })),
-    k,
-  );
+  const policy = assignArm(unit);
+  const { slate, propensity, score } =
+    policy === HOLDOUT_POLICY
+      ? fitSlate(
+          eligible.map((c) => c.fit),
+          k,
+        )
+      : thompsonSlate(
+          eligible.map((c) => ({ fit: c.fit, verified: c.verified, state: states.get(c.id)! })),
+          k,
+        );
   const version = hash(
     eligible
       .map((c) => `${c.id}:${states.get(c.id)!.n}:${states.get(c.id)!.acc}`)
@@ -143,7 +175,8 @@ export async function rankSlate(inputs: RankInput[], k = 5): Promise<RankResult>
       .join("|"),
   );
   return {
-    policy: POLICY,
+    policy,
+    holdout_share: HOLDOUT_SHARE,
     posterior_version: version,
     n_eligible: eligible.length,
     k,
