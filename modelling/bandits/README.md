@@ -1,1 +1,1 @@
-Thompson / LinUCB simulation, fairness metrics. Owner: Daniel.
+Thompson / LinUCB / LinTS policies, simulator, fairness metrics. See ../README.md. Owner: Daniel.

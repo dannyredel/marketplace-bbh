@@ -24,13 +24,13 @@ export async function POST(request: NextRequest) {
   if ((await countToday("brief_suggest", visitor)) >= DAILY_LIMIT)
     return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
 
-  const makers = await suggestMakers({
+  const { makers, ranking } = await suggestMakers({
     description,
     medium: str(body.medium, 80),
     mood: str(body.mood, 80),
     colours: str(body.colours, 120),
     imageNotes: str(body.imageNotes, 500),
-  });
+  }, 5, anonId);
   await logEvent({
     name: "brief_suggest",
     anon_id: visitor,
@@ -38,5 +38,17 @@ export async function POST(request: NextRequest) {
     ref,
     properties: { shown: makers.map((m) => m.id) },
   });
+  // Ranker log for off-policy evaluation (modelling/experiments/ope.py reads this shape).
+  if (ranking)
+    await logEvent({
+      name: "results_shown",
+      anon_id: visitor,
+      side: "buyer",
+      ref,
+      experiment: "ranker",
+      arm: ranking.policy,
+      entity_type: "brief_suggest",
+      properties: ranking,
+    });
   return NextResponse.json({ ok: true, makers });
 }

@@ -1,9 +1,13 @@
-// Suggest artists for a brief. Gemini ranks live artists from their categories, bio, information sheet and pieces;
-// if Gemini is unavailable, a simple word-overlap score is used so the page still works.
+// Suggest artists for a brief, in two layers (research/2026-11-28-bandit-maker-ranking.md §7):
+// 1. Fit: Gemini scores the plausible live artists 0-100 from their categories, bio, information sheet and pieces
+//    (word overlap if Gemini is unavailable, so the page still works).
+// 2. Decision: ranker.ts picks the slate by Thompson sampling (responsiveness, capacity, exploration) and returns
+//    the propensity of every shown slot, which the route logs as `results_shown`.
 import { createAdminSupabase } from "@/lib/server/supabase";
 import { generateJson } from "@/lib/server/gemini";
 import { parseCommissionInfo, completeness } from "@/lib/shared/commission-info";
 import { formatEuro, pieceImageUrl } from "@/lib/shared/format";
+import { rankSlate, type RankInput, type RankResult } from "@/lib/server/ranker";
 
 export type BriefQuery = { description: string; medium?: string; mood?: string; colours?: string; imageNotes?: string };
 export type Suggestion = {
@@ -24,7 +28,7 @@ async function candidates() {
   const { data: makers } = await admin
     .from("makers")
     .select(
-      "id, alias, slug, district, bio, price_min, price_max, takes_commissions, customisation_level, commission_info, phone_verified_at, maker_categories(categories(name)), pieces(title, materials, technique, style_words, image_path, sort_order)",
+      "id, alias, slug, district, bio, price_min, price_max, takes_commissions, customisation_level, monthly_capacity, commission_info, phone_verified_at, maker_categories(categories(name)), pieces(title, materials, technique, style_words, image_path, sort_order)",
     )
     .eq("status", "live")
     .eq("takes_commissions", true)
@@ -65,48 +69,83 @@ async function candidates() {
       } satisfies Suggestion,
       text: text.slice(0, 1500),
       sheet: completeness(info),
+      capacity: m.monthly_capacity,
     };
   });
 }
 
 const words = (s: string) => new Set(s.toLowerCase().match(/[a-zà-ÿß]{4,}/g) ?? []);
+const MAX_SCORED = 10;
 
-function fallbackRank(query: string, list: Awaited<ReturnType<typeof candidates>>, n: number): Suggestion[] {
+type Candidate = Awaited<ReturnType<typeof candidates>>[number];
+type Scored = { c: Candidate; fit: number; reason: string };
+
+/** Fallback fit: word overlap with the brief (+ a little for a complete information sheet), scaled to 0-1. */
+function fallbackScores(query: string, list: Candidate[]): Scored[] {
   const q = words(query);
-  return list
-    .map((c) => {
-      const w = words(c.text);
-      let overlap = 0;
-      for (const x of q) if (w.has(x)) overlap++;
-      return { c, score: overlap + c.sheet / 200 };
-    })
-    .sort((a, b) => b.score - a.score)
-    .slice(0, n)
-    .map(({ c }) => ({ ...c.suggestion, reason: "Works in a related medium and style." }));
+  const raw = list.map((c) => {
+    const w = words(c.text);
+    let overlap = 0;
+    for (const x of q) if (w.has(x)) overlap++;
+    return { c, s: overlap + c.sheet / 200 };
+  });
+  const max = Math.max(...raw.map((r) => r.s), 1e-9);
+  return raw
+    .sort((a, b) => b.s - a.s)
+    .slice(0, MAX_SCORED)
+    .map(({ c, s }) => ({ c, fit: s / max, reason: "Works in a related medium and style." }));
 }
 
-export async function suggestMakers(brief: BriefQuery, n = 5): Promise<Suggestion[]> {
-  const list = await candidates();
-  if (list.length === 0) return [];
-  const query = [brief.description, brief.medium, brief.mood, brief.colours, brief.imageNotes].filter(Boolean).join(". ");
-  if (list.length <= 1) return list.map((c) => ({ ...c.suggestion, reason: "Open for commissions." }));
-
+async function geminiScores(query: string, list: Candidate[]): Promise<Scored[] | null> {
   const system = `You match a buyer's commission brief to independent artists on Mecenas (Berlin).
-Pick up to ${n} artists who could make this piece well, best first. Consider medium, subject, style, materials, what they say they won't do, and price if the brief mentions a budget. Do not pick artists whose "Won't do" excludes the brief.
+Score up to ${MAX_SCORED} artists who could plausibly make this piece, from 0 (poor fit) to 100 (ideal fit). Consider medium, subject, style, materials, what they say they won't do, and price if the brief mentions a budget. Leave out artists whose "Won't do" excludes the brief, and artists who clearly don't fit.
 For each, give a short reason (max 18 words) addressed to the buyer, based only on the artist's data.
-Reply as JSON: {"matches": [{"id": string, "reason": string}]}`;
+Reply as JSON: {"matches": [{"id": string, "fit": number, "reason": string}]}`;
   const catalogue = list.map((c) => `id=${c.suggestion.id} :: ${c.text}`).join("\n");
-  const res = await generateJson<{ matches?: { id?: string; reason?: string }[] }>(system, [
+  const res = await generateJson<{ matches?: { id?: string; fit?: number; reason?: string }[] }>(system, [
     { role: "user", text: `BRIEF: ${query}\n\nARTISTS:\n${catalogue}` },
   ]);
   if (!res.ok) {
     if (res.error !== "not_configured") console.error("matching failed", res.error, res.detail);
-    return fallbackRank(query, list, n);
+    return null;
   }
-  const byId = new Map(list.map((c) => [c.suggestion.id, c.suggestion]));
-  const picked = (res.data.matches ?? [])
-    .filter((m) => m.id && byId.has(m.id))
-    .slice(0, n)
-    .map((m) => ({ ...byId.get(m.id!)!, reason: String(m.reason ?? "").slice(0, 200) || "A good fit for your brief." }));
-  return picked.length ? picked : fallbackRank(query, list, n);
+  const byId = new Map(list.map((c) => [c.suggestion.id, c]));
+  const seen = new Set<string>();
+  const scored: Scored[] = [];
+  for (const m of res.data.matches ?? []) {
+    if (!m.id || !byId.has(m.id) || seen.has(m.id)) continue;
+    seen.add(m.id);
+    const fit = Math.min(1, Math.max(0, Number(m.fit ?? 50) / 100));
+    scored.push({ c: byId.get(m.id)!, fit, reason: String(m.reason ?? "").slice(0, 200) || "A good fit for your brief." });
+  }
+  return scored.length ? scored.slice(0, MAX_SCORED) : null;
+}
+
+export async function suggestMakers(brief: BriefQuery, n = 5, unit: string | null = null): Promise<{ makers: Suggestion[]; ranking: RankResult | null }> {
+  const list = await candidates();
+  if (list.length === 0) return { makers: [], ranking: null };
+  const query = [brief.description, brief.medium, brief.mood, brief.colours, brief.imageNotes].filter(Boolean).join(". ");
+  const scored =
+    list.length <= 1
+      ? list.map((c) => ({ c, fit: 0.5, reason: "Open for commissions." }))
+      : ((await geminiScores(query, list)) ?? fallbackScores(query, list));
+
+  const inputs: RankInput[] = scored.map(({ c, fit }) => ({
+    id: c.suggestion.id,
+    fit,
+    verified: c.suggestion.verified,
+    capacity: c.capacity,
+  }));
+  let ranking: RankResult | null = null;
+  try {
+    ranking = await rankSlate(inputs, n, unit);
+  } catch (e) {
+    console.error("ranker failed, using fit order", e);
+  }
+  const byId = new Map(scored.map((s) => [s.c.suggestion.id, s]));
+  const order = ranking
+    ? ranking.results.map((r) => r.maker_id)
+    : [...scored].sort((a, b) => b.fit - a.fit).slice(0, n).map((s) => s.c.suggestion.id);
+  const makers = order.map((id) => ({ ...byId.get(id)!.c.suggestion, reason: byId.get(id)!.reason }));
+  return { makers, ranking };
 }

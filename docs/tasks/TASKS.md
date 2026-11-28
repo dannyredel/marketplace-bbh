@@ -40,6 +40,21 @@ Source: [../plan/build-plan.md](../plan/build-plan.md) (Sat 15:25 plan). Status:
 - [ ] Aikido scan, polish, stretch items — Daniel
 - [ ] Numbers freeze 13:00; deck, demo video; submit by 13:45 — Dylan (Daniel: data slides)
 
+## Modelling: maker ranking (offline, parallel track)
+Source: [../../research/2026-11-28-bandit-maker-ranking.md](../../research/2026-11-28-bandit-maker-ranking.md)
+- [x] Synthetic DGP shaped like the Supabase tables (`modelling/dgp/synth.py`) — Daniel — done
+- [x] Pair features + hard filters in DuckDB SQL (`modelling/matching/features.py`) — Daniel — done
+- [x] Policies: fit, greedy, LinUCB, LinTS + capacity price + propensities (`modelling/bandits/`) — Daniel — done
+- [x] Off-policy evaluation: IPS / SNIPS / DR (`modelling/experiments/ope.py`) — Daniel — done
+- [x] Notebook `modelling/notebooks/01_maker_ranking.ipynb` + figures for the pitch (marked simulated) — Daniel — done
+- [x] ~~`ranker_log` columns on `requests`~~: not needed, `events.results_shown` carries policy, propensity, score, position and posterior_version — Daniel — done
+- [x] LinTS decision layer live behind `/api/briefs/suggest` (`web/lib/server/ranker.ts`; Gemini fit score as prior, maker effect learned from answered requests) — Daniel — done
+- [x] Link `results_shown` to the brief it led to (`brief_sent.properties.results_shown_id`) — Daniel — done
+- [x] Ranker counts requests pending > 48 h as "no answer" (nothing sets `expired` yet) — Daniel — done
+- [ ] Run `ope.py` on real logs Sunday morning — Daniel — todo
+- [x] Hash holdout: ~15% of visitors get plain fit-order suggestions (arm `gemini_only`), logged the same way — Daniel — done
+- [ ] Tell Dylan: suggestion order now varies between calls by design; response shape unchanged — Daniel — todo
+
 ## Open decisions (Daniel + Dylan, next sync)
 - [ ] Buyer accounts: email only vs login for both sides (see supabase/SCHEMA.md)
 - [ ] Contact after match: email intro vs anonymous in-app messaging
