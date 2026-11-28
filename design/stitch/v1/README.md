@@ -21,7 +21,18 @@ Each folder: `code.html` (Stitch HTML + Tailwind, reference only, not production
 - `images/`: three background/interior photos generated in Stitch.
 
 ## Known issues to fix in the build
-- Screens still use the old orange accent (buttons, labels, background tint `#fff8f6`, `#ffb59f`, `#ffdbd1`…). Use the palette from the Mecenas DESIGN file.
+- ~~Orange accents~~ **Fixed:** all 9 screens recoloured to the Mecenas palette (theme tokens + leftover literals; Plus Jakarta Sans → Manrope); previews re-rendered. Only warm tones left are inside artwork photos, the taupe tag tint `#F1EADF` and the error red `#B3261E` (delete/errors only).
 - Leftover brand name "Atelier" in places; brand is **Mecenas**.
 - Copy mentions **escrow / payments secured** (home, sign-up, brief, piece detail…). The challenge rules forbid holding money this weekend: reword (e.g. "Payment is agreed directly between you and the artist").
 - No "Artist portfolio" screen in this export (directory and piece detail exist).
+
+## Mecenas palette (theme tokens used in every screen)
+| Role | Hex | Used for |
+|---|---|---|
+| Primary (olive) | `#4A5D3E` (hover `#3A4A30`) | buttons, links, active nav, chips, stars |
+| Secondary (taupe) | `#8C7B65`, tints `#F1EADF` `#D9CFC1` | tags, "Featured" |
+| Tertiary (forest) | `#232B20` | headings, body text, inverted buttons |
+| Neutral | page `#F4F4F2`, cards `#FFFFFF` / `#EDEDEA`, borders `#D6D6D1`, muted text `#6B6F66` | backgrounds, borders |
+| Error | `#B3261E` | delete and errors only |
+
+Fonts: Newsreader (headlines), Manrope (body, labels).
