@@ -16,14 +16,19 @@ export async function sendEmail(email: Email): Promise<boolean> {
     console.warn("RESEND_API_KEY not set; email not sent:", email.subject, "→", email.to);
     return false;
   }
+  // Testing without a verified domain: Resend's sandbox only delivers to the account owner, so
+  // EMAIL_REDIRECT_TO sends everything there and keeps the real recipient in the subject. Unset it for real users.
+  const redirect = process.env.EMAIL_REDIRECT_TO;
+  const to = redirect || email.to;
+  const subject = redirect ? `[to ${email.to}] ${email.subject}` : email.subject;
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.EMAIL_FROM || DEFAULT_FROM,
-        to: [email.to],
-        subject: email.subject,
+        to: [to],
+        subject,
         text: email.text,
         html: email.html ?? textToHtml(email.text),
         reply_to: email.replyTo,
