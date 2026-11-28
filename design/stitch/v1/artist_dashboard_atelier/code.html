@@ -1,0 +1,510 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "error-container": "#ffdad6",
+          "outline": "#8a726b",
+          "inverse-primary": "#ffb59f",
+          "surface-variant": "#e7e1df",
+          "background": "#fff8f6",
+          "on-tertiary-fixed-variant": "#49473f",
+          "surface-container-highest": "#e7e1df",
+          "on-error": "#ffffff",
+          "on-secondary": "#ffffff",
+          "surface-container": "#f3edea",
+          "secondary-fixed": "#e9e1dc",
+          "on-primary-fixed-variant": "#832707",
+          "surface-container-high": "#ede7e5",
+          "error": "#ba1a1a",
+          "on-tertiary-container": "#f7f1e6",
+          "on-tertiary": "#ffffff",
+          "secondary": "#625d5a",
+          "surface-dim": "#dfd9d7",
+          "tertiary-container": "#716e65",
+          "on-surface": "#1d1b1a",
+          "primary-fixed-dim": "#ffb59f",
+          "inverse-surface": "#32302f",
+          "surface": "#fff8f6",
+          "tertiary": "#58564d",
+          "primary-container": "#b84d2c",
+          "surface-container-low": "#f9f2f0",
+          "on-error-container": "#93000a",
+          "surface-tint": "#a33e1e",
+          "outline-variant": "#dec0b8",
+          "surface-bright": "#fff8f6",
+          "on-secondary-fixed": "#1e1b18",
+          "on-primary": "#ffffff",
+          "tertiary-fixed": "#e7e2d7",
+          "surface-container-lowest": "#ffffff",
+          "secondary-container": "#e9e1dc",
+          "on-tertiary-fixed": "#1d1c15",
+          "inverse-on-surface": "#f6efed",
+          "tertiary-fixed-dim": "#cbc6bb",
+          "on-background": "#1d1b1a",
+          "primary-fixed": "#ffdbd1",
+          "primary": "#983616",
+          "on-primary-container": "#ffefeb",
+          "on-surface-variant": "#57423c",
+          "on-secondary-container": "#686360",
+          "secondary-fixed-dim": "#ccc5c1",
+          "on-secondary-fixed-variant": "#4a4643",
+          "on-primary-fixed": "#3a0a00"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.75rem",
+          "space-xl": "3rem",
+          "margin": "2rem",
+          "gutter": "1.5rem",
+          "space-xs": "0.25rem",
+          "gutter-desktop": "2.5rem",
+          "margin-mobile": "1.25rem",
+          "space-sm": "0.5rem",
+          "gutter-mobile": "1rem",
+          "margin-desktop": "4rem",
+          "space-md": "1rem"
+        },
+        "fontFamily": {
+          "headline-md": ["Newsreader"],
+          "headline-lg-mobile": ["Newsreader"],
+          "label-md": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "headline-lg": ["Newsreader"],
+          "display-lg-mobile": ["Newsreader"],
+          "display-lg": ["Newsreader"],
+          "headline-sm": ["Newsreader"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "headline-md": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+          "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600"}],
+          "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+          "body-sm": ["13px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "body-md": ["15px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400"}],
+          "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "400"}],
+          "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+          "headline-sm": ["22px", {"lineHeight": "30px", "letterSpacing": "0em", "fontWeight": "500"}],
+          "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+          "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400"}]
+        }
+      }
+    }
+  }</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(26,24,23,0.03)] border-b border-secondary-container"><div class="h-20 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="browse" href="#"><img alt="Atelier Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCgODP2Rq287Lwebt4f-XRik-LzqwAypM1cq3TUli3uM33IBGq90omo826xUzt4MIlB79SSJ6BngWTLjpH1lvaTqpNge3cO522ZJAxU6ZHdRD0Jn_yEeqVtNB8dil1swbTIO3AP5RElJyzqKVdTwWHtbd11N0iIMYrrLECcsNUJoYKRop9kE9PzWzCMmTcagzQfCUkShtbwSpbWTdOs3AR6a3UTovvi1wdpzt8Bdv_i"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight ml-space-xs hidden sm:inline-block">Mecenas</span></a><nav class="hidden lg:flex items-center gap-space-lg ml-space-md" data-active-classes="text-primary border-b border-primary font-medium"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="browse" href="#">Browse</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="artists" href="#">Artists</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="create-a-brief" href="#">Create a brief</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="messages" href="#">Messages</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors px-space-sm py-space-xs" data-path="login" href="#">Log in</a><a class="inline-flex items-center justify-center bg-primary-container text-on-primary hover:bg-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors shadow-[0_2px_8px_-2px_rgba(26,24,23,0.08)]" data-path="join" href="#" style="background-color: rgb(74, 93, 62); color: rgb(255, 255, 255);">Get Started</a><div class="pl-space-xs hidden md:flex items-center"><a class="rounded-full ring-1 ring-secondary-container hover:ring-outline transition-all" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVc9YrO9V-VdkCcxA-33h1pI29jiwgrhNAUuXzgJs3Hw8am0mcJR_YzrLBjBxrV_eFWeQGBiwSALl6a3n5aRm1uleIumo5_Z9_j0JRLKa7Sdcr1B4rFxX5Xz1fRS9YfHvdxdm5jc8tez5CVwf_91wzhbOde_y308Rsik8XGwknx62UfgCHQfdxmbQBDCJYVdRv9ImS9hBvTadJ8SciqPGHIkxKReb1KpYIukDiT4k"></a></div><button class="lg:hidden flex items-center justify-center text-on-surface hover:text-primary p-space-xs transition-colors" type="button"><span class="material-symbols-outlined">menu</span></button></div></div></header><main class="w-full pt-20 min-h-[calc(100vh-20rem)]" style="background-color: rgb(244, 244, 242);"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop py-space-xl flex flex-col gap-space-xl"><section class="flex flex-col gap-space-lg">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-full font-label-md text-label-md uppercase" style="background-color: #DCE5D5; color: #161E13;">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+Verified Studio
+</span>
+<span class="font-label-md text-label-md uppercase tracking-wider" style="color: #6B6F66;">Bergen • Nordic Landscape &amp; Oil</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg" style="color: #232B20;">
+Studio Maren — Artist Dashboard
+</h1>
+<p class="font-body-lg text-body-lg max-w-2xl" style="color: #6B6F66;">
+Curate your portfolio, review incoming collector briefs, and manage active commissions in private salon mode.
+</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg font-label-lg text-label-lg transition-colors shadow-sm" onclick="openAddPieceModal()" style="background-color: #4A5D3E; color: #FFFFFF;" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+Add piece
+</button>
+</div>
+</div>
+<nav aria-label="Dashboard sections" class="flex items-center gap-space-sm overflow-x-auto p-space-xs rounded-xl" style="background-color: #EDEDEA; border: 1px solid #D6D6D1;">
+<button class="dashboard-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg shadow-sm transition-all whitespace-nowrap" data-tab="overview" onclick="switchTab('overview', this)" style="background-color: #FFFFFF; color: #4A5D3E; font-weight: 600;" type="button">
+Overview
+</button>
+<button class="dashboard-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-all whitespace-nowrap" data-tab="portfolio" onclick="switchTab('portfolio', this)" style="color: #6B6F66;" type="button">
+Portfolio
+</button>
+<button class="dashboard-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-all whitespace-nowrap inline-flex items-center gap-space-xs" data-tab="briefs" onclick="switchTab('briefs', this)" style="color: #6B6F66;" type="button">
+Briefs
+<span class="px-space-xs rounded-full font-label-sm text-label-sm" style="background-color: #DCE5D5; color: #161E13;">4</span>
+</button>
+<button class="dashboard-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-all whitespace-nowrap" data-tab="messages" onclick="switchTab('messages', this)" style="color: #6B6F66;" type="button">
+Messages
+</button>
+<button class="dashboard-tab px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-all whitespace-nowrap" data-tab="promotion" onclick="switchTab('promotion', this)" style="color: #6B6F66;" type="button">
+Promotion
+</button>
+</nav>
+</section>
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter" id="section-overview">
+<div class="rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-md hover:shadow-md transition-shadow" style="background-color: #FFFFFF; border: 1px solid #D6D6D1;">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md uppercase" style="color: #6B6F66;">New Briefs</span>
+<span class="font-display-lg text-display-lg" style="color: #232B20;">4</span>
+</div>
+<div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: #DCE5D5; color: #334528;">
+<span class="material-symbols-outlined">mail</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm px-space-sm py-space-xs rounded-lg" style="background-color: #EDEDEA;">
+<span class="font-body-sm text-body-sm" style="color: #6B6F66;">Pending review</span>
+<span class="font-label-md text-label-md" style="color: #4A5D3E;">+2 this week</span>
+</div>
+</div>
+<div class="rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-md hover:shadow-md transition-shadow" style="background-color: #FFFFFF; border: 1px solid #D6D6D1;">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md uppercase" style="color: #6B6F66;">Active Commissions</span>
+<span class="font-display-lg text-display-lg" style="color: #232B20;">3</span>
+</div>
+<div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: #EDEDEA; color: #232B20; border: 1px solid #D6D6D1;">
+<span class="material-symbols-outlined">palette</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-sm px-space-sm py-space-xs rounded-lg" style="background-color: #EDEDEA;">
+<span class="font-body-sm text-body-sm" style="color: #6B6F66;">In progress</span>
+<span class="font-label-md text-label-md" style="color: #232B20;">Next milestone in 5 days</span>
+</div>
+</div>
+<div class="rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-md hover:shadow-md transition-shadow" style="background-color: #FFFFFF; border: 1px solid #D6D6D1;">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md uppercase" style="color: #6B6F66;">Profile Views This Week</span>
+<div class="flex items-baseline gap-space-sm">
+<span class="font-display-lg text-display-lg" style="color: #232B20;">312</span>
+<span class="font-label-md text-label-md" style="color: #4A5D3E;">+18%</span>
+</div>
+</div>
+<svg aria-hidden="true" class="w-24 h-12" fill="none" style="color: #4A5D3E;" viewBox="0 0 96 48">
+<path d="M4 40 C 18 38, 24 28, 36 30 C 48 32, 54 16, 68 18 C 78 20, 84 8, 92 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="92" cy="6" fill="currentColor" r="3.5"></circle>
+</svg>
+</div>
+<div class="flex items-center justify-between pt-space-sm px-space-sm py-space-xs rounded-lg" style="background-color: #EDEDEA;">
+<span class="font-body-sm text-body-sm" style="color: #6B6F66;">Collector salon visits</span>
+<span class="font-label-md text-label-md" style="color: #232B20;">+18% from last week</span>
+</div>
+</div>
+</section>
+<section class="flex flex-col gap-space-lg" id="section-briefs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-md text-headline-md" style="color: #232B20;">Incoming Briefs</h2>
+<span class="px-space-sm py-space-xs rounded-full font-label-md text-label-md" id="briefs-count-badge" style="background-color: #DCE5D5; color: #161E13;">
+4 Pending
+</span>
+</div>
+<span class="font-body-sm text-body-sm hidden sm:inline" style="color: #6B6F66;">Anonymous collector inquiries • Curated by Mecenas</span>
+</div>
+<div class="flex flex-col gap-space-md">
+<article class="brief-card rounded-xl p-space-md md:p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg" style="background-color: #FFFFFF; border: 1px solid #D6D6D1;">
+<div class="flex flex-col sm:flex-row items-start gap-space-md flex-1 min-w-0">
+<div class="w-full sm:w-32 h-32 rounded-lg overflow-hidden shrink-0" style="background-color: #EDEDEA; border: 1px solid #D6D6D1;">
+<img alt="Fjord Dawn Study reference" class="w-full h-full object-cover" data-alt="Atmospheric oil painting reference of a Nordic fjord at dawn, soft muted slate blue water reflecting pale terracotta and warm ochre morning light, minimalist gallery aesthetic, textured linen canvas feel, calm and contemplative mood" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALIYbUG-ixFqJI0shTDQQFiwVRmaQEw-MU6PRsuobdC5cIGCtcbV5-zVolmgi6gMA3492juiPD6dX_f3psKcC3rv08LNHCY8NCITCl663JQfuArW7eHFuFMFgPwAvWyOmeIST1k9oxYrX1RbOPTGisjxv7FVwN_PckGcstY-aKEOP4DmX7H8uUkermJtjcpPJgmi6eIYopPcsSjsZmMdAEDAaj6qvb7rzxhLbzHPs">
+</div>
+<div class="flex flex-col gap-space-xs min-w-0">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase px-space-sm py-space-xs rounded-full" style="background-color: #EDEDEA; color: #6B6F66;">Brief #AT-409</span>
+<span class="font-body-sm text-body-sm" style="color: #6B6F66;">Received 4 hours ago</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm" style="color: #232B20;">Fjord Dawn Study — 90 × 120 cm oil on linen</h3>
+<p class="font-body-md text-body-md line-clamp-2" style="color: #6B6F66;">
+Collector seeks a serene, expansive coastal horizon with subtle palette-knife texture and warm morning light breaking through mist.
+</p>
+<div class="flex flex-wrap items-center gap-space-lg pt-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]" style="color: #6B6F66;">payments</span>
+<span class="font-label-lg text-label-lg" style="color: #232B20;">€480 – €650</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]" style="color: #6B6F66;">schedule</span>
+<span class="font-label-lg text-label-lg" style="color: #232B20;">3–5 weeks</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap sm:flex-nowrap items-center gap-space-sm shrink-0">
+<button class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors" onclick="handleBriefAction(this, 'accepted')" style="background-color: #4A5D3E; color: #FFFFFF;" type="button">
+Accept
+</button>
+<button class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors" onclick="handleBriefAction(this, 'declined')" style="background-color: #EDEDEA; color: #232B20; border: 1px solid #D6D6D1;" type="button">
+Decline
+</button>
+<button class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors inline-flex items-center gap-space-xs" onclick="showToast('Opening private Atelier thread for Brief #AT-409')" style="background-color: #EDEDEA; color: #232B20; border: 1px solid #D6D6D1;" type="button">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+Message
+</button>
+</div>
+</article>
+<article class="brief-card rounded-xl p-space-md md:p-space-lg shadow-sm hover:shadow-md transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg" style="background-color: #FFFFFF; border: 1px solid #D6D6D1;">
+<div class="flex flex-col sm:flex-row items-start gap-space-md flex-1 min-w-0">
+<div class="w-full sm:w-32 h-32 rounded-lg overflow-hidden shrink-0" style="background-color: #EDEDEA; border: 1px solid #D6D6D1;">
+<img alt="Ochre Ridge Commission reference" class="w-full h-full object-cover" data-alt="Minimalist Nordic mountain ridge painting in warm umber, raw sienna, and soft alabaster tones, subtle impasto brushwork on raw linen, museum gallery lighting, serene and architectural composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBabQZMeEODqh16UVsHeaLosIDjaHwh8j81B4i81oxo6lKxP63eL5cWCjgvSaovplUn3pOdmK2Qc7bz9UQbUN8YbHG33FRMDNvsCjlNG_oZK39sUPb_00f5nqELGKYemB2gfWr7A3sIjxUe8eD8jfq7ebxbmDbrQVeqQrzetlCWXaM0ILQBohFoSH9PCxMOYdqzVs0AnBQ1HTy6dfCjeSJU0bDZhBhsrL7ZB_wLzww">
+</div>
+<div class="flex flex-col gap-space-xs min-w-0">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase px-space-sm py-space-xs rounded-full" style="background-color: #EDEDEA; color: #6B6F66;">Brief #AT-406</span>
+<span class="font-body-sm text-body-sm" style="color: #6B6F66;">Received 2 days ago</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm" style="color: #232B20;">Warm Ochre Ridge — 70 × 100 cm oil on canvas</h3>
+<p class="font-body-md text-body-md line-clamp-2" style="color: #6B6F66;">
+Private residence in Oslo looking for an earth-toned companion piece inspired by your Ochre Ridge series.
+</p>
+<div class="flex flex-wrap items-center gap-space-lg pt-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]" style="color: #6B6F66;">payments</span>
+<span class="font-label-lg text-label-lg" style="color: #232B20;">€520 – €700</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]" style="color: #6B6F66;">schedule</span>
+<span class="font-label-lg text-label-lg" style="color: #232B20;">4–6 weeks</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap sm:flex-nowrap items-center gap-space-sm shrink-0">
+<button class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors" onclick="handleBriefAction(this, 'accepted')" style="background-color: #4A5D3E; color: #FFFFFF;" type="button">
+Accept
+</button>
+<button class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors" onclick="handleBriefAction(this, 'declined')" style="background-color: #EDEDEA; color: #232B20; border: 1px solid #D6D6D1;" type="button">
+Decline
+</button>
+<button class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors inline-flex items-center gap-space-xs" onclick="showToast('Opening private Atelier thread for Brief #AT-406')" style="background-color: #EDEDEA; color: #232B20; border: 1px solid #D6D6D1;" type="button">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span>
+Message
+</button>
+</div>
+</article>
+</div>
+</section>
+<section class="flex flex-col gap-space-lg" id="section-portfolio">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<h2 class="font-headline-md text-headline-md" style="color: #232B20;">Portfolio</h2>
+<p class="font-body-sm text-body-sm" style="color: #6B6F66;">Published works visible to collectors and curators on Mecenas.</p>
+</div>
+<button class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg font-label-lg text-label-lg transition-colors shadow-sm self-start sm:self-auto" onclick="openAddPieceModal()" style="background-color: #4A5D3E; color: #FFFFFF;" type="button">
+<span class="material-symbols-outlined text-[18px]">add_photo_alternate</span>
+Add piece
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<article class="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col" style="background-color: #FFFFFF; border: 1px solid #D6D6D1;">
+<div class="aspect-[4/3] w-full overflow-hidden relative group" style="background-color: #EDEDEA;">
+<img alt="Silent Dawn over Sognefjord" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Contemporary oil painting of Sognefjord at silent dawn, glassy dark teal water reflecting soft rose and warm ivory sky, subtle atmospheric mist, museum-grade framing aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNlQF9Fr7SXBmmjfNjis9P_6Bo3msYDbg4WFJq84OAL5Z8FWIueprEi8w4gHkleTVECZQJSCHsK-aVf4fRiNmIjy9v0IbtHFqx8jHGbJtknyWoHSNeWdKwRLlgdN4OcDXCavF_V-Wn5llAriWfrwLQqf-XYIvGm0tznCGHuyC8W6FzAND9iALfcv0FEpjhyhgG2fsGzh1mm50dMmOR5FxXPlOeKehjvAs-7XyfQ88">
+<button aria-label="Edit piece" class="absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition-colors" onclick="showToast('Editing Silent Dawn over Sognefjord')" style="background-color: rgba(255, 255, 255, 0.9); color: #232B20; border: 1px solid #D6D6D1;" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-space-xs">
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm" style="color: #232B20;">Silent Dawn over Sognefjord</h3>
+</div>
+<p class="font-body-sm text-body-sm" style="color: #6B6F66;">Oil on Belgian linen • 90 × 120 cm</p>
+<div class="flex items-center justify-between pt-space-sm">
+<span class="font-label-lg text-label-lg" style="color: #4A5D3E; font-weight: 600;">€1,450</span>
+<span class="font-label-sm text-label-sm uppercase px-space-sm py-space-xs rounded-full" style="background-color: #DCE5D5; color: #161E13;">Available</span>
+</div>
+</div>
+</article>
+<article class="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col" style="background-color: #FFFFFF; border: 1px solid #D6D6D1;">
+<div class="aspect-[4/3] w-full overflow-hidden relative group" style="background-color: #EDEDEA;">
+<img alt="Winter Mist at Hardanger" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Minimalist winter landscape painting of Hardangervidda plateau in soft mist, muted charcoal, pale alabaster snow, and warm grey-brown horizon, fine oil brushwork on linen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGVKMAXPExYB7JRcYNxEZ_0A64m2kItA2pir-oPWWRoB3lAP5IoZTve4rd8-LlZTKhZtucAdK432rrV4WKqe8BNKPkYXBhMM4nXPUhllkAdcTFqWXFmnrAoxHCI2ds_5EPmmov7W6G7Nogb8UCngWHZSVU9B54PHdHBTF9dJNGoXXRr4TRQrkHKcTFQAte2F3SvF4hPFU3TyLv_ciW2BCgcZ08M29CrB91hwtNm-U">
+<button aria-label="Edit piece" class="absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition-colors" onclick="showToast('Editing Winter Mist at Hardanger')" style="background-color: rgba(255, 255, 255, 0.9); color: #232B20; border: 1px solid #D6D6D1;" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-space-xs">
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm" style="color: #232B20;">Winter Mist at Hardanger</h3>
+</div>
+<p class="font-body-sm text-body-sm" style="color: #6B6F66;">Oil &amp; cold wax on panel • 80 × 80 cm</p>
+<div class="flex items-center justify-between pt-space-sm">
+<span class="font-label-lg text-label-lg" style="color: #4A5D3E; font-weight: 600;">€1,180</span>
+<span class="font-label-sm text-label-sm uppercase px-space-sm py-space-xs rounded-full" style="background-color: #DCE5D5; color: #161E13;">Available</span>
+</div>
+</div>
+</article>
+<article class="rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col" style="background-color: #FFFFFF; border: 1px solid #D6D6D1;">
+<div class="aspect-[4/3] w-full overflow-hidden relative group" style="background-color: #EDEDEA;">
+<img alt="Ochre Ridge" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Abstracted Nordic mountain ridge in warm ochre, terracotta earth, and raw umber tones, expressive yet calm palette knife texture, gallery-lit oil painting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR2Q0zG2oCn5vNCnPQe8e6NFCmXCYeyFKoK3oeNsVmS9Q12r5Tkxzh08bANhn6hjpSLWG2KqYJz2ufviRlUQo7qB3zl7_09Ldqk7sxtQACMY-prlr6HgJXO93M0XQ1iG1xl3I9Ul0_gsYlu5c75-crb6ABxlXgmYLwBX3qNHgXpZxqdYPnkkit8dKj5KGYcVVOknhlCw5uDC3KemMhM0dzHEjPJiRBqNfTOVH-4dQ">
+<button aria-label="Edit piece" class="absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition-colors" onclick="showToast('Editing Ochre Ridge')" style="background-color: rgba(255, 255, 255, 0.9); color: #232B20; border: 1px solid #D6D6D1;" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-space-xs">
+<div class="flex items-start justify-between gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm" style="color: #232B20;">Ochre Ridge</h3>
+</div>
+<p class="font-body-sm text-body-sm" style="color: #6B6F66;">Oil on raw linen • 100 × 130 cm</p>
+<div class="flex items-center justify-between pt-space-sm">
+<span class="font-label-lg text-label-lg" style="color: #4A5D3E; font-weight: 600;">€1,680</span>
+<span class="font-label-sm text-label-sm uppercase px-space-sm py-space-xs rounded-full" style="background-color: #EDEDEA; color: #232B20; border: 1px solid #D6D6D1;">Commissioned</span>
+</div>
+</div>
+</article>
+</div>
+</section>
+<section class="rounded-xl p-space-lg md:p-space-xl flex flex-col md:flex-row md:items-center justify-between gap-space-lg" id="section-promotion" style="background-color: rgb(237, 237, 234); border: 1px solid rgb(214, 214, 209);">
+<div class="flex flex-col gap-space-xs max-w-2xl">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined" style="color: #4A5D3E;">auto_awesome</span>
+<h2 class="font-headline-md text-headline-md" style="color: #232B20;">Get featured</h2>
+</div>
+<p class="font-body-md text-body-md" style="color: #6B6F66;">Regular sellers are featured automatically in Mecenas’s seasonal curatorial dispatches and collector salon spotlights. Toggle this preference to opt in or pause editorial spotlighting.</p>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<span class="font-label-lg text-label-lg" id="featured-status-label" style="color: #4A5D3E; font-weight: 600;">Enabled</span>
+<button aria-checked="true" class="relative inline-flex h-8 w-14 items-center rounded-full transition-colors focus:outline-none" id="featured-toggle" onclick="toggleFeatured(this)" role="switch" style="background-color: #4A5D3E;" type="button">
+<span class="inline-block h-6 w-6 transform rounded-full bg-on-primary transition-transform translate-x-7 shadow-sm" id="featured-toggle-knob"></span>
+</button>
+</div>
+</section></div>
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-surface/85 backdrop-blur-md p-space-md" id="add-piece-modal">
+<div class="rounded-xl shadow-xl w-full max-w-lg p-space-lg flex flex-col gap-space-md" style="background-color: #FFFFFF; border: 1px solid #D6D6D1;">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md" style="color: #232B20;">Add portfolio piece</h3>
+<button class="p-space-xs rounded-lg" onclick="closeAddPieceModal()" style="color: #6B6F66;" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-space-md" onsubmit="submitAddPiece(event)">
+<div class="rounded-lg p-space-md flex flex-col items-center justify-center gap-space-xs text-center cursor-pointer transition-colors" style="background-color: #EDEDEA; border: 1px dashed #D6D6D1;">
+<span class="material-symbols-outlined text-[28px]" style="color: #4A5D3E;">cloud_upload</span>
+<span class="font-label-lg text-label-lg" style="color: #232B20;">Upload high-resolution artwork image</span>
+<span class="font-body-sm text-body-sm" style="color: #6B6F66;">JPG, PNG or TIFF up to 25 MB</span>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md uppercase" style="color: #6B6F66;">Title</label>
+<input class="rounded-lg px-space-md py-space-sm font-body-md text-body-md focus:outline-none" placeholder="e.g., Dusk at Aurlandsfjord" required="" style="background-color: #EDEDEA; color: #232B20; border: 1px solid #D6D6D1;" type="text">
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md uppercase" style="color: #6B6F66;">Category</label>
+<select class="rounded-lg px-space-md py-space-sm font-body-md text-body-md focus:outline-none" style="background-color: #EDEDEA; color: #232B20; border: 1px solid #D6D6D1;">
+<option>Landscape</option>
+<option>Abstract</option>
+<option>Figurative</option>
+<option>Still Life</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md uppercase" style="color: #6B6F66;">Categories</label>
+<input class="rounded-lg px-space-md py-space-sm font-body-md text-body-md focus:outline-none" placeholder="e.g., Oil on linen, Landscape" required="" style="background-color: #EDEDEA; color: #232B20; border: 1px solid #D6D6D1;" type="text">
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md uppercase" style="color: #6B6F66;">Size</label>
+<input class="rounded-lg px-space-md py-space-sm font-body-md text-body-md focus:outline-none" placeholder="e.g., 90 × 120 cm" required="" style="background-color: #EDEDEA; color: #232B20; border: 1px solid #D6D6D1;" type="text">
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-label-md uppercase" style="color: #6B6F66;">Price (€)</label>
+<input class="rounded-lg px-space-md py-space-sm font-body-md text-body-md focus:outline-none" placeholder="1450" required="" style="background-color: #EDEDEA; color: #232B20; border: 1px solid #D6D6D1;" type="number">
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-sm">
+<button class="px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors" onclick="closeAddPieceModal()" style="background-color: #EDEDEA; color: #232B20; border: 1px solid #D6D6D1;" type="button">
+Cancel
+</button>
+<button class="px-space-lg py-space-sm rounded-lg font-label-lg text-label-lg transition-colors" style="background-color: #4A5D3E; color: #FFFFFF;" type="submit">
+Publish piece
+</button>
+</div>
+</form>
+</div>
+</div>
+<div class="hidden fixed bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-space-lg py-space-sm rounded-lg shadow-lg font-body-sm text-body-sm" id="studio-toast"></div>
+</div>
+<script>
+  function switchTab(tabName, el) {
+    document.querySelectorAll('.dashboard-tab').forEach(btn => {
+      btn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      btn.classList.add('text-on-surface-variant');
+    });
+    el.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+    el.classList.remove('text-on-surface-variant');
+
+    const target = document.getElementById('section-' + tabName);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (tabName === 'messages') {
+      showToast('Viewing Atelier private salon messages');
+    }
+  }
+
+  function handleBriefAction(btn, action) {
+    const card = btn.closest('.brief-card');
+    if (!card) return;
+    if (action === 'accepted') {
+      showToast('Commission brief accepted. Moving to Active Commissions.');
+      card.style.opacity = '0.6';
+    } else {
+      showToast('Commission brief declined.');
+      card.style.display = 'none';
+    }
+  }
+
+  function toggleFeatured(btn) {
+    const isChecked = btn.getAttribute('aria-checked') === 'true';
+    const nextState = !isChecked;
+    btn.setAttribute('aria-checked', String(nextState));
+    const knob = document.getElementById('featured-toggle-knob');
+    const label = document.getElementById('featured-status-label');
+
+    if (nextState) {
+      btn.classList.remove('bg-surface-container-highest');
+      btn.classList.add('bg-primary-container');
+      knob.classList.remove('translate-x-1');
+      knob.classList.add('translate-x-7');
+      label.textContent = 'Enabled';
+      label.classList.remove('text-secondary');
+      label.classList.add('text-primary');
+    } else {
+      btn.classList.remove('bg-primary-container');
+      btn.classList.add('bg-surface-container-highest');
+      knob.classList.remove('translate-x-7');
+      knob.classList.add('translate-x-1');
+      label.textContent = 'Paused';
+      label.classList.remove('text-primary');
+      label.classList.add('text-secondary');
+    }
+  }
+
+  function openAddPieceModal() {
+    document.getElementById('add-piece-modal').classList.remove('hidden');
+  }
+
+  function closeAddPieceModal() {
+    document.getElementById('add-piece-modal').classList.add('hidden');
+  }
+
+  function submitAddPiece(e) {
+    e.preventDefault();
+    closeAddPieceModal();
+    showToast('New portfolio piece published to Studio Maren.');
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById('studio-toast');
+    toast.textContent = message;
+    toast.classList.remove('hidden');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => {
+      toast.classList.add('hidden');
+    }, 3000);
+  }
+</script></main><footer class="w-full bg-surface-container-low border-t border-secondary-container mt-space-xl" style="background-color: rgb(237, 237, 234); border-color: rgb(214, 214, 209);"><div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop py-space-xl flex flex-col items-center text-center"><nav class="flex flex-wrap items-center justify-center gap-x-space-lg gap-y-space-sm mb-space-lg"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="about" href="#">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="for-artists" href="#">For artists</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="privacy" href="#">Privacy</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="terms" href="#">Terms</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="help" href="#">Help</a></nav><div class="max-w-xl mx-auto mb-space-lg"><p class="font-body-sm text-body-sm text-on-surface-variant italic">Artists and buyers stay anonymous; all conversations happen on Mecenas.</p></div><div class="w-full flex flex-col sm:flex-row items-center justify-between pt-space-lg border-t border-secondary-container/60 gap-space-sm"><div class="flex items-center gap-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary px-space-sm py-space-xs rounded-full border border-secondary-container bg-surface-container-lowest">Curated Commission Salon</span></div><p class="font-body-sm text-body-sm text-secondary">© 2025 Mecenas Art Institute. All rights reserved.</p></div></div></footer>
+
+</body></html>

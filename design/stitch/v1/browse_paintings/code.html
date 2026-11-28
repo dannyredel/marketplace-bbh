@@ -1,0 +1,545 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "error-container": "#ffdad6",
+          "outline": "#8a726b",
+          "inverse-primary": "#ffb59f",
+          "surface-variant": "#e7e1df",
+          "background": "#fff8f6",
+          "on-tertiary-fixed-variant": "#49473f",
+          "surface-container-highest": "#e7e1df",
+          "on-error": "#ffffff",
+          "on-secondary": "#ffffff",
+          "surface-container": "#f3edea",
+          "secondary-fixed": "#e9e1dc",
+          "on-primary-fixed-variant": "#832707",
+          "surface-container-high": "#ede7e5",
+          "error": "#ba1a1a",
+          "on-tertiary-container": "#f7f1e6",
+          "on-tertiary": "#ffffff",
+          "secondary": "#625d5a",
+          "surface-dim": "#dfd9d7",
+          "tertiary-container": "#716e65",
+          "on-surface": "#1d1b1a",
+          "primary-fixed-dim": "#ffb59f",
+          "inverse-surface": "#32302f",
+          "surface": "#fff8f6",
+          "tertiary": "#58564d",
+          "primary-container": "#b84d2c",
+          "surface-container-low": "#f9f2f0",
+          "on-error-container": "#93000a",
+          "surface-tint": "#a33e1e",
+          "outline-variant": "#dec0b8",
+          "surface-bright": "#fff8f6",
+          "on-secondary-fixed": "#1e1b18",
+          "on-primary": "#ffffff",
+          "tertiary-fixed": "#e7e2d7",
+          "surface-container-lowest": "#ffffff",
+          "secondary-container": "#e9e1dc",
+          "on-tertiary-fixed": "#1d1c15",
+          "inverse-on-surface": "#f6efed",
+          "tertiary-fixed-dim": "#cbc6bb",
+          "on-background": "#1d1b1a",
+          "primary-fixed": "#ffdbd1",
+          "primary": "#983616",
+          "on-primary-container": "#ffefeb",
+          "on-surface-variant": "#57423c",
+          "on-secondary-container": "#686360",
+          "secondary-fixed-dim": "#ccc5c1",
+          "on-secondary-fixed-variant": "#4a4643",
+          "on-primary-fixed": "#3a0a00"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.75rem",
+          "space-xl": "3rem",
+          "margin": "2rem",
+          "gutter": "1.5rem",
+          "space-xs": "0.25rem",
+          "gutter-desktop": "2.5rem",
+          "margin-mobile": "1.25rem",
+          "space-sm": "0.5rem",
+          "gutter-mobile": "1rem",
+          "margin-desktop": "4rem",
+          "space-md": "1rem"
+        },
+        "fontFamily": {
+          "headline-md": ["Newsreader"],
+          "headline-lg-mobile": ["Newsreader"],
+          "label-md": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "headline-lg": ["Newsreader"],
+          "display-lg-mobile": ["Newsreader"],
+          "display-lg": ["Newsreader"],
+          "headline-sm": ["Newsreader"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "headline-md": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+          "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600"}],
+          "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+          "body-sm": ["13px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "body-md": ["15px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400"}],
+          "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "400"}],
+          "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+          "headline-sm": ["22px", {"lineHeight": "30px", "letterSpacing": "0em", "fontWeight": "500"}],
+          "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+          "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400"}]
+        }
+      }
+    }
+  }</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(26,24,23,0.03)] border-b border-secondary-container"><div class="h-20 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="browse" href="#"><img alt="Mecenas Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCgODP2Rq287Lwebt4f-XRik-LzqwAypM1cq3TUli3uM33IBGq90omo826xUzt4MIlB79SSJ6BngWTLjpH1lvaTqpNge3cO522ZJAxU6ZHdRD0Jn_yEeqVtNB8dil1swbTIO3AP5RElJyzqKVdTwWHtbd11N0iIMYrrLECcsNUJoYKRop9kE9PzWzCMmTcagzQfCUkShtbwSpbWTdOs3AR6a3UTovvi1wdpzt8Bdv_i"><span class="font-headline-sm text-headline-sm" style="color: rgb(74, 93, 62);">4.97 ★</span></a><nav class="hidden lg:flex items-center gap-space-lg ml-space-md" data-active-classes="text-primary border-b border-primary font-medium"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="browse" href="#">Browse</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="browse-paintings" href="#">Paintings</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="artists" href="#">Artists</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="create-a-brief" href="#">Create a brief</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="messages" href="#">Messages</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors px-space-sm py-space-xs" data-path="login" href="#">Log in</a><a class="inline-flex items-center justify-center bg-primary-container text-on-primary hover:bg-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors shadow-[0_2px_8px_-2px_rgba(26,24,23,0.08)]" data-path="join" href="#">Get Started</a><div class="pl-space-xs hidden md:flex items-center"><a class="rounded-full ring-1 ring-secondary-container hover:ring-outline transition-all" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVc9YrO9V-VdkCcxA-33h1pI29jiwgrhNAUuXzgJs3Hw8am0mcJR_YzrLBjBxrV_eFWeQGBiwSALl6a3n5aRm1uleIumo5_Z9_j0JRLKa7Sdcr1B4rFxX5Xz1fRS9YfHvdxdm5jc8tez5CVwf_91wzhbOde_y308Rsik8XGwknx62UfgCHQfdxmbQBDCJYVdRv9ImS9hBvTadJ8SciqPGHIkxKReb1KpYIukDiT4k"></a></div><button class="lg:hidden flex items-center justify-center text-on-surface hover:text-primary p-space-xs transition-colors" type="button"><span class="material-symbols-outlined">menu</span></button></div></div><div class="w-full bg-surface-container-low/70 border-t border-secondary-container/40"><div class="h-10 max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop flex items-center justify-between overflow-x-auto"><div class="flex items-center gap-space-xs text-on-surface-variant"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="browse" href="#">Browse</a><span class="material-symbols-outlined text-[14px] text-outline">chevron_right</span><nav class="flex items-center gap-space-xs" data-active-classes="text-primary font-semibold"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" data-path="browse-paintings" href="#">Paintings</a></nav></div><nav class="hidden sm:flex items-center gap-space-md ml-auto" data-active-classes="text-primary border-b border-primary"><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase tracking-wider py-space-xs" data-path="browse-paintings" href="#">Paintings</a><a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors uppercase tracking-wider py-space-xs" data-path="browse" href="#">All Mediums</a></nav></div></div></header><style>
+  /* Mecenas Editorial Curatorial Olive & Grey palette overrides */
+  .bg-primary-container { background-color: #4a5d3e !important; }
+  .hover\:bg-primary:hover { background-color: #3b4b32 !important; }
+  .text-primary, a.text-primary { color: #3b4b32 !important; }
+  .hover\:text-primary:hover { color: #3b4b32 !important; }
+  .group:hover .group-hover\:text-primary { color: #3b4b32 !important; }
+  .border-primary { border-color: #4a5d3e !important; }
+  .border-secondary-container { border-color: #e7e7e5 !important; }
+  .border-secondary-container\/40 { border-color: rgba(231, 231, 229, 0.4) !important; }
+  .border-secondary-container\/60 { border-color: rgba(231, 231, 229, 0.6) !important; }
+  .bg-secondary-container { background-color: #f4f4f2 !important; }
+  .bg-surface-container-high { background-color: #e7e7e5 !important; }
+  .bg-surface-container-low { background-color: #f4f4f2 !important; }
+  .bg-inverse-surface { background-color: #3b4b32 !important; }
+  .text-inverse-on-surface { color: #f4f4f2 !important; }
+</style><main class="w-full pt-[7.5rem] min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- Subtle Header & Editorial Hero -->
+<section class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop pt-space-lg pb-space-md">
+<!-- Breadcrumb Lineage -->
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md mb-space-sm">
+<a class="hover:text-primary transition-colors" href="#">Browse</a>
+<span class="material-symbols-outlined text-[13px] text-outline">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Mediums</a>
+<span class="material-symbols-outlined text-[13px] text-outline">chevron_right</span>
+<span class="text-on-surface font-semibold">Paintings</span>
+</div>
+<!-- Title & Editorial Dossier -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md pb-space-lg">
+<div class="max-w-2xl">
+<div class="flex items-center gap-space-sm mb-space-xs">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Paintings</h1>
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm tracking-widest uppercase">
+            142 Artists • 840 Works
+          </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Explore original paintings across oil, acrylic, gouache, and mineral tempera. Connect anonymously with independent studio painters to commission bespoke compositions scaled to your interior.
+        </p>
+</div>
+<!-- Quick Curatorial Highlight Stats -->
+<div class="flex items-center gap-space-lg pt-space-xs lg:pt-0">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">Median Commission</span>
+<span class="font-headline-sm text-headline-sm" style="color: rgb(74, 93, 62);">4.97 ★</span>
+</div>
+<div class="w-px h-8 bg-surface-container-highest"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">Turnaround Avg</span>
+<span class="font-headline-sm text-headline-sm" style="color: rgb(74, 93, 62);">4.97 ★</span>
+</div>
+<div class="w-px h-8 bg-surface-container-highest"></div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-outline">Client Rating</span>
+<span class="font-headline-sm text-headline-sm" style="color: rgb(74, 93, 62);">4.97 ★</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Filter & Search Console Section -->
+<section class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop mb-space-lg">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<!-- Search Row -->
+<div class="flex flex-col md:flex-row items-center gap-space-sm mb-space-md">
+<div class="relative w-full flex items-center bg-surface-container-low rounded-lg px-space-md py-space-sm">
+<span class="material-symbols-outlined text-outline text-[20px] mr-space-xs select-none">search</span>
+<input class="w-full bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none" placeholder="Search paintings by subject, palette, technique... e.g. misty pine forest oil study" type="text">
+<button aria-label="Voice search" class="text-outline hover:text-primary transition-colors p-space-xs flex items-center" type="button">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+</button>
+</div>
+<button class="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-space-xs bg-primary-container hover:bg-primary text-on-primary px-space-lg py-space-sm rounded-lg font-label-lg text-label-lg transition-colors shadow-sm">
+<span>Find Works</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<!-- Filter Controls Strip -->
+<div class="flex flex-wrap items-center justify-between gap-y-space-sm gap-x-space-md pt-space-xs">
+<div class="flex flex-wrap items-center gap-space-xs">
+<!-- Style Dropdown / Pills -->
+<div class="relative inline-block">
+<button class="inline-flex items-center gap-space-xs bg-surface-container-low hover:bg-surface-container text-on-surface px-space-md py-1.5 rounded-full font-label-md text-label-md transition-colors">
+<span class="text-outline font-normal">Style:</span>
+<span class="font-semibold">All</span>
+<span class="material-symbols-outlined text-[14px] text-outline">expand_more</span>
+</button>
+</div>
+<!-- Size Filter -->
+<div class="relative inline-block">
+<button class="inline-flex items-center gap-space-xs bg-surface-container-low hover:bg-surface-container text-on-surface px-space-md py-1.5 rounded-full font-label-md text-label-md transition-colors">
+<span class="text-outline font-normal">Size:</span>
+<span class="font-semibold">Any Dimension</span>
+<span class="material-symbols-outlined text-[14px] text-outline">expand_more</span>
+</button>
+</div>
+<!-- Price Filter -->
+<div class="relative inline-block">
+<button class="inline-flex items-center gap-space-xs bg-surface-container-low hover:bg-surface-container text-on-surface px-space-md py-1.5 rounded-full font-label-md text-label-md transition-colors">
+<span class="text-outline font-normal">Price:</span>
+<span class="font-semibold">Under €600</span>
+<span class="material-symbols-outlined text-[14px] text-outline">expand_more</span>
+</button>
+</div>
+<!-- Medium Chip Tag -->
+<div class="hidden sm:inline-flex items-center gap-1 bg-surface-container-high text-on-surface px-space-md py-1.5 rounded-full font-label-md text-label-md">
+<span>Oil on Linen</span>
+<button class="hover:text-primary flex items-center ml-1"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</div>
+<!-- Accepts Commissions Pill Toggle -->
+<button class="inline-flex items-center gap-space-xs bg-inverse-surface text-inverse-on-surface px-space-md py-1.5 rounded-full font-label-md text-label-md transition-all shadow-sm" id="commission-toggle" onclick="this.classList.toggle('bg-inverse-surface'); this.classList.toggle('text-inverse-on-surface'); this.classList.toggle('bg-surface-container-low'); this.classList.toggle('text-on-surface');">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Accepting Commissions</span>
+</button>
+</div>
+<!-- Reset Button -->
+<button class="font-label-md text-label-md text-outline hover:text-primary transition-colors underline underline-offset-4 flex items-center gap-1">
+<span>Reset Filters</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Sticky Segmented Mode & Sort Bar -->
+<section class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop mb-space-md">
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-sm pb-space-xs">
+<!-- Switcher Between Artworks & Artist Portfolios -->
+<div class="inline-flex p-1 bg-surface-container-high rounded-full">
+<button class="px-space-md py-1 rounded-full bg-surface-container-lowest font-label-sm text-label-sm text-on-surface shadow-sm font-semibold transition-all">
+          Artworks (840)
+        </button>
+<button class="px-space-md py-1 rounded-full text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all">
+          Artists (142)
+        </button>
+</div>
+<!-- Result Counter & Sort -->
+<div class="flex items-center gap-space-md w-full sm:w-auto justify-between sm:justify-end">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing 9 of 840 pieces</span>
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">Sort:</span>
+<div class="relative">
+<select class="bg-surface-container-lowest text-on-surface font-label-sm text-label-sm rounded-lg px-space-sm py-1.5 pr-space-lg appearance-none cursor-pointer focus:outline-none shadow-sm">
+<option selected="">Curator's Recommendation</option>
+<option>Recently Added</option>
+<option>Price: Ascending (€)</option>
+<option>Price: Descending (€)</option>
+<option>Commission Turnaround</option>
+</select>
+<span class="material-symbols-outlined text-[14px] text-outline absolute right-2 top-2 pointer-events-none">unfold_more</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Masonry / Curated Editorial Grid -->
+<section class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop mb-space-xl">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md md:gap-space-lg items-start">
+<!-- COLUMN 1 -->
+<div class="flex flex-col gap-space-md md:gap-space-lg">
+<!-- CARD 1: Landscape (Tall) -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+<div class="relative overflow-hidden bg-surface-container aspect-[3/4]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="An ethereal Norwegian fjord landscape at dawn painted in warm tonalist oil technique. Muted terracotta, golden ochre, and deep slate waters gently mirroring towering mountains under a misty amber sky. Subtle expressive brushwork, impasto texture on water highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkE6m-QFYyxWIt0KisMk6jKz4b8TmWXW7z3UwuKfMky85XpV5r8dTqjqek4cqvTVmT23GPxY8TFVq7oZ8c1QWSjpH6pB1YxwWYS4g2-qRfbzebZHXQjS6su4ZccVuUnRw8DUFkIgnUbcfrcnyvGmX2_vnrhxRlRt1rnE5DN7SwFo6M_Srtnz4KNcRSfY2KDiZ3GU7PCfRL7Vj4yKMIHxgr8LVW_DNOj9mgoh472pA">
+<div class="absolute top-3 left-3 flex items-center gap-2">
+<span class="curator-badge font-label-sm text-label-sm px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm font-semibold">Curator Pick</span>
+</div>
+<button aria-label="Save to curated list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary'); this.querySelector('span').style.fontVariationSettings = this.querySelector('span').style.fontVariationSettings === &quot;'FILL' 1&quot; ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="bg-surface/95 backdrop-blur-md px-space-sm py-1.5 rounded-lg flex items-center justify-between text-on-surface shadow-sm">
+<span class="font-label-sm text-label-sm">Oil on Belgian linen • 80×100 cm</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Inquire</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-1">
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Silent Dawn over Sognefjord</h2>
+<span class="font-label-md text-label-md font-semibold text-on-surface">from €480</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span>Studio Maren</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-primary font-label-sm text-label-sm uppercase">Open for Briefs</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Bergen</span>
+</div>
+</div>
+</article>
+<!-- CARD 4: Botanical Still Life (Square) -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+<div class="relative overflow-hidden bg-surface-container aspect-square">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="An intimate botanical still life painting featuring ripe persimmons and quince resting on an earthen ceramic dish. Rich egg tempera and gouache matte finish with soft warm terracotta shadows, sage green leaves, and delicate craquelure texture on a muted alabaster background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2AMCt8YC7zY5MEUG7vvFixtbUgF9Cl81GxPaED_cCob1926l0BhcWdzJbEL8hviYcqhWdyXz4xenCKG_9k5JrMyRFFN443yYqGT-Bf9rtF2Bno70uHh70ZBLBRTvc3Y6YxgcEnJ41RAOzcxVgfT0H0NGyzx-dzcHc_nIvV1fs_WE-zvtw-paRK1hAhkBoaloSPgzRivU3_BCnBUbFro7V5X8llgyDXzTB_CuZ2O4">
+<button aria-label="Save to list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary'); this.querySelector('span').style.fontVariationSettings = this.querySelector('span').style.fontVariationSettings === &quot;'FILL' 1&quot; ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1">
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Persimmons &amp; Quince</h2>
+<span class="font-label-md text-label-md font-semibold text-on-surface">from €290</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span>Kohaku Studio</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-outline">Gouache on Board</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Kyoto</span>
+</div>
+</div>
+</article>
+<!-- CARD 7: Textured Still Life (Compact Landscape) -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+<div class="relative overflow-hidden bg-surface-container aspect-[4/3]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Tactile modern still life featuring wild dried fennel stalks inside a rustic terracotta vessel beside an unpeeled fig. Heavy palette knife impasto texture with cold wax and oil medium, muted chalky earthy tones and warm umber undertones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3kPGUSC68zS0LBK2Gf7ymfYxkySLjR3B3O-VYOYURA8DwGckU_aUrM6MqbPrFLhEXo0FsFB0XkUqFYHpDSRG7i-MIeb5Xo5QgsMCMz2GMSvR5mS5ate3lKJox-nKmUE3ptkggpou1BgATslG-iOz_JMifYl61pEzrvX6A_xeogK4ODXRtT1ty5JYeBVpX1I045SPuyIpmBHP_xZ_YMCBnjFMbzwx2CDvTPH3r66U">
+<button aria-label="Save to list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary'); this.querySelector('span').style.fontVariationSettings = this.querySelector('span').style.fontVariationSettings === &quot;'FILL' 1&quot; ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1">
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Wild Fennel &amp; Earthen Jug</h2>
+<span class="font-label-md text-label-md font-semibold text-on-surface">from €340</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span>Atelier Miró</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-primary font-label-sm text-label-sm uppercase">2 Slots Left</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Valencia</span>
+</div>
+</div>
+</article>
+</div>
+<!-- COLUMN 2 -->
+<div class="flex flex-col gap-space-md md:gap-space-lg">
+<!-- CARD 2: Minimalist Abstract (Square) -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+<div class="relative overflow-hidden bg-surface-container aspect-square">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Minimalist gestural abstract canvas featuring layered washes of warm desert ochre, raw linen bone, and burnt sienna calligraphic sweeps. Subtle volcanic sand texture blended into matte acrylic medium on unprimed Belgian canvas, museum gallery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM1aHOxmsvH3LUjSRNKl4kR1NLYngVmVaesZexHqaauFezFD2s_CH4JOmjM1flDwhB5i_z6cmIegRAjTS7qpzPo7HqNGo59P-G3FPuMqNCTtN1p9DSbhZ2REdG_dKQDIhVR-gLH8jo4kNgNtOF07ErUb0zJ77vp3_JrnpaDJjFBRcE9pFfR_nKM412JM_jTvo7XvAHYoE-_UMiRkFttQ31o32ggxyYbGWLkZO6Jhk">
+<button aria-label="Save to list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary'); this.querySelector('span').style.fontVariationSettings = this.querySelector('span').style.fontVariationSettings === &quot;'FILL' 1&quot; ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="bg-surface/95 backdrop-blur-md px-space-sm py-1.5 rounded-lg flex items-center justify-between text-on-surface shadow-sm">
+<span class="font-label-sm text-label-sm">Acrylic &amp; Sand • 100×100 cm</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">View Detail</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-1">
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Cartography of Silence No. 12</h2>
+<span class="font-label-md text-label-md font-semibold text-on-surface">from €620</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span>Elena Rostova</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-primary font-label-sm text-label-sm uppercase">Custom Palette</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Vienna</span>
+</div>
+</div>
+</article>
+<!-- CARD 5: Architectural Abstraction (Tall) -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+<div class="relative overflow-hidden bg-surface-container aspect-[3/4]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Modernist architectural study inspired by Mediterranean stucco façades and geometric shadow planes. Casein and oil on heavy rag paper with precise hard-edged terracotta arches, muted sand blocks, and chalk white highlights in warm natural afternoon sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBJ2MKnYOKljdP7-BPSNgWheeOcYJMdyIVqSau6qv51TPu2Zaqp19oCdCgiSQkarRg5cgvhQVr29OTk75_UdqYPuLOU87tvM6mYieRq5ZtUpMAJZ1X0A2Hgu7de_GM1TtxVUa5QzeYh3oWVz2qtXDLFJeDkP1yavOP6Luw4mXOzY5cIyjVPRnmwXqvhson3qj34r2rAqBkWRB923kHvVrIiXnJUdy42FWm8LHuH78">
+<button aria-label="Save to list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary'); this.querySelector('span').style.fontVariationSettings = this.querySelector('span').style.fontVariationSettings === &quot;'FILL' 1&quot; ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1">
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Study in Terracotta &amp; Chalk</h2>
+<span class="font-label-md text-label-md font-semibold text-on-surface">from €380</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span>Julian Aris</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-outline">Casein &amp; Oil</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Basel</span>
+</div>
+</div>
+</article>
+<!-- CARD 8: Fluid Color Field (Horizontal) -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+<div class="relative overflow-hidden bg-surface-container aspect-[16/10]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Fluid meditative color field artwork rendered with thinned mineral acrylic wash on raw unbleached cotton duck. Translucent washes of raw sienna, apricot haze, and smoked pearl bleeding seamlessly across the horizontal plane like evening twilight horizon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC50G1A5h9MEJvS8JM2E13jWv3-gNESBge1ZeSSJ0s9AE0-4Bmi5qGpF6f4MpoE08Bwd59mS47RA1NKdfyoF1531oGNqRII9cBC48QMs0qMpxKytZGfg71E7tAKoUBUMl4K3yBMU-yHTC7BYRjt3NTZpSbZx8h3TCbR7-z8qkQbU_ukDLU5ZFKsgiIogwcR2zNJ1VSLKBuDYYfKajgZhS_PEnLZgNXeKPqKw8ONW5o">
+<button aria-label="Save to list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary'); this.querySelector('span').style.fontVariationSettings = this.querySelector('span').style.fontVariationSettings === &quot;'FILL' 1&quot; ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1">
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Hymn to the Solstice</h2>
+<span class="font-label-md text-label-md font-semibold text-on-surface">from €560</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span>Mateo Ruiz</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-primary font-label-sm text-label-sm uppercase">Accepting Commissions</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Oaxaca</span>
+</div>
+</div>
+</article>
+</div>
+<!-- COLUMN 3 -->
+<div class="flex flex-col gap-space-md md:gap-space-lg">
+<!-- CARD 3: Atmospheric Portrait (Portrait Aspect) -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+<div class="relative overflow-hidden bg-surface-container aspect-[4/5]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="A moody, atmospheric chiaroscuro portrait of a contemplative scholar in twilight. Painted with classical oil glazes on oak panel, rich warm umbers, muted gold velvet garment, and soft diffuse ambient candlelight reflecting off quiet facial features." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxA_TmN9wIPl64M6nRVtKDIg_C05iqSzpw1ygI2-8R1xNaBytz31q5VnEYWR7J4sM7NwbSs1xd0oVXORHol7DozYhobUg6oDcKqi8Iae2v0QU3AVHp-Gp4lBAPzJxa_DAVGtMUJcZppQgQtpCDRUAdJf0FoUdFJeIx4J_2walEg6D8LQ3fTqAwiCTzmnGJopbTeD4zeJccDg5BzEqgi9CyokaOp2TfsUBhfa20wbo">
+<div class="absolute top-3 left-3 flex items-center gap-2">
+<span class="curator-badge font-label-sm text-label-sm px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm font-semibold">Master Painter</span>
+</div>
+<button aria-label="Save to list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary'); this.querySelector('span').style.fontVariationSettings = this.querySelector('span').style.fontVariationSettings === &quot;'FILL' 1&quot; ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="bg-surface/95 backdrop-blur-md px-space-sm py-1.5 rounded-lg flex items-center justify-between text-on-surface shadow-sm">
+<span class="font-label-sm text-label-sm">Oil on Oak Panel • 40×50 cm</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Commission Similar</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-1">
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">The Archivist at Twilight</h2>
+<span class="font-label-md text-label-md font-semibold text-on-surface">from €750</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span>Henrik Vane</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="font-label-sm text-label-sm text-outline">Oil on Panel</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Antwerp</span>
+</div>
+</div>
+</article>
+<!-- CARD 6: Monumental Seascape (Horizontal) -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+<div class="relative overflow-hidden bg-surface-container aspect-[16/11]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Expansive panoramic oil painting of a solitary North Sea tide line at dusk. Shimmering leaden water, pale wet sand reflecting silver-pink sky, foaming breaker crests depicted with subtle palette knife impasto, deep contemplative atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUwpk88kZz9Ph9x9V8DeOB51FCCPRYZY8x3BswTF_tBqRf2-6K8pHMMT5_hx7ssiKXnHrGaYPKicwaOPofTVTc9Jq7mXq_DXPGkw2YhS2Qd9yKhfw25AJ5ggCoFaA0PbFkVdDp-F9AjRRbWVsgEE6eMEgFYpE18athgZMx2e47hIaGhpEsJ4Kqsf6u-TzhJYKnsrbMlK3ie_Z84msbRrWxWr9_lCovCP_1t7pTaqM">
+<div class="absolute top-3 left-3 flex items-center gap-2">
+<span class="curator-badge font-label-sm text-label-sm px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm font-semibold">Monumental Scale</span>
+</div>
+<button aria-label="Save to list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary'); this.querySelector('span').style.fontVariationSettings = this.querySelector('span').style.fontVariationSettings === &quot;'FILL' 1&quot; ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1">
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Tide Line at Dunwich</h2>
+<span class="font-label-md text-label-md font-semibold text-on-surface">from €1,100</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span>Clara Beauchamp</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-primary font-label-sm text-label-sm uppercase">Exhibition Finalist</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Suffolk</span>
+</div>
+</div>
+</article>
+<!-- CARD 9: Portrait Study (Portrait Aspect) -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col">
+<div class="relative overflow-hidden bg-surface-container aspect-[3/4]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out" data-alt="Intimate portrait study in charcoal and warm sepia oil glaze on textured gesso canvas. Sensitive profile of a young woman with soft naturalistic lighting, delicate linear drawing under translucent glaze, unfinished raw border edges in classical studio study format." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5CBwJYIcUYcz6JkarOtI6lEvioIZ-gOaCHw0HcUUb1p2H4GiGW5QU7Pvc6qrHEuo5Zuud-3etqQ41N73RD04ynRWVfrWZeR5yfG3Qt1esDPy2aXRGITrpwNPAjF9mv7eZaBtCI-PmCFiPtIwH0Ay1-SX-i8PUTvhoK75RDzNQWhuBEc4zyW6uR8z6o56uuwiZNj8NqpsqdQIEeqVpHa9JVEyevHVoGGWci2jfGp8">
+<button aria-label="Save to list" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface/80 backdrop-blur-md flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary'); this.querySelector('span').style.fontVariationSettings = this.querySelector('span').style.fontVariationSettings === &quot;'FILL' 1&quot; ? &quot;'FILL' 0&quot; : &quot;'FILL' 1&quot;;">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+</button>
+</div>
+<div class="p-space-md flex flex-col gap-1">
+<div class="flex items-baseline justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Study for a Sister's Portrait</h2>
+<span class="font-label-md text-label-md font-semibold text-on-surface">from €420</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span>Yuna Thorne</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-primary font-label-sm text-label-sm uppercase">Open for Portraits</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline">Edinburgh</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Curated Pagination Bar -->
+<section class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop mb-space-xl flex flex-col items-center">
+<div class="flex flex-col items-center gap-space-sm w-full max-w-sm">
+<button class="w-full py-space-sm px-space-lg rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-lg text-label-lg shadow-sm transition-all flex items-center justify-center gap-space-xs">
+<span>Load More Paintings</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<div class="w-full flex items-center gap-space-sm pt-space-xs">
+<div class="h-1 flex-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[12%] rounded-full"></div>
+</div>
+<span class="font-label-sm text-label-sm text-outline whitespace-nowrap">9 of 840 pieces</span>
+</div>
+</div>
+</section>
+<!-- Contextual Curatorial Concierge Callout -->
+<section class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop mb-space-xl">
+<div class="bg-surface-container-low rounded-xl p-space-lg md:p-space-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md shadow-sm" style="background-color: rgb(237, 237, 234); border: 1px solid rgb(214, 214, 209);">
+<div class="max-w-2xl">
+<div class="flex items-center gap-space-xs text-primary font-label-md text-label-md uppercase tracking-wider mb-1">
+<span class="material-symbols-outlined text-[16px]">palette</span>
+<span>Bespoke Painting Atelier</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-space-xs">
+          Looking for a specific artist style, scale, or color palette?
+        </h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Our curatorial team reviews your room specifications and matches your brief with verified studio painters in under 24 hours. Confidential and zero commitment.
+        </p>
+</div>
+<div class="shrink-0 w-full md:w-auto">
+<a class="inline-flex items-center justify-center gap-space-xs bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg px-space-lg py-space-sm rounded-lg transition-colors shadow-sm w-full md:w-auto" href="#" style="background-color: rgb(74, 93, 62);">
+<span>Start a Painting Brief</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-low border-t border-secondary-container mt-space-xl"><div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop py-space-xl flex flex-col items-center text-center"><nav class="flex flex-wrap items-center justify-center gap-x-space-lg gap-y-space-sm mb-space-lg"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="about" href="#">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="for-artists" href="#">For artists</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="privacy" href="#">Privacy</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="terms" href="#">Terms</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="help" href="#">Help</a></nav><div class="max-w-xl mx-auto mb-space-lg"><p class="font-body-sm text-body-sm text-on-surface-variant italic">Artists and buyers stay anonymous; all conversations happen on Mecenas.</p></div><div class="w-full flex flex-col sm:flex-row items-center justify-between pt-space-lg border-t border-secondary-container/60 gap-space-sm"><div class="flex items-center gap-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary px-space-sm py-space-xs rounded-full border border-secondary-container bg-surface-container-lowest">Curated Commission Salon</span></div><p class="font-body-sm text-body-sm text-secondary">© 2025 Mecenas Art Institute. All rights reserved.</p></div></div></footer>
+
+</body></html>

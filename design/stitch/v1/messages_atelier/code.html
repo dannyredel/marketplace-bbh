@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "error-container": "#ffdad6",
+          "outline": "#8a726b",
+          "inverse-primary": "#ffb59f",
+          "surface-variant": "#e7e1df",
+          "background": "#fff8f6",
+          "on-tertiary-fixed-variant": "#49473f",
+          "surface-container-highest": "#e7e1df",
+          "on-error": "#ffffff",
+          "on-secondary": "#ffffff",
+          "surface-container": "#f3edea",
+          "secondary-fixed": "#e9e1dc",
+          "on-primary-fixed-variant": "#832707",
+          "surface-container-high": "#ede7e5",
+          "error": "#ba1a1a",
+          "on-tertiary-container": "#f7f1e6",
+          "on-tertiary": "#ffffff",
+          "secondary": "#625d5a",
+          "surface-dim": "#dfd9d7",
+          "tertiary-container": "#716e65",
+          "on-surface": "#1d1b1a",
+          "primary-fixed-dim": "#ffb59f",
+          "inverse-surface": "#32302f",
+          "surface": "#fff8f6",
+          "tertiary": "#58564d",
+          "primary-container": "#b84d2c",
+          "surface-container-low": "#f9f2f0",
+          "on-error-container": "#93000a",
+          "surface-tint": "#a33e1e",
+          "outline-variant": "#dec0b8",
+          "surface-bright": "#fff8f6",
+          "on-secondary-fixed": "#1e1b18",
+          "on-primary": "#ffffff",
+          "tertiary-fixed": "#e7e2d7",
+          "surface-container-lowest": "#ffffff",
+          "secondary-container": "#e9e1dc",
+          "on-tertiary-fixed": "#1d1c15",
+          "inverse-on-surface": "#f6efed",
+          "tertiary-fixed-dim": "#cbc6bb",
+          "on-background": "#1d1b1a",
+          "primary-fixed": "#ffdbd1",
+          "primary": "#983616",
+          "on-primary-container": "#ffefeb",
+          "on-surface-variant": "#57423c",
+          "on-secondary-container": "#686360",
+          "secondary-fixed-dim": "#ccc5c1",
+          "on-secondary-fixed-variant": "#4a4643",
+          "on-primary-fixed": "#3a0a00"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.75rem",
+          "space-xl": "3rem",
+          "margin": "2rem",
+          "gutter": "1.5rem",
+          "space-xs": "0.25rem",
+          "gutter-desktop": "2.5rem",
+          "margin-mobile": "1.25rem",
+          "space-sm": "0.5rem",
+          "gutter-mobile": "1rem",
+          "margin-desktop": "4rem",
+          "space-md": "1rem"
+        },
+        "fontFamily": {
+          "headline-md": ["Newsreader"],
+          "headline-lg-mobile": ["Newsreader"],
+          "label-md": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "headline-lg": ["Newsreader"],
+          "display-lg-mobile": ["Newsreader"],
+          "display-lg": ["Newsreader"],
+          "headline-sm": ["Newsreader"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "headline-md": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+          "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600"}],
+          "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+          "body-sm": ["13px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "body-md": ["15px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400"}],
+          "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "400"}],
+          "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+          "headline-sm": ["22px", {"lineHeight": "30px", "letterSpacing": "0em", "fontWeight": "500"}],
+          "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+          "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400"}]
+        }
+      }
+    }
+  }</script></head><body class="bg-surface font-body-md text-on-surface antialiased" style="background-color: rgb(244, 244, 242); color: rgb(35, 43, 32); font-family: Manrope, sans-serif;"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(26,24,23,0.03)] border-b border-secondary-container" style="background-color: rgba(244, 244, 242, 0.92); border-color: rgb(214, 214, 209);"><div class="h-20 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="browse" href="#"><img alt="Mecenas Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCgODP2Rq287Lwebt4f-XRik-LzqwAypM1cq3TUli3uM33IBGq90omo826xUzt4MIlB79SSJ6BngWTLjpH1lvaTqpNge3cO522ZJAxU6ZHdRD0Jn_yEeqVtNB8dil1swbTIO3AP5RElJyzqKVdTwWHtbd11N0iIMYrrLECcsNUJoYKRop9kE9PzWzCMmTcagzQfCUkShtbwSpbWTdOs3AR6a3UTovvi1wdpzt8Bdv_i"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight ml-space-xs hidden sm:inline-block">Mecenas</span></a><nav class="hidden lg:flex items-center gap-space-lg ml-space-md" data-active-classes="text-primary border-b border-primary font-medium"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="browse" href="#">Browse</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="artists" href="#">Artists</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="create-a-brief" href="#">Create a brief</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="messages" href="#">Messages</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors px-space-sm py-space-xs" data-path="login" href="#">Log in</a><a class="inline-flex items-center justify-center bg-primary-container text-on-primary hover:bg-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors shadow-[0_2px_8px_-2px_rgba(26,24,23,0.08)]" data-path="join" href="#" style="background-color: rgb(74, 93, 62); color: rgb(255, 255, 255);">Get Started</a><div class="pl-space-xs hidden md:flex items-center"><a class="rounded-full ring-1 ring-secondary-container hover:ring-outline transition-all" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVc9YrO9V-VdkCcxA-33h1pI29jiwgrhNAUuXzgJs3Hw8am0mcJR_YzrLBjBxrV_eFWeQGBiwSALl6a3n5aRm1uleIumo5_Z9_j0JRLKa7Sdcr1B4rFxX5Xz1fRS9YfHvdxdm5jc8tez5CVwf_91wzhbOde_y308Rsik8XGwknx62UfgCHQfdxmbQBDCJYVdRv9ImS9hBvTadJ8SciqPGHIkxKReb1KpYIukDiT4k"></a></div><button class="lg:hidden flex items-center justify-center text-on-surface hover:text-primary p-space-xs transition-colors" type="button"><span class="material-symbols-outlined">menu</span></button></div></div></header><main class="w-full pt-20 min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop py-space-lg">
+<!-- Subtle Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-lg">
+<div class="flex items-baseline gap-space-md">
+<h1 class="font-headline-lg text-headline-lg text-on-surface" style="font-family: Newsreader, serif; color: rgb(35, 43, 32);">Messages</h1>
+<span class="font-label-md text-label-md uppercase px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed-variant" style="background-color: rgb(228, 233, 222); color: rgb(74, 93, 62); font-family: Manrope, sans-serif;">2 unread</span>
+</div>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm">
+<div class="relative flex items-center bg-surface-container-lowest rounded-lg shadow-sm px-space-md py-space-sm w-full sm:w-64" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(214, 214, 209);">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-space-sm">search</span>
+<input class="w-full bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-secondary focus:outline-none" id="conversation-search" placeholder="Search commissions..." type="text">
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-low p-space-xs rounded-lg" style="background-color: rgb(237, 237, 234); border: 1px solid rgb(214, 214, 209);">
+<button class="filter-chip font-label-md text-label-md px-space-sm py-space-xs rounded-md bg-on-surface text-surface transition-colors" data-filter="all" type="button" style="background-color: rgb(74, 93, 62); color: rgb(255, 255, 255);">All</button>
+<button class="filter-chip font-label-md text-label-md px-space-sm py-space-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors" data-filter="brief" type="button">Briefs</button>
+<button class="filter-chip font-label-md text-label-md px-space-sm py-space-xs rounded-md text-on-surface-variant hover:text-on-surface transition-colors" data-filter="enquiry" type="button">Enquiries</button>
+</div>
+</div>
+</div>
+<!-- Two-Column Split-Pane Messaging Workspace -->
+<div class="flex flex-col lg:flex-row gap-gutter lg:gap-gutter-desktop items-stretch min-h-[680px]">
+<!-- Left Column: Conversation List (~360px–380px) -->
+<aside class="w-full lg:w-[360px] xl:w-[380px] shrink-0 flex flex-col gap-space-sm bg-surface-container-low rounded-xl p-space-sm" style="background-color: rgb(237, 237, 234); border: 1px solid rgb(214, 214, 209);">
+<!-- Conversation 1 (Active) -->
+<button class="conv-item w-full text-left flex items-start gap-space-md p-space-md rounded-lg bg-surface-container-lowest shadow-md transition-all" data-conv-id="0" data-type="brief" type="button" style="background-color: rgb(255, 255, 255); border-width: 1px 1px 1px 4px; border-style: solid; border-color: rgb(214, 214, 209) rgb(214, 214, 209) rgb(214, 214, 209) rgb(74, 93, 62); border-image: none;">
+<img class="w-14 h-14 rounded-md object-cover shrink-0 bg-surface-container" data-alt="Minimalist oil on linen landscape painting of a quiet Nordic fjord at dawn, soft muted slate blue water, pale mist rising over dark granite cliffs, warm terracotta undertone peeking through raw canvas, museum gallery lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD5T5sFZpqylVte2IhKLMhF0aIJupoO5243rvkliOdqo1LGImBr0oBOjlYj8bZzkqFcLk6FKLYB-iNBGZ6Gm3HjEx-lZ_Z4QS4CwQE_HL631ebIgEsr4H6LDhsuRzndp6Tho2pvEyWYAAblyYAwMCgtnX-5Zp4XEraSuU64T9CnFC5i-8paLj-jZbinTV_lxbrB3D2HTg1xkLBM_hdsDoaTEkWiOOU4zq-1sbYYSg">
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-space-xs mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Studio Maren</span>
+<span class="font-label-sm text-label-sm text-secondary shrink-0">10:42 AM</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-sm">I can layer the raw umber underpainting first so the dawn ochre glows through the impasto.</p>
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed-variant" style="background-color: rgb(228, 233, 222); color: rgb(74, 93, 62);">Brief sent</span>
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0" title="Unread" style="background-color: rgb(74, 93, 62);"></span>
+</div>
+</div>
+</button>
+<!-- Conversation 2 -->
+<button class="conv-item w-full text-left flex items-start gap-space-md p-space-md rounded-lg bg-transparent hover:bg-surface-container-lowest/70 transition-all" data-conv-id="1" data-type="enquiry" type="button" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(214, 214, 209);">
+<img class="w-14 h-14 rounded-md object-cover shrink-0 bg-surface-container" data-alt="Contemporary abstract ceramic sculpture with organic fluted curves in unglazed warm stoneware clay, soft directional studio light casting gentle shadows on a plaster pedestal, gallery aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnlYcMoCMojmKubSz2XkESBTncbaVsVCm4gD5FIAlSacLhdAOexUgJ48I6Te1tfI6DzYEe9RXmw3vsdHsrFqrzqLx3HKH6jTZFyC0w4o3iHWGrl5-v62MswXRziQ-k6kZzRn0hz5tIG9DzOLq7C6ZT6y0Ozp0GrvN_qugP6fLk2c58onu7RbhYwYta-LqjyGLWMAj-VKE3wiMAjlen0ZpA_fnsN7YNrcMBl4wvDRc">
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-space-xs mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Elena Rostova</span>
+<span class="font-label-sm text-label-sm text-secondary shrink-0">Yesterday</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-sm">Would you prefer the matte grog finish or a subtle ash glaze along the rim?</p>
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container" style="background-color: rgb(240, 236, 225); color: rgb(140, 123, 101);">Enquiry</span>
+<span class="w-2 h-2 rounded-full bg-primary-container shrink-0" title="Unread" style="background-color: rgb(74, 93, 62);"></span>
+</div>
+</div>
+</button>
+<!-- Conversation 3 -->
+<button class="conv-item w-full text-left flex items-start gap-space-md p-space-md rounded-lg bg-transparent hover:bg-surface-container-lowest/70 transition-all" data-conv-id="2" data-type="brief" type="button" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(214, 214, 209);">
+<img class="w-14 h-14 rounded-md object-cover shrink-0 bg-surface-container" data-alt="Architectural charcoal and ink study on heavy cotton rag paper depicting brutalist concrete arches bathed in afternoon sunlight, sharp tonal contrast, warm off-white paper texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMQn9ukRz11eIqVPe3gkf2JzCUGda3J_3ftuxZEtJrN35phijQSkx-3VKrEwuB-7O9zk7PKLScoqomAt4Msgt9gS5SjAlDAbciOhqNRCNYx_hvW5foUPWXxLCOc209IerpdBm_-cg3Fst_-3BlbD_EFLjfOQrW__2cfMfADvzyjrOSMn31qs3iVFPdxhIzmiZ8oy5JRduVqiI8lf3biVvG_4otyyOECu1vKopYFsk">
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-space-xs mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Kaelen Vance</span>
+<span class="font-label-sm text-label-sm text-secondary shrink-0">Oct 18</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-sm">Framing in smoked European oak is confirmed. Stretching begins Monday.</p>
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant" style="background-color: rgb(228, 233, 222); color: rgb(74, 93, 62);">Accepted</span>
+</div>
+</div>
+</button>
+<!-- Conversation 4 -->
+<button class="conv-item w-full text-left flex items-start gap-space-md p-space-md rounded-lg bg-transparent hover:bg-surface-container-lowest/70 transition-all" data-conv-id="3" data-type="enquiry" type="button" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(214, 214, 209);">
+<img class="w-14 h-14 rounded-md object-cover shrink-0 bg-surface-container" data-alt="Large-scale botanical linen tapestry woven in natural undyed wool, sage green, and burnt sienna threads, tactile organic texture hanging against a warm off-white gallery wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9X9DskQ9SZW1ZUGMIVTzmxLzxJSvtszwS1tGw_a3QHVdnrA3IkxtNWeof2ZpVRqfJSPO4zps5OifI0cYVWU8cA9L6xeH2UGt0SRM2HKx-kqQCex33TLzWuszzW4TXo-vL890EfEOW9qvV_umOL76zXxOwLBl4Qhmepls6AwNdsHiBleAP3PCcby712FZNXdcNTygUu5W610Vu8t1UVZ3Gyg6nQHiuBx03EEgA-Io">
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-space-xs mb-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Mecenas Sylvan</span>
+<span class="font-label-sm text-label-sm text-secondary shrink-0">Oct 14</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mb-space-sm">We have two looms free in November for custom dyed Belgian linen.</p>
+<div class="flex items-center justify-between gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container" style="background-color: rgb(240, 236, 225); color: rgb(140, 123, 101);">Enquiry</span>
+</div>
+</div>
+</button>
+</aside>
+<!-- Right Column: Active Conversation -->
+<section class="flex-1 min-w-0 flex flex-col bg-surface-container-low rounded-xl p-space-md md:p-space-lg justify-between" style="background-color: rgb(237, 237, 234); border: 1px solid rgb(214, 214, 209);">
+<!-- Pinned Brief / Piece Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md md:p-space-lg shadow-sm mb-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md" id="pinned-brief-card" style="background-color: rgb(255, 255, 255); border: 1px solid rgb(214, 214, 209);">
+<div class="flex items-center gap-space-md min-w-0">
+<img class="w-16 h-16 rounded-lg object-cover shrink-0 bg-surface-container" data-alt="Minimalist oil on linen landscape painting of a quiet Nordic fjord at dawn, soft muted slate blue water, pale mist rising over dark granite cliffs, warm terracotta undertone peeking through raw canvas, museum gallery lighting" id="brief-thumb" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3WLvugqoK-nQhwFvlr0wb6pCqTEXa5xzeQQULg-ftwaFa3Q7plNCdTo91vwBNNWlbPuKWNJU_DEsPcCqOuVvwpOCP7O7HYfUmFCqdhDeoKMfGVzTiQeSSmKdyjjXiL46SwZ_bsch0QMnVH71iuApxPUIVagQ0axCMyYdyarcweXNMGzLOPV6h9vjSggMiawOWIfGGWgA_7qaRkDUsKhO6Pq7cymIaxhwVg8N1fAo">
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-space-sm mb-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate" id="brief-title" style="font-family: Newsreader, serif; color: rgb(35, 43, 32);">Fjord Dawn Study</h2>
+<span class="font-label-sm text-label-sm uppercase px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed-variant" id="brief-status-badge" style="background-color: rgb(228, 233, 222); color: rgb(74, 93, 62); font-family: Manrope, sans-serif;">Brief sent</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="brief-meta" style="color: rgb(107, 111, 102); font-family: Manrope, sans-serif;">Categories: Oil on Linen, 90 × 120 cm · €480–€650 · 3–5 weeks</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0" id="brief-actions">
+<button class="font-label-lg text-label-lg px-space-md py-space-sm rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors" id="btn-decline-brief" type="button" style="background-color: rgb(237, 237, 234); color: rgb(35, 43, 32); border: 1px solid rgb(214, 214, 209); font-family: Manrope, sans-serif;">Decline</button>
+<button class="font-label-lg text-label-lg px-space-md py-space-sm rounded-lg bg-primary-container text-on-primary hover:bg-primary transition-colors shadow-sm" id="btn-accept-brief" type="button" style="background-color: rgb(74, 93, 62); color: rgb(255, 255, 255); font-family: Manrope, sans-serif;">Accept brief</button>
+</div>
+</div>
+<!-- Scrollable Message Thread -->
+<div class="flex-1 overflow-y-auto flex flex-col gap-space-lg pr-space-xs mb-space-lg max-h-[420px]" id="message-thread">
+<!-- Date Separator -->
+<div class="flex items-center justify-center">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary bg-surface-container px-space-md py-space-xs rounded-full">Today</span>
+</div>
+<!-- Collector Message -->
+<div class="flex flex-col items-end max-w-[85%] self-end">
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="font-label-sm text-label-sm text-secondary">10:18 AM</span>
+<span class="font-label-md text-label-md text-on-surface">You (Anonymous Collector)</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl rounded-tr-sm p-space-md shadow-sm">
+<p class="font-body-md text-body-md text-on-surface">I'm drawn to the quietness of your Sognefjord studies. For this 90 × 120 cm piece, could we lean into a slightly warmer ochre along the horizon, keeping the foreground water in muted slate?</p>
+</div>
+</div>
+<!-- Artist Message -->
+<div class="flex flex-col items-start max-w-[85%] self-start">
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="font-label-md text-label-md text-primary">Studio Maren</span>
+<span class="font-label-sm text-label-sm text-secondary">10:34 AM</span>
+</div>
+<div class="bg-surface-container rounded-xl rounded-tl-sm p-space-md">
+<p class="font-body-md text-body-md text-on-surface">Thank you for the brief. That palette balance works beautifully on raw Belgian linen. I typically build the sky with a dry-brush scumble over a warm umber ground so the ochre feels luminous rather than opaque.</p>
+</div>
+</div>
+<!-- Collector Message -->
+<div class="flex flex-col items-end max-w-[85%] self-end">
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="font-label-sm text-label-sm text-secondary">10:39 AM</span>
+<span class="font-label-md text-label-md text-on-surface">You (Anonymous Collector)</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl rounded-tr-sm p-space-md shadow-sm">
+<p class="font-body-md text-body-md text-on-surface">That sounds ideal. Would a 4-week timeline allow enough drying time for subtle impasto along the ridge line?</p>
+</div>
+</div>
+<!-- Artist Message -->
+<div class="flex flex-col items-start max-w-[85%] self-start">
+<div class="flex items-center gap-space-sm mb-space-xs">
+<span class="font-label-md text-label-md text-primary">Studio Maren</span>
+<span class="font-label-sm text-label-sm text-secondary">10:42 AM</span>
+</div>
+<div class="bg-surface-container rounded-xl rounded-tl-sm p-space-md">
+<p class="font-body-md text-body-md text-on-surface">I can layer the raw umber underpainting first so the dawn ochre glows through the impasto. Four weeks gives us ample curing time before crating.</p>
+</div>
+</div>
+</div>
+<!-- Bottom Composer Area -->
+<div class="flex flex-col gap-space-sm pt-space-sm">
+<div class="flex items-center justify-center gap-space-xs text-center" style="background-color: rgb(228, 233, 222); color: rgb(35, 43, 32); border: 1px solid rgb(214, 214, 209); padding: 0.5rem 1rem; border-radius: 0.5rem; max-width: 480px; margin: 0px auto;">
+<span class="material-symbols-outlined text-secondary text-[14px]" style="color: rgb(74, 93, 62);">lock</span>
+<p class="font-body-sm text-body-sm text-secondary italic" style="color: rgb(35, 43, 32); font-family: Manrope, sans-serif;">You're both anonymous. Don't share personal contact details.</p>
+</div>
+<form class="flex items-center gap-space-sm bg-surface-container-lowest rounded-xl p-space-sm shadow-sm" id="message-composer" style="background-color: rgb(237, 237, 234); border: 1px solid rgb(214, 214, 209);">
+<button class="p-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Attach reference" type="button">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="p-space-sm rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" title="Voice note" type="button" style="color: rgb(74, 93, 62);">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<input class="flex-1 bg-transparent font-body-md text-body-md text-on-surface placeholder:text-secondary focus:outline-none px-space-xs" id="composer-input" placeholder="Write a message..." type="text">
+<button class="inline-flex items-center gap-space-xs bg-primary-container text-on-primary hover:bg-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors" type="submit" style="background-color: rgb(74, 93, 62); color: rgb(255, 255, 255); font-family: Manrope, sans-serif;">
+<span>Send</span>
+<span class="material-symbols-outlined text-[18px]">arrow_upward</span>
+</button>
+</form>
+</div>
+</section>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const conversations = [
+      {
+        artist: "Studio Maren",
+        title: "Fjord Dawn Study",
+        meta: "Oil on Linen, 90 \u00d7 120 cm \u00b7 \u20ac480\u2013\u20ac650 \u00b7 3\u20135 weeks",
+        status: "Brief sent",
+        statusClass: "bg-primary-fixed text-on-primary-fixed-variant",
+        showActions: true,
+        messages: [
+          { sender: "collector", time: "10:18 AM", text: "I'm drawn to the quietness of your Sognefjord studies. For this 90 \u00d7 120 cm piece, could we lean into a slightly warmer ochre along the horizon, keeping the foreground water in muted slate?" },
+          { sender: "artist", time: "10:34 AM", text: "Thank you for the brief. That palette balance works beautifully on raw Belgian linen. I typically build the sky with a dry-brush scumble over a warm umber ground so the ochre feels luminous rather than opaque." },
+          { sender: "collector", time: "10:39 AM", text: "That sounds ideal. Would a 4-week timeline allow enough drying time for subtle impasto along the ridge line?" },
+          { sender: "artist", time: "10:42 AM", text: "I can layer the raw umber underpainting first so the dawn ochre glows through the impasto. Four weeks gives us ample curing time before crating." }
+        ]
+      },
+      {
+        artist: "Elena Rostova",
+        title: "Fluted Stoneware Vessel",
+        meta: "Unglazed Stoneware, 42 cm H \u00b7 \u20ac320\u2013\u20ac400 \u00b7 2\u20133 weeks",
+        status: "Enquiry",
+        statusClass: "bg-secondary-container text-on-secondary-container",
+        showActions: false,
+        messages: [
+          { sender: "collector", time: "Yesterday", text: "Hello Elena, I'm interested in commissioning a tall fluted vessel for a sunlit alcove." },
+          { sender: "artist", time: "Yesterday", text: "Would you prefer the matte grog finish or a subtle ash glaze along the rim?" }
+        ]
+      },
+      {
+        artist: "Kaelen Vance",
+        title: "Brutalist Arch Study IV",
+        meta: "Charcoal & Ink on Cotton Rag, 70 \u00d7 100 cm \u00b7 \u20ac540 \u00b7 3 weeks",
+        status: "Accepted",
+        statusClass: "bg-tertiary-fixed text-on-tertiary-fixed-variant",
+        showActions: false,
+        messages: [
+          { sender: "collector", time: "Oct 17", text: "Thank you for accepting the brief. Looking forward to seeing the first tonal study." },
+          { sender: "artist", time: "Oct 18", text: "Framing in smoked European oak is confirmed. Stretching begins Monday." }
+        ]
+      },
+      {
+        artist: "Atelier Sylvan",
+        title: "Botanical Linen Tapestry",
+        meta: "Hand-dyed Belgian Linen, 140 \u00d7 180 cm \u00b7 \u20ac850\u2013\u20ac1,100 \u00b7 6 weeks",
+        status: "Enquiry",
+        statusClass: "bg-secondary-container text-on-secondary-container",
+        showActions: false,
+        messages: [
+          { sender: "collector", time: "Oct 14", text: "Do you have availability for a custom sage and sienna weave next month?" },
+          { sender: "artist", time: "Oct 14", text: "We have two looms free in November for custom dyed Belgian linen." }
+        ]
+      }
+    ];
+
+    let activeIndex = 0;
+    const convItems = document.querySelectorAll(".conv-item");
+    const briefTitle = document.getElementById("brief-title");
+    const briefMeta = document.getElementById("brief-meta");
+    const briefBadge = document.getElementById("brief-status-badge");
+    const briefActions = document.getElementById("brief-actions");
+    const threadEl = document.getElementById("message-thread");
+    const composerForm = document.getElementById("message-composer");
+    const composerInput = document.getElementById("composer-input");
+    const searchInput = document.getElementById("conversation-search");
+    const filterChips = document.querySelectorAll(".filter-chip");
+
+    function renderThread(conv) {
+      briefTitle.textContent = conv.title;
+      briefMeta.textContent = conv.meta;
+      briefBadge.textContent = conv.status;
+      briefBadge.className = "font-label-sm text-label-sm uppercase px-space-sm py-space-xs rounded-full " + conv.statusClass;
+      briefActions.style.display = conv.showActions ? "flex" : "none";
+
+      let html = '<div class="flex items-center justify-center"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary bg-surface-container px-space-md py-space-xs rounded-full">Today</span></div>';
+      conv.messages.forEach(msg => {
+        if (msg.sender === "collector") {
+          html += `
+            <div class="flex flex-col items-end max-w-[85%] self-end">
+              <div class="flex items-center gap-space-sm mb-space-xs">
+                <span class="font-label-sm text-label-sm text-secondary">${msg.time}</span>
+                <span class="font-label-md text-label-md text-on-surface">You (Anonymous Collector)</span>
+              </div>
+              <div class="bg-surface-container-lowest rounded-xl rounded-tr-sm p-space-md shadow-sm">
+                <p class="font-body-md text-body-md text-on-surface">${msg.text}</p>
+              </div>
+            </div>`;
+        } else {
+          html += `
+            <div class="flex flex-col items-start max-w-[85%] self-start">
+              <div class="flex items-center gap-space-sm mb-space-xs">
+                <span class="font-label-md text-label-md text-primary">${conv.artist}</span>
+                <span class="font-label-sm text-label-sm text-secondary">${msg.time}</span>
+              </div>
+              <div class="bg-surface-container rounded-xl rounded-tl-sm p-space-md">
+                <p class="font-body-md text-body-md text-on-surface">${msg.text}</p>
+              </div>
+            </div>`;
+        }
+      });
+      threadEl.innerHTML = html;
+      threadEl.scrollTop = threadEl.scrollHeight;
+    }
+
+    convItems.forEach(item => {
+      item.addEventListener("click", () => {
+        activeIndex = parseInt(item.getAttribute("data-conv-id"), 10);
+        convItems.forEach(el => {
+          el.classList.remove("bg-surface-container-lowest", "shadow-md");
+          el.classList.add("bg-transparent");
+        });
+        item.classList.remove("bg-transparent");
+        item.classList.add("bg-surface-container-lowest", "shadow-md");
+        renderThread(conversations[activeIndex]);
+      });
+    });
+
+    composerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = composerInput.value.trim();
+      if (!text) return;
+      conversations[activeIndex].messages.push({
+        sender: "collector",
+        time: "Just now",
+        text: text
+      });
+      composerInput.value = "";
+      renderThread(conversations[activeIndex]);
+    });
+
+    document.getElementById("btn-accept-brief").addEventListener("click", () => {
+      conversations[activeIndex].status = "Accepted";
+      conversations[activeIndex].statusClass = "bg-tertiary-fixed text-on-tertiary-fixed-variant";
+      conversations[activeIndex].showActions = false;
+      renderThread(conversations[activeIndex]);
+    });
+
+    document.getElementById("btn-decline-brief").addEventListener("click", () => {
+      conversations[activeIndex].status = "Declined";
+      conversations[activeIndex].statusClass = "bg-error-container text-on-error-container";
+      conversations[activeIndex].showActions = false;
+      renderThread(conversations[activeIndex]);
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase();
+      convItems.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(q) ? "flex" : "none";
+      });
+    });
+
+    filterChips.forEach(chip => {
+      chip.addEventListener("click", () => {
+        const filter = chip.getAttribute("data-filter");
+        filterChips.forEach(c => {
+          c.classList.remove("bg-on-surface", "text-surface");
+          c.classList.add("text-on-surface-variant");
+        });
+        chip.classList.add("bg-on-surface", "text-surface");
+        chip.classList.remove("text-on-surface-variant");
+        convItems.forEach(item => {
+          const type = item.getAttribute("data-type");
+          item.style.display = (filter === "all" || type === filter) ? "flex" : "none";
+        });
+      });
+    });
+  })();
+</script></main><footer class="w-full bg-surface-container-low border-t border-secondary-container mt-space-xl" style="background-color: rgb(237, 237, 234); border-top: 1px solid rgb(214, 214, 209); font-family: Manrope, sans-serif;"><div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop py-space-xl flex flex-col items-center text-center"><nav class="flex flex-wrap items-center justify-center gap-x-space-lg gap-y-space-sm mb-space-lg"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="about" href="#">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="for-artists" href="#">For artists</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="privacy" href="#">Privacy</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="terms" href="#">Terms</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="help" href="#">Help</a></nav><div class="max-w-xl mx-auto mb-space-lg"><p class="font-body-sm text-body-sm text-on-surface-variant italic">Artists and buyers stay anonymous; all conversations happen on Mecenas.</p></div><div class="w-full flex flex-col sm:flex-row items-center justify-between pt-space-lg border-t border-secondary-container/60 gap-space-sm"><div class="flex items-center gap-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary px-space-sm py-space-xs rounded-full border border-secondary-container bg-surface-container-lowest">Curated by Mecenas</span></div><p class="font-body-sm text-body-sm text-secondary">© 2025 Mecenas Art Institute. All rights reserved.</p></div></div></footer>
+
+</body></html>

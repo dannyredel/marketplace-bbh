@@ -1,0 +1,714 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "error-container": "#ffdad6",
+          "outline": "#8a726b",
+          "inverse-primary": "#ffb59f",
+          "surface-variant": "#e7e1df",
+          "background": "#fff8f6",
+          "on-tertiary-fixed-variant": "#49473f",
+          "surface-container-highest": "#e7e1df",
+          "on-error": "#ffffff",
+          "on-secondary": "#ffffff",
+          "surface-container": "#f3edea",
+          "secondary-fixed": "#e9e1dc",
+          "on-primary-fixed-variant": "#832707",
+          "surface-container-high": "#ede7e5",
+          "error": "#ba1a1a",
+          "on-tertiary-container": "#f7f1e6",
+          "on-tertiary": "#ffffff",
+          "secondary": "#625d5a",
+          "surface-dim": "#dfd9d7",
+          "tertiary-container": "#716e65",
+          "on-surface": "#1d1b1a",
+          "primary-fixed-dim": "#ffb59f",
+          "inverse-surface": "#32302f",
+          "surface": "#fff8f6",
+          "tertiary": "#58564d",
+          "primary-container": "#b84d2c",
+          "surface-container-low": "#f9f2f0",
+          "on-error-container": "#93000a",
+          "surface-tint": "#a33e1e",
+          "outline-variant": "#dec0b8",
+          "surface-bright": "#fff8f6",
+          "on-secondary-fixed": "#1e1b18",
+          "on-primary": "#ffffff",
+          "tertiary-fixed": "#e7e2d7",
+          "surface-container-lowest": "#ffffff",
+          "secondary-container": "#e9e1dc",
+          "on-tertiary-fixed": "#1d1c15",
+          "inverse-on-surface": "#f6efed",
+          "tertiary-fixed-dim": "#cbc6bb",
+          "on-background": "#1d1b1a",
+          "primary-fixed": "#ffdbd1",
+          "primary": "#983616",
+          "on-primary-container": "#ffefeb",
+          "on-surface-variant": "#57423c",
+          "on-secondary-container": "#686360",
+          "secondary-fixed-dim": "#ccc5c1",
+          "on-secondary-fixed-variant": "#4a4643",
+          "on-primary-fixed": "#3a0a00"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.75rem",
+          "space-xl": "3rem",
+          "margin": "2rem",
+          "gutter": "1.5rem",
+          "space-xs": "0.25rem",
+          "gutter-desktop": "2.5rem",
+          "margin-mobile": "1.25rem",
+          "space-sm": "0.5rem",
+          "gutter-mobile": "1rem",
+          "margin-desktop": "4rem",
+          "space-md": "1rem"
+        },
+        "fontFamily": {
+          "headline-md": ["Newsreader"],
+          "headline-lg-mobile": ["Newsreader"],
+          "label-md": ["Plus Jakarta Sans"],
+          "label-sm": ["Plus Jakarta Sans"],
+          "body-sm": ["Plus Jakarta Sans"],
+          "body-md": ["Plus Jakarta Sans"],
+          "headline-lg": ["Newsreader"],
+          "display-lg-mobile": ["Newsreader"],
+          "display-lg": ["Newsreader"],
+          "headline-sm": ["Newsreader"],
+          "label-lg": ["Plus Jakarta Sans"],
+          "body-lg": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+          "headline-md": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+          "headline-lg-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600"}],
+          "label-sm": ["10px", {"lineHeight": "14px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+          "body-sm": ["13px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+          "body-md": ["15px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.015em", "fontWeight": "400"}],
+          "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "400"}],
+          "display-lg": ["56px", {"lineHeight": "64px", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+          "headline-sm": ["22px", {"lineHeight": "30px", "letterSpacing": "0em", "fontWeight": "500"}],
+          "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+          "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400"}]
+        }
+      }
+    }
+  }</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-50 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(26,24,23,0.03)] border-b border-secondary-container"><div class="h-20 w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop flex items-center justify-between"><div class="flex items-center gap-space-lg"><a class="flex items-center gap-space-sm" data-path="browse" href="#"><img alt="Mecenas Brand Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCgODP2Rq287Lwebt4f-XRik-LzqwAypM1cq3TUli3uM33IBGq90omo826xUzt4MIlB79SSJ6BngWTLjpH1lvaTqpNge3cO522ZJAxU6ZHdRD0Jn_yEeqVtNB8dil1swbTIO3AP5RElJyzqKVdTwWHtbd11N0iIMYrrLECcsNUJoYKRop9kE9PzWzCMmTcagzQfCUkShtbwSpbWTdOs3AR6a3UTovvi1wdpzt8Bdv_i"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight ml-space-xs hidden sm:inline-block">Mecenas</span></a><nav class="hidden lg:flex items-center gap-space-lg ml-space-md" data-active-classes="text-primary border-b border-primary font-medium"><a aria-current="page" class="transition-colors py-space-xs text-primary border-b border-primary font-medium" data-path="browse" href="#">Browse</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="artists" href="#">Artists</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="create-a-brief" href="#">Create a brief</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors py-space-xs" data-path="messages" href="#">Messages</a></nav></div><div class="flex items-center gap-space-md"><a class="hidden sm:inline-flex font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors px-space-sm py-space-xs" data-path="login" href="#">Log in</a><a class="inline-flex items-center justify-center bg-primary-container text-on-primary hover:bg-primary px-space-md py-space-sm rounded-lg font-label-lg text-label-lg transition-colors shadow-[0_2px_8px_-2px_rgba(26,24,23,0.08)]" data-path="join" href="#">Get Started</a><div class="pl-space-xs hidden md:flex items-center"><a class="rounded-full ring-1 ring-secondary-container hover:ring-outline transition-all" data-path="profile" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVc9YrO9V-VdkCcxA-33h1pI29jiwgrhNAUuXzgJs3Hw8am0mcJR_YzrLBjBxrV_eFWeQGBiwSALl6a3n5aRm1uleIumo5_Z9_j0JRLKa7Sdcr1B4rFxX5Xz1fRS9YfHvdxdm5jc8tez5CVwf_91wzhbOde_y308Rsik8XGwknx62UfgCHQfdxmbQBDCJYVdRv9ImS9hBvTadJ8SciqPGHIkxKReb1KpYIukDiT4k"></a></div><button class="lg:hidden flex items-center justify-center text-on-surface hover:text-primary p-space-xs transition-colors" type="button"><span class="material-symbols-outlined">menu</span></button></div></div></header><main class="w-full pt-20 min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- Top Gallery Ambient Hero Section -->
+<section class="relative w-full overflow-hidden bg-surface-container-lowest">
+<!-- Subtle architectural atmospheric backdrop glow -->
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[980px] h-[520px] bg-gradient-to-b from-primary-fixed/30 via-surface-container-low/40 to-transparent rounded-full blur-3xl pointer-events-none -z-0"></div>
+<div class="relative z-10 max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop pt-space-xl pb-24 md:pb-32 flex flex-col items-center text-center">
+<!-- Minimalist Curation Eyebrow -->
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md tracking-wider uppercase mb-space-md shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
+        Curated Commission Salon
+      </div>
+<!-- Headline -->
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface max-w-4xl tracking-tight leading-tight">
+        Find the artist for the piece you have in mind.
+      </h1>
+<!-- Subtitle -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mt-space-md mb-space-xl">
+        Commission bespoke original paintings, photography, ceramics, textiles, and design directly from independent creators worldwide.
+      </p>
+<!-- Expansive Gallery Search Box -->
+<div class="w-full max-w-3xl bg-surface-container-lowest rounded-xl shadow-xl shadow-on-surface/[0.04] p-2 md:p-3 transition-all duration-300 focus-within:shadow-2xl focus-within:shadow-primary/10">
+<form class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2" onsubmit="event.preventDefault();">
+<div class="relative flex-1 flex items-center pl-3">
+<span class="material-symbols-outlined text-outline text-[22px] select-none mr-2">search</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none py-3" placeholder="Describe what you're looking for… e.g. a watercolour of my dog in a Berlin street" type="text">
+<!-- Voice Input Button -->
+<button class="group relative flex items-center justify-center w-10 h-10 rounded-full text-secondary hover:text-primary hover:bg-surface-container transition-all" title="Voice Search" type="button">
+<span class="material-symbols-outlined text-[20px] transition-transform group-hover:scale-110">mic</span>
+<span class="absolute inset-0 rounded-full bg-primary/10 opacity-0 group-hover:opacity-100 animate-ping"></span>
+</button>
+</div>
+<!-- Terracotta Curatorial Action Button -->
+<button class="inline-flex items-center justify-center gap-2 bg-primary-container text-on-primary hover:bg-primary font-label-lg text-label-lg px-6 py-3.5 rounded-lg transition-colors shadow-md shadow-primary/20 shrink-0" type="submit">
+<span>Search</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+</div>
+<!-- Suggestion Discovery Chips -->
+<div class="flex flex-wrap items-center justify-center gap-2 mt-space-lg max-w-3xl">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary mr-1">Trending:</span>
+<button class="bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-secondary-fixed transition-colors font-label-md text-label-md px-3.5 py-1.5 rounded-full shadow-sm" type="button">
+          Portrait from a photo
+        </button>
+<button class="bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-secondary-fixed transition-colors font-label-md text-label-md px-3.5 py-1.5 rounded-full shadow-sm" type="button">
+          Custom embroidery
+        </button>
+<button class="bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-secondary-fixed transition-colors font-label-md text-label-md px-3.5 py-1.5 rounded-full shadow-sm" type="button">
+          Wedding gift
+        </button>
+<button class="bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-secondary-fixed transition-colors font-label-md text-label-md px-3.5 py-1.5 rounded-full shadow-sm" type="button">
+          Abstract for my living room
+        </button>
+<button class="bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-secondary-fixed transition-colors font-label-md text-label-md px-3.5 py-1.5 rounded-full shadow-sm hidden sm:inline-block" type="button">
+          Ceramic vase set
+        </button>
+<button class="bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-secondary-fixed transition-colors font-label-md text-label-md px-3.5 py-1.5 rounded-full shadow-sm hidden md:inline-block" type="button">
+          Architectural line drawing
+        </button>
+</div>
+</div>
+</section>
+<!-- Section 2: Explore Mediums Strip -->
+<section class="w-full bg-surface py-space-xl overflow-hidden">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop mb-space-md flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<p class="font-label-sm text-label-sm text-primary uppercase tracking-widest mb-1">Taxonomy</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Explore Mediums</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Commission across seven distinct visual disciplines</p>
+</div>
+<!-- Strip Navigation controls -->
+<div class="flex items-center gap-2">
+<button aria-label="Previous medium" class="w-10 h-10 rounded-full bg-surface-container text-on-surface flex items-center justify-center hover:bg-secondary-fixed transition-colors shadow-sm" onclick="document.getElementById('mediums-container').scrollBy({left: -320, behavior: 'smooth'})">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button aria-label="Next medium" class="w-10 h-10 rounded-full bg-surface-container text-on-surface flex items-center justify-center hover:bg-secondary-fixed transition-colors shadow-sm" onclick="document.getElementById('mediums-container').scrollBy({left: 320, behavior: 'smooth'})">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Mediums Horizontal Scroll Strip -->
+<div class="flex gap-4 overflow-x-auto px-margin-mobile md:px-margin lg:px-margin-desktop pb-6 pt-2 scroll-smooth no-scrollbar" id="mediums-container">
+<!-- Medium 1: Paintings -->
+<div class="group relative flex-shrink-0 w-64 md:w-72 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="h-44 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Editorial gallery photograph of an oil painting on Belgian linen featuring warm earth pigments, minimalist brushstrokes of ochre and burnt terracotta, soft directional gallery spotlighting, fine art aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAli15nZgXEN1yiTkVHfe_VYvWq1YBRILYvhxTKXpEs3M8OIiXbUqeiJlS6hMC0ALIZOleVjdTSxDRZMTYSdwwQd_F0RHpUaMQ7_zb5Vvyjuj-oNFvoBtkeRtrsJ34akIlSz9eCM-hyvtfX3PC57ClydKMbHzSeCh3FaMLLyqTKsuMLvVzVQx1lRbW9UaKQXZAFqjj5eT0SnIko69knLqW1ZWoJu66d8loox_WUsE">
+</div>
+<div class="p-space-md">
+<span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-semibold">142 artists available</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors">Paintings</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-1">Oil, acrylic &amp; gouache studies</p>
+</div>
+</div>
+<!-- Medium 2: Photographs -->
+<div class="group relative flex-shrink-0 w-64 md:w-72 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="h-44 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Fine art medium format film photograph showing natural shadows falling over brutalist concrete and linen fabric, muted tones, grainy film stock aesthetic, gallery presentation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC54eIeVUz0KTAzrBnNTv41rx368hAc9rvsWs8HQIfkxOH_RE_-O-isZtVVSy5uHJgDO5YaqL-LfgMsHeSM_-amqRvJWkM2mt1dq5YwIghX-W1eSudpgQGfs7vRVbhYjZc98lhYFp3COZgJ10HN1oE_cjhBLUQ-muA_ql4CVvE_PVvKP1tCWxF0NUCR4ZcGH-7malVNYz2rz0TAp8ShN6XrKVR6Ogr6-CCNQIPgtcw">
+</div>
+<div class="p-space-md">
+<span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-semibold">89 artists available</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors">Photographs</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-1">Film, archival &amp; portraiture</p>
+</div>
+</div>
+<!-- Medium 3: Embroidery -->
+<div class="group relative flex-shrink-0 w-64 md:w-72 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="h-44 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Macro detail of contemporary bespoke textile embroidery art, hand-stitched organic raw silk and wool threads on unbleached cotton canvas, subtle tactile shadow, studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3LpmTDpy6pa-T3lr412qrNbKHSCCESGrDsxAhkJ-ilQKwWHNDnd6bk2jlhMkN01UKrC9AV2P9KK2Vn0wxtseUnHSdli7HiCi3MSjvp9wqrwXftxwbB23MUKO1QrKyfOoFDz9G37LLbJqaJg9POND1Fs6CejsVzPIJgoRPxpCzVELfB4p8LvucxYKErj5N2hhg11XG4FAeRKG2iSN5TRjuT4ZvG0AS00EV93CDsVE">
+</div>
+<div class="p-space-md">
+<span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-semibold">54 artists available</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors">Embroidery</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-1">Bespoke textile &amp; thread art</p>
+</div>
+</div>
+<!-- Medium 4: Illustration -->
+<div class="group relative flex-shrink-0 w-64 md:w-72 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="h-44 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Editorial hand-drawn illustration with fine ink contour linework and subtle wash of muted sepia tone, botanical and poetic architectural motifs on fine heavy paper" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB271avIMXDutYSTPIOcvLvwKsGqmy_KtcoZ7rfk9wiui6W3ZNR_c-5_FbzJhQcV0CXBvkHtu0EudDePC8OYSzzSIUCYo332y8iJ5yhByrLpEluUrcQQ37So3Rb0U3Q4wM4DpkdpTjUo-V6MmW99iwa-cL4GFp_PgHLV7_l0FKKCvkP1wu0TopSH2uxGHBLjawNK6LAoQOgOBm6FmjlvIckfY3_LMcnOjGOG6vsRgk">
+</div>
+<div class="p-space-md">
+<span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-semibold">116 artists available</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors">Illustration</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-1">Editorial &amp; narrative works</p>
+</div>
+</div>
+<!-- Medium 5: Ceramics -->
+<div class="group relative flex-shrink-0 w-64 md:w-72 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="h-44 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Handcrafted sculptural ceramic vase in unglazed warm sand stoneware with organic tactile texture on a warm stone plinth, museum gallery aesthetic with diffuse soft sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8eN8Mvur0bQ7CnR-lbD_nlxxVJyImS7PWmppPeU-a_-T958rgK2w8tAPddzRunYWamZwoOT92EY6ErWHc_ntwjN7ujYj-OJiZFjBOMdMdyLDBTRe_1uw1VeQJSdYWC5jJeUztx-DNc-OTsHpMsseeCYAP3DYuwuQqb44tpQPar_H5pwsUfVHFkEkFYdCZaTJnNZk3C_ZerxOygAuZjgfkpRWU_3aH2lcvXg3YOrA">
+</div>
+<div class="p-space-md">
+<span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-semibold">63 artists available</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors">Ceramics</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-1">Hand-thrown stoneware &amp; porcelain</p>
+</div>
+</div>
+<!-- Medium 6: Prints -->
+<div class="group relative flex-shrink-0 w-64 md:w-72 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="h-44 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Authentic linocut relief printmaking on deckle-edged handmade paper, crisp organic graphic impressions in warm burnt sienna and deep umber ink, artisanal print studio setup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS3DLg2LUgzZAyeegNf1e9PNBfVjDju5BBrlIc6icMmeW_YCgai4eR5Sh0iX1UjgljIdOSRJ3TcQcULTGKyV_vqLQfwp3tu60HKKCA62ZYYVy98wA7of76GYegv8pBddQ-YWSCqBwNrNFnzuMqt08nfVLG6WeF2wOcc8bOrXOHG2tKUA4BqGUB3iggI0ETOsSpk7njNiLO5jq--58fj2zVNp7LhNslFwX0GpiGxSk">
+</div>
+<div class="p-space-md">
+<span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-semibold">78 artists available</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors">Prints</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-1">Linocut, screenprint &amp; woodblock</p>
+</div>
+</div>
+<!-- Medium 7: Digital Design -->
+<div class="group relative flex-shrink-0 w-64 md:w-72 bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer">
+<div class="h-44 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Minimalist abstract 3D spatial render with architectural curves, frosted glass textures and warm earthen hues, high-end editorial digital composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuI4KX3oc2r_U-jUFsXQbj-aZJTmu_QfcRi5G6RJlcSzl5-Fb43HypaXZFOxI-DcC6i1rUGF9ihMNVbBWMxm9YF8M4JEhcRaeZ7dUwfWQy63kbifEPHIJ0i-z8Pb7kE1NmTS9GvCnet-z4IN65FwW90snpzqnS_MYTB9V2OSz9NKP8sgkcfJBYDjE8yyYmqQ3BlWThYhebiV2vdXZwLjFAdDpzxKXqyMMUsLFRTpA">
+</div>
+<div class="p-space-md">
+<span class="font-label-sm text-label-sm text-primary tracking-wider uppercase font-semibold">41 artists available</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1 group-hover:text-primary transition-colors">Digital Design</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 line-clamp-1">3D render &amp; visual identity</p>
+</div>
+</div>
+<!-- See All Card -->
+<div class="group relative flex-shrink-0 w-64 md:w-72 bg-surface-container rounded-xl overflow-hidden shadow-sm hover:bg-secondary-fixed transition-all duration-300 cursor-pointer flex flex-col justify-between p-space-lg">
+<div class="flex items-center justify-between">
+<span class="w-12 h-12 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm group-hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined text-[24px]">arrow_forward</span>
+</span>
+<span class="font-label-sm text-label-sm bg-surface-container-lowest px-2.5 py-1 rounded-full text-secondary font-medium">Archive</span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-primary font-semibold uppercase tracking-wider">+18 specialties</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">See all mediums</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">From glassblowing to metal casting</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Featured Artists Strip -->
+<section class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop mb-space-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest font-semibold">Master Artisans</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Featured Artists</h2>
+</div>
+<!-- Discipline Filter Tabs -->
+<div class="flex flex-wrap items-center gap-1.5 bg-surface-container-highest p-1 rounded-xl">
+<button class="px-4 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm">All Disciplines</button>
+<button class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors">Painters</button>
+<button class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors">Sculptors &amp; Ceramicists</button>
+<button class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-colors">Textile Artists</button>
+</div>
+</div>
+</div>
+<!-- Artist Cards Row -->
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Artist 1 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-64 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Close-up of a contemplative minimalist landscape oil painting with delicate layers of raw umber, cream, and terracotta tones, painted on rough linen canvas by Studio Maren" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbDXYH3ekjIW9iUYvqe2GieBGM3HxVsRoO1KHvXtHbraq0Nhi4tNmlO5nt2xn5Qg0tGvlsq6sWGSXI3Hj51MQoQJOHq_J7rvHrzIhAGzzrKV7pbyPFHkpWyxgEpLuqOY4RdNfGOH-Bs_Ylt0g2wdt1FPEWlTel_km9Ycr3B50zXPH-eucJ4UPKTIupigg6oYk0YdqyT_rK1l-7TULYjizt5pZIZiVOTN_bR1q4ZFs">
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-surface-container-lowest/90 backdrop-blur text-primary font-label-sm text-label-sm px-2.5 py-1 rounded-full uppercase tracking-wider font-bold shadow-sm">Featured</span>
+</div>
+<div class="absolute bottom-3 right-3 bg-surface-container-lowest/95 backdrop-blur px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[15px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Verified</span>
+</div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Studio Maren</h3>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-secondary">Oil &amp; Linen</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 line-clamp-2">Abstract coastal horizons exploring quietude, geological strata, and light diffusion.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-secondary-container/40 flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-secondary">From €320</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 3–4 weeks
+              </span>
+</div>
+</div>
+</div>
+<!-- Artist 2 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-64 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Warm studio photo of wheel-thrown stoneware ceramic sculpture with unglazed coarse grog texture and organic asymmetric contours by Kaelen Vance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjoh3YG-WNkdKzvD4zT6KFd0Mv25HS5Xw3AfuOpu6w_5cyJIbASeNZpql_02RN5NkP1fDOAjXlcy1rLoo7xDbESNeeaOgm8IW2KResG_3HLUWnBilb6m4QsEhytyeKpaSLJ7N0DLvYzR3FdDWkgWRHwb_u0uYTtJnEA-S0wVBOuPge0fl6u7OX4CP5ymt1FpW-MJsuxqhxZRp2IizfPnxNvqWagXFKZcHpTNqXbrY">
+<div class="absolute bottom-3 right-3 bg-surface-container-lowest/95 backdrop-blur px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[15px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Verified</span>
+</div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Kaelen Vance</h3>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-secondary">Stoneware</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 line-clamp-2">Sculptural vessels crafted from iron-rich Scandinavian clay and wood-ash glaze.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-secondary-container/40 flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-secondary">From €280</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 2–3 weeks
+              </span>
+</div>
+</div>
+</div>
+<!-- Artist 3 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-64 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Intricate woven botanical textile wall hanging with subtle French knots, moss green raw wool and dyed botanical linen fibers by Atelier Sylvan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAF5APnGqXD50A0RjD6nwmXkzSg_wcKrmjUBKuosZimmhqDoaDSUyl915aYys7NOYMSDnTo7NrgRwtwzbKXLmSFxwwiWHLvLLmQCND48zliSapToRH0PHD_6PVY6K5-5IJpZ1pD2_e6-Wqb06LIqaxVNuupCla3GneOcRadzsoDiE1gXPlVDDC8oIeKCsHrODFGfFsDF6dfeoXYBrBtMdKoDHW7reOJOcfbFaxvfO4">
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="bg-surface-container-lowest/90 backdrop-blur text-primary font-label-sm text-label-sm px-2.5 py-1 rounded-full uppercase tracking-wider font-bold shadow-sm">Featured</span>
+</div>
+<div class="absolute bottom-3 right-3 bg-surface-container-lowest/95 backdrop-blur px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[15px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Verified</span>
+</div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Studio Sylvan</h3>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-secondary">Textile Art</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 line-clamp-2">Large-scale hand-dyed tapestries and acoustic sculptural wool wall reliefs.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-secondary-container/40 flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-secondary">From €490</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 4–6 weeks
+              </span>
+</div>
+</div>
+</div>
+<!-- Artist 4 -->
+<div class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+<div class="relative h-64 overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Editorial silver gelatin architectural film photograph capturing harsh soft morning light through concrete colonnades by Nadia Chen Studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBItzMKefgBBVHTvunBcI_kr2QiTF7bru1a_2K71ask2gRCnqcoLg2_WRdOiAsHIpJujoA34AiMPBNeQDaw-cWMX8EwQNmiDJEPQmLj-esqei72HOOMLIwGh6FTj6O3wOTNLpJ_0FpfBkwpjxHCzuVUcyhMiMiRND9Kiuyb3Ma8htqiVVzpn4xc1aGaRKGtd2SohpT3JOFNOAQyKAfZj30UDusJSweRm26c9h1K9Vs">
+<div class="absolute bottom-3 right-3 bg-surface-container-lowest/95 backdrop-blur px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[15px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Verified</span>
+</div>
+</div>
+<div class="p-space-md flex-1 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Nadia Chen Studio</h3>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container text-secondary">Silver Gelatin</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-2 line-clamp-2">Darkroom fiber prints observing geometric shadows and contemplative spaces.</p>
+</div>
+<div class="pt-4 mt-4 border-t border-secondary-container/40 flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wide text-secondary">From €210</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 1–2 weeks
+              </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Recommended for you (Curated Artwork Showcase Grid) -->
+<section class="w-full bg-surface py-space-xl">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop mb-space-lg flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest font-semibold">Personalized Salon</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">Recommended for you</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Curated commissions tailored to contemporary spaces</p>
+</div>
+<!-- View Selector -->
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Curated by Mecenas AI &amp; Curators</span>
+</div>
+</div>
+<!-- 6 Gallery Showcase Cards -->
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-desktop">
+<!-- Showcase Piece 1 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative h-80 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Serene fine art oil painting of morning mist over hills with minimal warm ochre and pale titanium white brushwork on raw textured linen canvas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSy3u4GA0BRbAdVEhcfwt__5MO3DjAF-Iv1x5yhZyty-tZRbTj9Lx-UdUsE43OO-BLlS2mVDjtCdg0A-WPnn7pDOoOME-2AOV7tGpHh93vzii0juGWdEBQAq_klWkOE1oM8ocOtyKkGGKzCSpgvudjIqs4Qa-X25kyN0AxbXp5wecmC87ufDI7qCWwpFeLKDhG3lMtqU8dYrNL8Ue6X02yVGj4w1ss-0UAtARrKRI">
+<!-- Favorite button -->
+<button class="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary');" title="Save to private collection">
+<span class="material-symbols-outlined text-[19px]">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 bg-surface-container-lowest/90 backdrop-blur px-2.5 py-1 rounded-md text-secondary font-label-sm text-label-sm">
+              Oil on Belgian linen, 60×80cm
+            </div>
+</div>
+<div class="p-space-md">
+<div class="flex items-start justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Morning Light on Solitude</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">by Studio Maren</p>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-bold shrink-0">€450</span>
+</div>
+</div>
+</article>
+<!-- Showcase Piece 2 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative h-80 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Sculptural textured raw clay ceramic basin with deep matte black charcoal slip and subtle earthen crackle texture displayed in museum light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEZ1Hrp7siuuGBhyYtQ3bkLIP86LpqxhKpj8gB67WnHJVATC6b1uhGWbTkJOcOxovkPsKtaElPWl4R6GzLS2kBUn14Y0DX7hZTmzmXt9kmhhG-L6oVrWc-VKQHVtCdLC9RGPPBWMUu9hCWgwKLKqYcekBwUD-RkEcUkteGYRjxvXA9OG_uegymKxzN0joZF1nVB8QVuzmR7XaBiknXL-5g9Lde6Wn_h9oSJqodEEg">
+<button class="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary');" title="Save to private collection">
+<span class="material-symbols-outlined text-[19px]">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 bg-surface-container-lowest/90 backdrop-blur px-2.5 py-1 rounded-md text-secondary font-label-sm text-label-sm">
+              Textured stoneware with matte slip
+            </div>
+</div>
+<div class="p-space-md">
+<div class="flex items-start justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Nordic Basin in Raw Clay</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">by Kaelen Vance</p>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-bold shrink-0">€380</span>
+</div>
+</div>
+</article>
+<!-- Showcase Piece 3 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative h-80 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Editorial architectural monochrome darkroom print depicting dramatic shadows across minimalist concrete staircase and geometric atrium" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzdGDx8W1Kt8UVxfp5t9HniplrAj9ebkmCMkdyyZudO5TfaDWVk-6EUgsF6WIFIeFxeEWZMfJCPIMTsk6SosFrtH1UORgrxGpkQ2yzu3fJlS0tacG8gDQl6amWqym-j8Inv4JQSPOM5wyf9EmmiMuBHA4BxoVd5OoCZPDqgw4P4RgLKvQgPNoOSUCUWwASLb_2OilqduIe5kztww7Ud9njn9PuGoEIOe4jzilIIXI">
+<button class="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary');" title="Save to private collection">
+<span class="material-symbols-outlined text-[19px]">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 bg-surface-container-lowest/90 backdrop-blur px-2.5 py-1 rounded-md text-secondary font-label-sm text-label-sm">
+              Archival silver print, 50×70cm
+            </div>
+</div>
+<div class="p-space-md">
+<div class="flex items-start justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Shadows over Spree No. 2</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">by Nadia Chen Studio</p>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-bold shrink-0">€240</span>
+</div>
+</div>
+</article>
+<!-- Showcase Piece 4 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative h-80 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Abstract expressionist painting featuring layered terra cotta, sand, and deep navy fluid acrylic strokes on large square canvas, museum exhibition setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBC128x3TmnGzsc96w68XHJuZ_G_PDHbFAiM-0q1dS9IbKstBeRB8GjrDf0tRHasb_qOm3E6scu9TdVua9mB2ElYLJRuPGUD4m7WSyFROBFAzNfyJoCOhojtFi-dVZD72XfEiVGtDjHhdE2R91no3eBuBQsgipmt7b9V3xVnH_euUv9J3EeI-WSIN_q5WUyWMjWxjUCMosndfU9MhvWqUc1-pylspifD1_OXMgmDvk">
+<button class="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary');" title="Save to private collection">
+<span class="material-symbols-outlined text-[19px]">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 bg-surface-container-lowest/90 backdrop-blur px-2.5 py-1 rounded-md text-secondary font-label-sm text-label-sm">
+              Mixed acrylic &amp; sand on canvas, 100×100cm
+            </div>
+</div>
+<div class="p-space-md">
+<div class="flex items-start justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Terra Incognita No. 4</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">by Studio Ocre</p>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-bold shrink-0">€620</span>
+</div>
+</div>
+</article>
+<!-- Showcase Piece 5 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative h-80 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Delicate relief woodblock print of wild thistle and elderberry on cream Japanese washi paper with deckle edge, subtle warm sienna ink" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJhHlqje1eEmyBeGJgbWkG1GZihEzjaOmxK6CweHsglzqw6dOcb4Y9ct4WsAJIxO_XwoGGc-Rbx3_6TyIXpOyhkhcK6ckQ-z8YWgnZAQS-a_xX6P1_tYz_hQJUpZ_qii7wrXW8xvDjsFfsOvC0xZUQzVo-BdQe4HDgDzJiBl4KQI5TgsIS3R3hzyleEJH7zo4Z7vRjqCkBxoQ941XHrh3_opj32wysjjVsX5PL5fE">
+<button class="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary');" title="Save to private collection">
+<span class="material-symbols-outlined text-[19px]">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 bg-surface-container-lowest/90 backdrop-blur px-2.5 py-1 rounded-md text-secondary font-label-sm text-label-sm">
+              Woodblock print on hand-made washi
+            </div>
+</div>
+<div class="p-space-md">
+<div class="flex items-start justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Botanical Monograph VII</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">by Kōhaku Printworks</p>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-bold shrink-0">€180</span>
+</div>
+</div>
+</article>
+<!-- Showcase Piece 6 -->
+<article class="group bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative h-80 w-full overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Handwoven tapestry wall hanging made from natural indigo and undyed ecru wool, hung from an ash wood rod, Scandinavian minimalist interior aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB040zEQYzs2SPX5MwXW5-rQlxFR4kearq1u1OGickq5rfEP1rLtQXmNxXPPm2Dt29tLdkx-r54WUMT2EjygTHBOR5xd_CrnbQfRfJ6pt9W96TaBCdcDIP4KStPXRRdAGLLvNzNwMxOS8LF7d0qdmDSn650sXtwzrgvCCEMj2Shl0jOwxZfFDuIAZBgx4Tm0ch1Dxvp_Huv2XJsuPx1whK68lPozatWt0UJ6_cl334">
+<button class="absolute top-4 right-4 w-9 h-9 rounded-full bg-surface-container-lowest/90 backdrop-blur flex items-center justify-center text-on-surface hover:text-primary transition-colors shadow-sm" onclick="this.querySelector('span').classList.toggle('text-primary');" title="Save to private collection">
+<span class="material-symbols-outlined text-[19px]">favorite</span>
+</button>
+<div class="absolute bottom-3 left-3 bg-surface-container-lowest/90 backdrop-blur px-2.5 py-1 rounded-md text-secondary font-label-sm text-label-sm">
+              Hand-spun wool &amp; raw flax, 45×90cm
+            </div>
+</div>
+<div class="p-space-md">
+<div class="flex items-start justify-between gap-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Solstice Loom Study</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">by Studio Sylvan</p>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-bold shrink-0">€510</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Section 5: 'Can't find it? Create a brief' Soft Banner -->
+<section class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop my-space-xl">
+<div class="relative bg-surface-container-high rounded-xl p-8 md:p-14 overflow-hidden shadow-sm flex flex-col lg:flex-row items-center justify-between gap-10">
+<!-- Subtle Decorative SVG Motif -->
+<div class="absolute -right-12 -bottom-12 w-96 h-96 opacity-10 pointer-events-none text-primary">
+<svg fill="currentColor" viewBox="0 0 200 200">
+<circle cx="100" cy="100" fill="none" r="80" stroke="currentColor" stroke-width="2"></circle>
+<line stroke="currentColor" stroke-width="1.5" x1="20" x2="180" y1="100" y2="100"></line>
+<line stroke="currentColor" stroke-width="1.5" x1="100" x2="100" y1="20" y2="180"></line>
+<circle cx="100" cy="100" fill="none" r="40" stroke="currentColor" stroke-width="1.5"></circle>
+</svg>
+</div>
+<div class="relative z-10 max-w-2xl">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md font-semibold tracking-wider uppercase mb-space-sm">
+<span class="material-symbols-outlined text-[16px]">draw</span>
+          Tailored Commissions
+        </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2">
+          Can't find it? Create a brief
+        </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-space-sm">Describe your vision in your own words or speak your idea aloud. Our Mecenas assistant generates an instant visual concept to help match your brief with the perfect independent artist.</p>
+<!-- Brief Perks Pill Bar -->
+<div class="flex flex-wrap items-center gap-4 mt-space-md pt-2">
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface">
+<span class="w-5 h-5 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">auto_awesome</span>
+</span>
+<span>AI Visual Preview</span>
+</div>
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface">
+<span class="w-5 h-5 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">visibility_off</span>
+</span>
+<span>Blind Matchmaker</span>
+</div>
+<div class="flex items-center gap-2 font-label-md text-label-md text-on-surface">
+<span class="w-5 h-5 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+</span>
+<span>Fixed-quote Escrow</span>
+</div>
+</div>
+</div>
+<!-- Terracotta Action Button -->
+<div class="relative z-10 shrink-0">
+<a class="inline-flex items-center gap-3 bg-primary-container text-on-primary hover:bg-primary font-label-lg text-label-lg px-8 py-4 rounded-lg transition-all shadow-md shadow-primary/20 hover:shadow-lg" data-path="create-a-brief" href="#">
+<span>Create a brief</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Section 6: How It Works Section (Two Distinct Curatorial Columns) -->
+<section class="w-full bg-surface-container-low py-space-xl">
+<div class="max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop">
+<div class="text-center max-w-xl mx-auto mb-space-xl">
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-widest font-semibold">The Process</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-1">How Mecenas Works</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Transparent, anonymous, and protected from initial consultation through white-glove arrival.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+<!-- Column A: For buyers -->
+<div class="bg-surface-container-lowest rounded-xl p-8 md:p-10 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-6 mb-6 border-b border-secondary-container/50">
+<span class="font-headline-sm text-headline-sm text-on-surface">For Patrons &amp; Collectors</span>
+<span class="font-label-sm text-label-sm bg-surface-container px-3 py-1 rounded-full text-secondary uppercase font-semibold">Buyer Workflow</span>
+</div>
+<ol class="space-y-8">
+<!-- Step 1 -->
+<li class="flex items-start gap-4">
+<span class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center font-bold">1</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Search or Brief</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                    Browse verified styles and open studios, or articulate your dream piece using natural language and image references.
+                  </p>
+</div>
+</li>
+<!-- Step 2 -->
+<li class="flex items-start gap-4">
+<span class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center font-bold">2</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Chat Anonymously</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                    Converse in private threads. Discuss materials, wall dimensions, color balance, and revisions without exchanging personal contact information.
+                  </p>
+</div>
+</li>
+<!-- Step 3 -->
+<li class="flex items-start gap-4">
+<span class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center font-bold">3</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Agree Your Commission</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                    Lock in milestones and timeline. Payments are secured in an escrow depository and released to the creator solely upon insured delivery.
+                  </p>
+</div>
+</li>
+</ol>
+</div>
+<div class="mt-8 pt-6 border-t border-secondary-container/40">
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-container inline-flex items-center gap-1.5 transition-colors" data-path="browse" href="#">
+<span>Start exploring commissions</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Column B: For artists -->
+<div class="bg-surface-container-lowest rounded-xl p-8 md:p-10 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-6 mb-6 border-b border-secondary-container/50">
+<span class="font-headline-sm text-headline-sm text-on-surface">For Studios &amp; Creators</span>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-3 py-1 rounded-full uppercase font-semibold">Artist Guild</span>
+</div>
+<ol class="space-y-8">
+<!-- Step 1 -->
+<li class="flex items-start gap-4">
+<span class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center font-bold">1</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Build Your Portfolio</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                    Showcase signature pieces, open commission slots, base tiers, and accepted mediums with full curatorial autonomy.
+                  </p>
+</div>
+</li>
+<!-- Step 2 -->
+<li class="flex items-start gap-4">
+<span class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center font-bold">2</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Receive Matching Briefs</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                    Receive direct invitations exclusively from collectors whose budget and aesthetic alignment correspond with your criteria.
+                  </p>
+</div>
+</li>
+<!-- Step 3 -->
+<li class="flex items-start gap-4">
+<span class="flex-shrink-0 w-8 h-8 rounded-full bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center font-bold">3</span>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Agree the Commission</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+                    Set clear progress checks, submit studio photos along the journey, and receive prompt, guaranteed payouts with zero client chasing.
+                  </p>
+</div>
+</li>
+</ol>
+</div>
+<div class="mt-8 pt-6 border-t border-secondary-container/40">
+<a class="font-label-lg text-label-lg text-primary hover:text-primary-container inline-flex items-center gap-1.5 transition-colors" data-path="for-artists" href="#">
+<span>Apply to join the roster</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-low border-t border-secondary-container mt-space-xl"><div class="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin lg:px-margin-desktop py-space-xl flex flex-col items-center text-center"><nav class="flex flex-wrap items-center justify-center gap-x-space-lg gap-y-space-sm mb-space-lg"><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="about" href="#">About</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="for-artists" href="#">For artists</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="privacy" href="#">Privacy</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="terms" href="#">Terms</a><a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors uppercase" data-path="help" href="#">Help</a></nav><div class="max-w-xl mx-auto mb-space-lg"><p class="font-body-sm text-body-sm text-on-surface-variant italic">Artists and buyers stay anonymous; all conversations happen on Mecenas.</p></div><div class="w-full flex flex-col sm:flex-row items-center justify-between pt-space-lg border-t border-secondary-container/60 gap-space-sm"><div class="flex items-center gap-space-xs"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary px-space-sm py-space-xs rounded-full border border-secondary-container bg-surface-container-lowest">Curated Commission Salon</span></div><p class="font-body-sm text-body-sm text-secondary">© 2025 Mecenas Art Institute. All rights reserved.</p></div></div></footer>
+
+</body></html>
