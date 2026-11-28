@@ -1,11 +1,17 @@
 // Ported from the Stitch header (design/stitch/v1/*/code.html). "Messages" left out: no in-app chat this weekend.
+// The account links read the session, so they stream in behind <Suspense> (Next 16 Cache Components).
+import { Suspense } from "react";
 import Link from "next/link";
+import { getCurrentMaker, isAdmin } from "@/lib/server/makers";
 
 const NAV = [
   { href: "/browse", label: "Browse" },
   { href: "/artists", label: "Artists" },
   { href: "/brief", label: "Create a brief" },
 ];
+
+const quiet =
+  "hidden px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant transition-colors hover:text-on-surface sm:inline-flex";
 
 export function SiteHeader() {
   return (
@@ -28,12 +34,9 @@ export function SiteHeader() {
           </nav>
         </div>
         <div className="flex items-center gap-space-md">
-          <Link
-            href="/dashboard"
-            className="hidden px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface-variant transition-colors hover:text-on-surface sm:inline-flex"
-          >
-            For artists
-          </Link>
+          <Suspense fallback={<Link href="/dashboard" className={quiet}>For artists</Link>}>
+            <AccountLinks />
+          </Suspense>
           <Link
             href="/brief"
             className="inline-flex items-center justify-center rounded-lg bg-primary-container px-space-md py-space-sm font-label-lg text-label-lg text-on-primary shadow-[0_2px_8px_-2px_rgba(35,43,32,0.08)] transition-colors hover:bg-primary"
@@ -43,5 +46,29 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
+  );
+}
+
+async function AccountLinks() {
+  const { user, maker } = await getCurrentMaker();
+  if (!user) {
+    return (
+      <>
+        <Link href="/dashboard" className={quiet}>For artists</Link>
+        <Link href="/login" className={quiet}>Sign in</Link>
+      </>
+    );
+  }
+  return (
+    <>
+      {isAdmin(user.email) && <Link href="/admin" className={quiet}>Admin</Link>}
+      <Link
+        href="/dashboard"
+        className="inline-flex items-center gap-1 px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary"
+      >
+        <span className="material-symbols-outlined text-[18px]">palette</span>
+        {maker ? "My studio" : "Set up studio"}
+      </Link>
+    </>
   );
 }

@@ -13,7 +13,7 @@ const ERRORS: Record<string, string> = {
 export default function LoginPage({ searchParams }: PageProps<"/login">) {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-4 py-16">
-      <h1 className="text-3xl font-semibold">Join as a maker</h1>
+      <h1 className="font-headline-lg text-headline-lg text-on-surface">Sign in or join as an artist</h1>
       <Suspense fallback={null}>
         <LoginBody searchParams={searchParams} />
       </Suspense>
@@ -29,7 +29,7 @@ async function LoginBody({ searchParams }: Pick<PageProps<"/login">, "searchPara
   if (sent) {
     return (
       <p className="rounded border p-4">
-        Check your inbox: we sent you a login link. Open it on this device to continue.
+        Check your inbox: we sent you a sign-in link. Open it on the device you want to use, and you will land in your studio.
       </p>
     );
   }
