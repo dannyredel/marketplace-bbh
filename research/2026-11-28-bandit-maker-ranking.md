@@ -240,6 +240,30 @@ In a two-sided market both sides have to say yes. The literature calls this **re
 
 Avoid "we built a bandit" as the headline. It oversells what a weekend's traffic can learn and undersells that the system is a standard, well-designed recommender.
 
+---
+
+## 8. Offline model on schema-shaped data (2026-11-28, evening)
+
+Notebook: [`modelling/notebooks/01_maker_ranking.ipynb`](../modelling/notebooks/01_maker_ranking.ipynb). **Simulated.** The synthetic world now uses our **production tables** (`makers`, `briefs`, `maker_categories`, then `requests`, `matches` and `events.results_shown` with propensities), so the feature SQL and the evaluation run unchanged on a real export. 90 makers (25 join on day 20), 3,000 briefs over 60 days, feedback once a day, 5 seeds.
+
+| | Ample capacity | Tight capacity |
+|---|---|---|
+| Fit score (MVP), accepts/brief | 0.96 | 0.58 |
+| Learned (greedy / LinUCB / LinTS), paired lift vs fit | **+7 to +8%** | ±1–2% (noise) |
+| LinTS + capacity price + floor + 5% explore (recommended), lift vs fit | +6% | −1% (noise) |
+| Thompson, Beta per maker (Black Friday), lift vs fit | −2% | −4% |
+
+![race](img/ranker_race.png)
+
+- **What it learns:** estimated maker responsiveness correlates 0.95 with the hidden truth after 60 days, including for the makers who joined on day 20. Load enters with a clear negative weight.
+- **Off-policy evaluation works on our logs.** From the logged tables alone, the doubly robust estimates rank 4 rankers we never ran in the right order, within about 3–4% of the truth. With logs from the deterministic fit score, 35% of the slots a learned ranker would show have propensity 0, so it can't be evaluated at all. That is the concrete reason to log Thompson propensities plus 5% uniform.
+
+![ope](img/ranker_ope.png)
+
+- **Capacity price:** with ample capacity, λ ≈ 0.1–0.2 is free in accepts and lowers the exposure Gini (0.36 → 0.32). With tight capacity it is flat within noise. Shipped default: λ = 0.15.
+- **Changed vs §5:** the learned-vs-fit gap is smaller here (+7% vs +11%) and capacity pricing no longer rescues the tight case. The new DGP has more makers per brief and a load effect inside the acceptance truth. The ordering (contextual > fit > Beta-TS) holds.
+- **Server-ready artefact:** `posterior_snapshot.json` (β mean/cov plus each maker's u mean/sd) is what a TypeScript port would load: draw, score, take the top 3, and log the propensity.
+
 ## Caveats
 - The DGP is invented; the parameters (logit slope 2.5, responsiveness sd .9) drive the results. The ranking of policies is the robust part, not the percentages.
 - The learned model is a linear probability model with maker dummies. Fine for a sim; use a logistic / Laplace-approximated posterior if this goes live.
