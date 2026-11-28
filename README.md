@@ -3,7 +3,7 @@
 Two-sided marketplace built at the Big Berlin Hack. Deadline: **Sunday 14:00**.
 
 - [challenge.md](challenge.md) — the full challenge brief and rules
-- Market: _TBD_
+- Market: **Find a maker** — commission a Christmas gift from a Berlin maker ([build plan](docs/plan/build-plan.md))
 - Live product: _TBD_
 
 ## Submission checklist

@@ -12,5 +12,5 @@ Then ask Claude to "process the inbox". Claude will:
    - **User feedback & learnings** → `docs/plan/learnings.md` (needed for judging)
    - **Channel / signup / match numbers** → tracking table in `README.md`
    - **Code-related specs** → next to the code they affect
-3. Move the original into `_inbox/processed/` so nothing is lost.
+3. Move the original to its destination (or into `_inbox/processed/` if it was only instructions), and log it in `_inbox/processed/LOG.md`, so nothing is lost.
 4. Summarise what changed and where.

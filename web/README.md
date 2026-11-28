@@ -1,0 +1,1 @@
+The Next.js app, deployed to Vercel with root dir = web. Pages/components → Dylan; API routes and lib/server → Daniel. (Scaffold Next.js here; move these READMEs aside if create-next-app complains about a non-empty folder.)

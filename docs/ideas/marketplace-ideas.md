@@ -1,4 +1,6 @@
 # Marketplace ideas: assessment and ranking
+
+> **Decision (Sat ~15:00):** we went with **"Find a maker"** (ranked #8 here), not Plus One. See [../plan/build-plan.md](../plan/build-plan.md). Kept for the pitch ("what we considered") and as fallback options.
 Big Berlin Hack 2026 (Almedia challenge). Written Sat 28 Nov, ~13:30 Berlin.
 
 ## TL;DR
