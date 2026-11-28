@@ -33,6 +33,7 @@ modelling/        dgp/, matching/, bandits/, experiments/, notebooks/ → Daniel
 analytics/        events.md, clickhouse/               → Daniel
 research/         recsys, matching, bandits, ab-testing notes → Daniel
 growth/           channels.md, outreach/, crm/         → Dylan
+business/         model, ads, lock-in, ICP notes       → Dylan (Daniel contributes)
 docs/             ideas/, plan/ (build-plan, learnings), tasks/TASKS.md → both
 _inbox/           drop zone
 ```
@@ -40,7 +41,7 @@ _inbox/           drop zone
 | Area | Owner | Other person |
 |---|---|---|
 | `supabase/`, `web/app/api/`, `web/lib/server/`, `modelling/`, `analytics/`, `research/` | Daniel | reads only |
-| `web/app/` (pages), `web/components/`, `design/`, `growth/` | Dylan | reads only |
+| `web/app/` (pages), `web/components/`, `design/`, `growth/`, `business/` | Dylan | reads only (Daniel adds to `business/`) |
 | `web/lib/shared/`, `docs/` | both | small changes, merge often |
 
 - **Contract between halves:** `supabase/SCHEMA.md` + `web/lib/shared/` types. If a field changes, the owner tells the other person first.

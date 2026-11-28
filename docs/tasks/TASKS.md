@@ -38,3 +38,8 @@ Source: [../plan/build-plan.md](../plan/build-plan.md) (Sat 15:25 plan). Status:
 - [ ] Mauerpark / markets with QR codes; nudge open requests — Dylan
 - [ ] Aikido scan, polish, stretch items — Daniel
 - [ ] Numbers freeze 13:00; deck, demo video; submit by 13:45 — Dylan (Daniel: data slides)
+
+## Open decisions (Daniel + Dylan, next sync)
+- [ ] Buyer accounts: email only vs login for both sides (see supabase/SCHEMA.md)
+- [ ] Contact after match: email intro vs anonymous in-app messaging
+- [ ] Business model: evaluate business/model.md ranking

@@ -9,60 +9,86 @@ The contract between backend (Daniel) and frontend (Dylan). Plain words; the SQL
 - **private** = never shown publicly, never sent to the browser except to the owner.
 - `ref` = channel tag from the `?ref=` cookie (first visit wins), copied onto the row when it is created. This is how we count people and matches per channel.
 - `is_example` = seeded demo data. Shown with an "example" label, excluded from all numbers.
-- Buyers have **no account**: their name and email sit on the brief or request. Makers log in with a magic link.
+- `embedding` = Gemini text embedding of the row's text, for matching on meaning (pgvector).
+- Makers sign up themselves with a magic link. Buyers **can** browse, search and send a brief with just name + email; an optional buyer login is supported (`buyer_user_id`) in case we keep accounts for both sides (see open decisions).
 
-## makers
+## Open decisions (Daniel + Dylan)
 
-One row per maker. Can exist before the maker logs in (concierge import from the Tally form).
+1. **Buyer accounts:** email only (build plan) or login for both sides (`design/context.md`)? The schema supports both.
+2. **Contact after a match:** email intro sharing contacts (build plan, faster this weekend) or anonymous aliases + in-app messages (`design/context.md`, also protects against people going off-platform)? The `messages` table below is only built if we choose in-app.
+
+## categories
+
+A short tree, two levels at most, by **what the thing is**. Starter list: `docs/plan/categories-draft.md`.
 
 | Field | Meaning |
 |---|---|
-| `user_id` | Supabase login. Empty until the maker claims the profile |
-| `status` | `draft` → `claimed` → `live` (admin approval), or `hidden` |
-| `name`, `slug` | Display name; slug for the URL `/m/<slug>` |
-| `discipline` | `painting` / `ceramics` / `wood-furniture` / `illustration` / `jewellery` / `other` |
-| `bio` | Short text |
+| `slug`, `name` | e.g. `textile-wall-hanging`, "Textile wall hanging" |
+| `parent_id` | Empty for top level (e.g. "Wall art") |
+| `sort_order` | |
+
+Linked many-to-many: **maker_categories** (`maker_id`, `category_id`) and **piece_categories** (`piece_id`, `category_id`).
+
+Cross-cutting filters (material, use, style, customisation) are **attributes on pieces**, not categories. Example: a weaving is in *Textiles* with `uses` = wall, living room.
+
+## makers
+
+| Field | Meaning |
+|---|---|
+| `user_id` | Supabase login (required) |
+| `status` | `pending` → `live` (admin approval), or `hidden` |
+| `name`, `alias`, `slug` | Real name (**private** if we go anonymous); public display name; URL `/m/<slug>` |
+| `bio` | Short text (can be drafted from their website) |
+| `website`, `instagram` | **Main portfolio link**; we link back, we don't replace it |
 | `district`, `ships` | Berlin district; can ship (yes/no) |
 | `price_min`, `price_max` | Typical price range, € |
 | `takes_commissions` | yes/no |
-| `lead_time_days` | How long a commission usually takes |
-| `instagram`, `website` | Public links |
+| `customisation_level` | `as-is` / `variations` / `fully-bespoke` |
+| `lead_time_days`, `monthly_capacity` | Typical turnaround; commissions they can take per month |
+| `how_clients_find_you`, `commission_income_share` | Onboarding questions (ICP research) |
+| `handmade_pledge_at` | Agreed "made by hand, no AI-generated work" |
 | `contact_email`, `phone` | **private** |
-| `phone_verified_at` | Set by Vonage verify; shows the "Verified phone" badge |
-| `image_consent_at` | Maker agreed we may show their images |
-| `approved_at` | Admin approved, went live |
-| `is_example`, `ref` | See conventions |
+| `phone_verified_at` | Vonage verify; "Verified" badge |
+| `image_consent_at`, `approved_at` | |
+| `embedding`, `is_example`, `ref` | |
 
 ## pieces
 
-Existing work in a maker's portfolio (3 to 8 per maker).
+Existing work (3 to 8 per maker), often imported from the maker's own site.
 
 | Field | Meaning |
 |---|---|
 | `maker_id` | Owner |
-| `title`, `medium` | e.g. "Blue bowl", "stoneware" |
-| `image_path` | Path in Supabase Storage |
-| `width_cm`, `height_cm`, `depth_cm` | Optional; used for the wall preview |
+| `title`, `description` | |
+| `image_path` | Supabase Storage |
+| `source_url` | Link to the piece on the maker's own site |
+| `materials`, `technique` | e.g. [stoneware], wheel-thrown |
+| `uses` | List: `wall`, `living-room`, `bedroom`, `kitchen`, `office`, `gift`, `wearable`, … |
+| `style_words` | List: e.g. minimal, earthy |
+| `customisation` | `as-is` / `variations` / `fully-bespoke` |
+| `width_cm`, `height_cm`, `depth_cm` | Optional |
 | `price` | €; empty = "price on request" |
-| `available` | Can be bought now (vs. portfolio only) |
-| `sort_order`, `is_example` | |
+| `available`, `sort_order` | |
+| `embedding`, `is_example` | |
 
 ## briefs
 
-A buyer describing what they want (commission path). Text or voice.
+What a buyer wants, saved as one record, however they told us: typed form, chat or voice. A plain search is **not** a brief (it's a `search` event) until the buyer asks to be matched.
 
 | Field | Meaning |
 |---|---|
+| `buyer_user_id` | Optional login |
 | `buyer_name`, `buyer_email` | **private** |
-| `medium` | Same values as `makers.discipline` |
+| `category_ids`, `uses` | What and where (filled by the form or by Gemini from chat/voice) |
 | `for_whom` | Who it's for / which room |
 | `budget_band` | `<100` / `100-300` / `300-800` / `800+` |
-| `deadline` | Date needed by (Christmas hook) |
-| `size_notes`, `style_words`, `description` | Free text |
-| `reference_image_path` | Optional photo, Storage |
-| `input_mode`, `transcript` | `text` / `voice`; transcript if voice (Gradium) |
+| `deadline` | Date needed by |
+| `size_notes`, `style_words`, `description` | |
+| `reference_image_path` | Buyer's own photo |
+| `generated_image_path` | AI reference visual of the *buyer's idea* (never "in the style of" a maker) |
+| `input_mode`, `transcript` | `form` / `chat` / `voice`; raw text if chat/voice |
 | `status` | `open` → `matched` → `closed` |
-| `privacy_accepted_at`, `ref` | |
+| `embedding`, `privacy_accepted_at`, `ref` | |
 
 ## requests
 
@@ -71,25 +97,24 @@ A buyer asking **one** maker. A brief usually produces 1 to 3 requests.
 | Field | Meaning |
 |---|---|
 | `maker_id` | Who is asked |
-| `brief_id`, `piece_id` | Optional: the brief or the piece it came from |
-| `source` | `suggestion` (from a brief) / `profile` / `piece` |
-| `buyer_name`, `buyer_email` | **private** (copied from the brief, or entered on a piece enquiry) |
-| `message` | Buyer's note to the maker |
+| `brief_id`, `piece_id` | Optional: the brief or piece it came from |
+| `source` | `suggestion` / `search` / `profile` / `piece` |
+| `promotion_id` | If the buyer found this maker through a promoted slot (for billing and fairness checks) |
+| `buyer_user_id`, `buyer_name`, `buyer_email` | **private** |
+| `message` | Buyer's note |
 | `status` | `pending` → `accepted` / `declined` / `expired` |
-| `responded_at` | When the maker clicked accept/decline |
-| `reminded_at` | 12 h nudge sent |
-| `ref` | |
+| `responded_at`, `reminded_at`, `ref` | |
 
-Accept/decline links in the email are signed from the request id (`ACCEPT_LINK_SECRET`), so no token is stored and the maker needs no login.
+Accept/decline links in the email are signed from the request id (`ACCEPT_LINK_SECRET`), so the maker needs no login to answer.
 
 ## matches
 
-Created the moment a maker accepts a request. One per accepted request.
+Created the moment a maker accepts. One per accepted request.
 
 | Level | Name | When it happens |
 |---|---|---|
-| **M1** | Intro | Maker accepted; intro email with both contacts sent. **Our headline match.** |
-| **M2** | Next step | Both agreed a call, studio visit or quote (one-click follow-up email, or admin) |
+| **M1** | Intro | Maker accepted; both connected (intro email, or conversation opened). **Headline match.** |
+| **M2** | Next step | Both agreed a call, studio visit or quote |
 | **M3** | Deal | Commission or purchase agreed. Money goes directly between them; we never hold it |
 
 | Field | Meaning |
@@ -102,28 +127,48 @@ Created the moment a maker accepts a request. One per accepted request.
 | `deal_value_eur` | Optional, self-reported |
 | `confirmed_by` | `buyer` / `maker` / `both` / `admin` |
 | `follow_up_sent_at` | 24 h "did you agree a next step?" email |
-| `buyer_rating`, `maker_rating`, `review` | Optional 1–5 + one line, after M2 |
 | `ref` | Copied from the request |
 
-## events
-
-Append-only log for funnels, channels and experiments. In Postgres now, mirrored to ClickHouse on Sunday.
+## messages (only if we choose in-app messaging)
 
 | Field | Meaning |
 |---|---|
-| `name` | `visit`, `signup`, `profile_published`, `brief_started`, `brief_submitted`, `voice_used`, `suggestions_shown`, `request_sent`, `request_accepted`, `request_declined`, `next_step_agreed`, `deal_agreed` |
+| `request_id` | Conversation = one request |
+| `sender_side` | `buyer` / `maker` |
+| `body` | Text; we strip emails/phones while anonymous |
+| `read_at` | |
+
+## promotions (designed now, built later)
+
+A maker paying to appear higher for a target. Rules: shown only above a relevance floor, labelled "Promoted", at most 1 of the top 3, charged per request received (not per view).
+
+| Field | Meaning |
+|---|---|
+| `maker_id`, `piece_id` | Who/what is promoted (piece optional) |
+| `target_type`, `target_value` | `category` / `keyword` / `district` + value |
+| `price_per_request_eur`, `budget_eur` | Bid and cap |
+| `starts_at`, `ends_at`, `status` | `draft` / `active` / `paused` / `ended` |
+
+## events
+
+Append-only log for funnels, channels, ranking and experiments. In Postgres now, mirrored to ClickHouse on Sunday.
+
+| Field | Meaning |
+|---|---|
+| `name` | `visit`, `signup`, `profile_published`, `search`, `brief_started`, `brief_submitted`, `voice_used`, `results_shown`, `request_sent`, `request_accepted`, `request_declined`, `message_sent`, `next_step_agreed`, `deal_agreed` |
 | `occurred_at` | Timestamp |
 | `anon_id`, `user_id`, `side` | Cookie id; login if any; `maker` / `buyer` / `admin` |
 | `ref` | Channel |
 | `experiment`, `arm` | e.g. `brief_mode` / `voice` |
-| `entity_type`, `entity_id` | What it's about, e.g. `brief` + id |
-| `properties` | JSON. For `suggestions_shown`: maker ids, scores and **propensities** (for off-policy evaluation) |
+| `entity_type`, `entity_id` | What it's about |
+| `properties` | JSON. `search`: the query. `results_shown`: per result the maker/piece id, position, score, `is_promoted`, **propensity** (for off-policy evaluation and checking ads don't hurt matches) |
 
 ## Who can see what
 
-- **Anyone:** live makers and their pieces, without private fields.
-- **A maker (logged in):** read and edit their own profile and pieces; read requests and matches addressed to them.
-- **Nobody else** reads briefs, requests, matches or events. All writes go through our API routes (`web/app/api/`) with the server key.
+- **Anyone:** live makers (alias, public fields), their pieces, categories.
+- **A maker:** read and edit their own profile and pieces; read requests, matches and messages addressed to them.
+- **A logged-in buyer:** their own briefs, requests, matches and messages.
+- **Nobody else** reads briefs, requests, matches, messages, promotions or events. All writes go through our API routes (`web/app/api/`) with the server key.
 
 ## ref values
 
