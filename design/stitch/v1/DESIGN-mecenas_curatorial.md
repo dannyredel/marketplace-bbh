@@ -1,5 +1,5 @@
 ---
-name: Atelier Curatorial
+name: Mecenas Curatorial
 colors:
   surface: '#fff8f6'
   surface-dim: '#dfd9d7'
