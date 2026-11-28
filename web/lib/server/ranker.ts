@@ -24,6 +24,7 @@ const CAP_PRICE = 0.15; // shadow price on used capacity
 const FLOOR = 0.35; // fit below this is only shown if nothing better is left
 const EPS = 0.05; // share of slates drawn uniformly (keeps every propensity > 0 for off-policy evaluation)
 const DRAWS = 200; // Monte Carlo draws for the propensities
+const NO_ANSWER_HOURS = 48; // a request still pending after this counts as "didn't answer" (0)
 
 export type RankInput = { id: string; fit: number; verified: boolean; capacity: number | null };
 export type MakerState = { uMean: number; uSd: number; loadRatio: number };
@@ -37,7 +38,8 @@ export type RankResult = {
   results: RankedSlot[];
 };
 
-/** Per maker: answered requests (accepted = 1; declined or expired = 0) and accepts this calendar month. */
+/** Per maker: outcomes of their requests (accepted = 1; declined, expired, or pending > 48 h = 0;
+ *  pending < 48 h is not counted yet) and accepts this calendar month. */
 async function makerStates(inputs: RankInput[]): Promise<Map<string, MakerState & { n: number; acc: number }>> {
   const ids = inputs.map((c) => c.id);
   const since = new Date(Date.now() - 90 * 24 * 3600 * 1000).toISOString();
@@ -46,15 +48,17 @@ async function makerStates(inputs: RankInput[]): Promise<Map<string, MakerState 
     .from("requests")
     .select("maker_id, status, responded_at, created_at")
     .in("maker_id", ids)
-    .in("status", ["accepted", "declined", "expired"])
+    .in("status", ["accepted", "declined", "expired", "pending"])
     .gte("created_at", since);
   if (error) console.error("ranker: requests query failed", error.message);
 
   const agg = new Map<string, { n: number; acc: number; resid: number; month: number }>();
   for (const id of ids) agg.set(id, { n: 0, acc: 0, resid: 0, month: 0 });
+  const noAnswerBefore = new Date(Date.now() - NO_ANSWER_HOURS * 3600 * 1000).toISOString();
   for (const r of data ?? []) {
     const a = agg.get(r.maker_id);
     if (!a) continue;
+    if (r.status === "pending" && r.created_at > noAnswerBefore) continue; // may still answer
     const y = r.status === "accepted" ? 1 : 0;
     a.n += 1;
     a.acc += y;
@@ -130,6 +134,27 @@ export function thompsonSlate(
     slate = idx.slice(0, kk);
   }
   return { slate, propensity, score: firstRaw };
+}
+
+/** The latest suggestion slate shown to this visitor (last 24 h), to link a sent brief back to the ranking
+ *  decision. Suggestions are logged before the brief exists, so the link is made when the brief is sent. */
+export async function latestShown(visitor: string): Promise<{ id: string; policy: string; makerIds: string[] } | null> {
+  const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+  const { data, error } = await createAdminSupabase()
+    .from("events")
+    .select("id, arm, properties")
+    .eq("name", "results_shown")
+    .eq("anon_id", visitor)
+    .gte("created_at", since)
+    .order("created_at", { ascending: false })
+    .limit(1);
+  if (error || !data?.[0]) return null;
+  const props = data[0].properties as { results?: { maker_id?: string }[] } | null;
+  return {
+    id: data[0].id,
+    policy: data[0].arm ?? "",
+    makerIds: (props?.results ?? []).map((r) => r.maker_id ?? "").filter(Boolean),
+  };
 }
 
 function hash(s: string): string {

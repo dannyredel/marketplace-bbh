@@ -14,7 +14,8 @@ Bootstrap over briefs for intervals.
 
 Live data note: in production `results_shown` is logged by /api/briefs/suggest *before* the brief exists
 (entity_type = 'brief_suggest', no entity_id). To evaluate on real logs, attach each results_shown row to the
-next `brief_sent` event with the same anon_id, then to that brief's requests (source = 'suggestion').
+`brief_sent` event that carries its id (properties.results_shown_id), then to that brief's requests
+(source = 'suggestion'). Pending requests older than 48 h count as 0, as in web/lib/server/ranker.ts.
 """
 from __future__ import annotations
 

@@ -49,7 +49,9 @@ Source: [../../research/2026-11-28-bandit-maker-ranking.md](../../research/2026-
 - [x] Notebook `modelling/notebooks/01_maker_ranking.ipynb` + figures for the pitch (marked simulated) — Daniel — done
 - [x] ~~`ranker_log` columns on `requests`~~: not needed, `events.results_shown` carries policy, propensity, score, position and posterior_version — Daniel — done
 - [x] LinTS decision layer live behind `/api/briefs/suggest` (`web/lib/server/ranker.ts`; Gemini fit score as prior, maker effect learned from answered requests) — Daniel — done
-- [ ] Join `results_shown` to the brief/requests it led to (same `anon_id`, next `brief_sent`) and run `ope.py` on real logs Sunday morning — Daniel — todo
+- [x] Link `results_shown` to the brief it led to (`brief_sent.properties.results_shown_id`) — Daniel — done
+- [x] Ranker counts requests pending > 48 h as "no answer" (nothing sets `expired` yet) — Daniel — done
+- [ ] Run `ope.py` on real logs Sunday morning — Daniel — todo
 - [x] Hash holdout: ~15% of visitors get plain fit-order suggestions (arm `fit_holdout`), logged the same way — Daniel — done
 - [ ] Tell Dylan: suggestion order now varies between calls by design; response shape unchanged — Daniel — todo
 

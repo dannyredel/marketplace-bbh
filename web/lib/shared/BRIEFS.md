@@ -25,4 +25,4 @@ Body: `description` (required, ≥10 chars), `medium`, `mood`, `colours`, `image
 
 - Creates/reuses the `buyer_contacts` row, inserts the `briefs` row, then one request per artist through `createRequest` (source `suggestion`), so each artist gets the usual accept/decline email.
 - `201 { ok: true, briefId, sent: [ids], failed: [{ makerId, error }] }` · `400 invalid_input | invalid_email | privacy | no_makers` · `409` if no request could be sent
-- Logs `brief_sent`. Artists see the brief text and images (signed for 1 h) on their dashboard.
+- Logs `brief_sent`, linked to the suggestion it came from: `results_shown_id`, `ranker_arm`, `from_slate` (how many of the chosen artists were in that slate). Artists see the brief text and images (signed for 1 h) on their dashboard.

@@ -5,6 +5,7 @@ import { createAdminSupabase } from "@/lib/server/supabase";
 import { getTracking, logEvent } from "@/lib/server/tracking";
 import { getOrigin } from "@/lib/server/origin";
 import { createRequest } from "@/lib/server/requests";
+import { latestShown } from "@/lib/server/ranker";
 import { MAX_UPLOADS_PER_BRIEF, ownsPath } from "@/lib/server/brief-images";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -123,6 +124,8 @@ export async function POST(request: NextRequest) {
     else failed.push({ makerId, error: r.error });
   }
 
+  // Link this brief to the suggestion slate it came from (ranker evaluation: which arm, which shown makers were chosen).
+  const shown = await latestShown(visitor).catch(() => null);
   await logEvent({
     name: "brief_sent",
     anon_id: anonId,
@@ -130,7 +133,16 @@ export async function POST(request: NextRequest) {
     ref,
     entity_type: "brief",
     entity_id: brief.id,
-    properties: { makers: makerIds.length, sent: sent.length, with_render: !!generated, uploads: uploads.length, input_mode: inputMode },
+    properties: {
+      makers: makerIds.length,
+      sent: sent.length,
+      with_render: !!generated,
+      uploads: uploads.length,
+      input_mode: inputMode,
+      results_shown_id: shown?.id ?? null,
+      ranker_arm: shown?.policy ?? null,
+      from_slate: shown ? makerIds.filter((id) => shown.makerIds.includes(id)).length : null,
+    },
   });
   if (sent.length === 0) return NextResponse.json({ ok: false, error: failed[0]?.error ?? "server", briefId: brief.id }, { status: 409 });
   return NextResponse.json({ ok: true, briefId: brief.id, sent, failed }, { status: 201 });
