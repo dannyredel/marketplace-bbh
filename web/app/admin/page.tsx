@@ -40,7 +40,12 @@ async function Admin() {
 
   return (
     <div className="flex flex-col gap-space-lg">
-      <h1 className="font-headline-lg text-headline-lg text-on-surface">Admin</h1>
+      <div className="flex flex-wrap items-baseline justify-between gap-space-sm">
+        <h1 className="font-headline-lg text-headline-lg text-on-surface">Admin</h1>
+        <Link href="/admin/experiments" className={ui.secondary}>
+          Experiments
+        </Link>
+      </div>
       <p className="font-body-md text-body-md text-on-surface-variant">
         Real makers: {real.length} ({real.filter((m) => m.status === "live").length} live,{" "}
         {real.filter((m) => m.status === "pending").length} pending) · Requests: {requestCount ?? 0} · Matches: {matchCount ?? 0}

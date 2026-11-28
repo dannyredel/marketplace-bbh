@@ -166,13 +166,13 @@ Append-only log for funnels, channels, ranking and experiments. In Postgres now,
 
 | Field | Meaning |
 |---|---|
-| `name` | `visit`, `signup`, `profile_published`, `search`, `brief_started`, `brief_submitted`, `voice_used`, `results_shown`, `request_sent`, `request_accepted`, `request_declined`, `message_sent`, `next_step_agreed`, `deal_agreed` |
+| `name` | `visit`, `signup`, `profile_published`, `search`, `brief_started`, `brief_submitted`, `voice_used`, `results_shown`, `request_sent`, `request_accepted`, `request_declined`, `message_sent`, `next_step_agreed`, `deal_agreed`, `exposure` (a visitor saw an experiment variant: `experiment`, `arm`; written by `logExposure`, registry in `web/lib/shared/experiments.ts`) |
 | `occurred_at` | Timestamp |
 | `anon_id`, `user_id`, `side` | Cookie id; login if any; `maker` / `buyer` / `admin` |
 | `ref` | Channel |
 | `experiment`, `arm` | e.g. `brief_mode` / `voice` |
 | `entity_type`, `entity_id` | What it's about |
-| `properties` | JSON. `search`: the query. `results_shown`: `{policy, holdout_share, posterior_version, n_eligible, k, results: [{maker_id, position, score, fit, propensity, is_promoted}]}`. **propensity** = probability the ranker puts that maker in the slate, for off-policy evaluation and checking that ads don't hurt matches. Written by `/api/briefs/suggest` (`experiment = ranker`, `arm` = `lints_v1` or the 15% hash holdout `gemini_only`) |
+| `properties` | JSON. `search`: the query. `results_shown`: `{policy, holdout_share, posterior_version, n_eligible, k, results: [{maker_id, position, score, fit, propensity, is_promoted}]}`. **propensity** = probability the ranker puts that maker in the slate, for off-policy evaluation and checking that ads don't hurt matches. Written by `/api/briefs/suggest` (`experiment = ranker`, `arm` = `lints_v1` or `gemini_only`, split 50/50 by experiment `ranker`) |
 
 ## Who can see what
 

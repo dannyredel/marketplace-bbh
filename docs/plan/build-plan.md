@@ -178,7 +178,7 @@ Pitch angle: *"We built the experimentation layer a marketplace needs on day one
 
 #### Proposal (Sun 00:10, Daniel): a thin in-house experimentation platform
 
-**Status: planned (Sun 00:45), not built yet; build items in `docs/tasks/TASKS.md`.** Instead of hard-coding each test, build a small experimentation platform (the shape of Spotify Confidence, Eppo or GrowthBook), so experiment A and B are its first two entries and any later test is a config row. Full reasoning and the peeking simulation are in [`research/2026-11-28-industry-experimentation-ideas.md`](../../research/2026-11-28-industry-experimentation-ideas.md).
+**Status: built (Sun ~01:30).** Registry `web/lib/shared/experiments.ts`, assignment + exposure `web/lib/server/experiments.ts`, mSPRT + SRM `web/lib/server/stats.ts` (Python reference `modelling/experiments/msprt.py`), metrics `web/lib/server/experiment-metrics.ts` + `analytics/experiments.sql`, readout `/admin/experiments`. Instead of hard-coding each test, build a small experimentation platform (the shape of Spotify Confidence, Eppo or GrowthBook), so experiment A and B are its first two entries and any later test is a config row. Full reasoning and the peeking simulation are in [`research/2026-11-28-industry-experimentation-ideas.md`](../../research/2026-11-28-industry-experimentation-ideas.md).
 
 | Piece | What it does | How | Effort |
 |---|---|---|---|
@@ -199,7 +199,7 @@ Not this weekend: layers/namespaces, CUPED, a UI for creating experiments.
 | Treatment | `lints`: fit-score prior + learned P(accept), posterior-sampled slate, capacity price, exposure floor; slot propensities logged | Voice-first brief (Gradium) with text fallback |
 | Primary DV | ≥1 suggested maker accepts a request within 48 h (1/0 per brief; pending at readout reported separately) | `brief_submitted` / `brief_started` |
 | Guardrails | Decline rate; makers over capacity | Drop-off at the voice step |
-| Split | Currently 15% holdout. With ~30 briefs that is ~5 control briefs, so 50/50 is better for this weekend's readout | 50/50 |
+| Split | **50/50** (decided Sun: a test of "is it better" uses an equal split for power; after that, a 5% long-term holdout, as Spotify/Optimizely do). Slate of 3 | 50/50 |
 
 Why mSPRT: in a simulated A/A test peeked every 5 visitors, a naive 5% test gives 21% false positives at 60 per arm and 38% at 500; mSPRT stays under 2%. At our n it will say "inconclusive", which is the honest readout. Keep simulated and real numbers on separate, labelled charts.
 

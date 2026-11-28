@@ -3,6 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getTracking, logEvent } from "@/lib/server/tracking";
 import { countToday } from "@/lib/server/brief-images";
 import { suggestMakers } from "@/lib/server/matching";
+import { SLATE_SIZE } from "@/lib/server/ranker";
+import { logExposure } from "@/lib/server/experiments";
 
 export const maxDuration = 30;
 const DAILY_LIMIT = 30;
@@ -30,7 +32,7 @@ export async function POST(request: NextRequest) {
     mood: str(body.mood, 80),
     colours: str(body.colours, 120),
     imageNotes: str(body.imageNotes, 500),
-  }, 5, anonId);
+  }, SLATE_SIZE, anonId);
   await logEvent({
     name: "brief_suggest",
     anon_id: visitor,
@@ -39,6 +41,7 @@ export async function POST(request: NextRequest) {
     properties: { shown: makers.map((m) => m.id) },
   });
   // Ranker log for off-policy evaluation (modelling/experiments/ope.py reads this shape).
+  if (ranking) await logExposure("ranker", ranking.policy, anonId, ref);
   if (ranking)
     await logEvent({
       name: "results_shown",
