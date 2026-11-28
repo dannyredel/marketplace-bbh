@@ -256,50 +256,6 @@ export type Database = {
           },
         ]
       }
-      maker_questions: {
-        Row: {
-          answer: string | null
-          answered_at: string | null
-          anon_id: string | null
-          created_at: string
-          id: string
-          maker_id: string
-          question: string
-          ref: string | null
-          status: string
-        }
-        Insert: {
-          answer?: string | null
-          answered_at?: string | null
-          anon_id?: string | null
-          created_at?: string
-          id?: string
-          maker_id: string
-          question: string
-          ref?: string | null
-          status?: string
-        }
-        Update: {
-          answer?: string | null
-          answered_at?: string | null
-          anon_id?: string | null
-          created_at?: string
-          id?: string
-          maker_id?: string
-          question?: string
-          ref?: string | null
-          status?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "maker_questions_maker_id_fkey"
-            columns: ["maker_id"]
-            isOneToOne: false
-            referencedRelation: "makers"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       maker_private: {
         Row: {
           contact_email: string | null
@@ -330,6 +286,50 @@ export type Database = {
             foreignKeyName: "maker_private_maker_id_fkey"
             columns: ["maker_id"]
             isOneToOne: true
+            referencedRelation: "makers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      maker_questions: {
+        Row: {
+          anon_id: string | null
+          answer: string | null
+          answered_at: string | null
+          created_at: string
+          id: string
+          maker_id: string
+          question: string
+          ref: string | null
+          status: string
+        }
+        Insert: {
+          anon_id?: string | null
+          answer?: string | null
+          answered_at?: string | null
+          created_at?: string
+          id?: string
+          maker_id: string
+          question: string
+          ref?: string | null
+          status?: string
+        }
+        Update: {
+          anon_id?: string | null
+          answer?: string | null
+          answered_at?: string | null
+          created_at?: string
+          id?: string
+          maker_id?: string
+          question?: string
+          ref?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "maker_questions_maker_id_fkey"
+            columns: ["maker_id"]
+            isOneToOne: false
             referencedRelation: "makers"
             referencedColumns: ["id"]
           },
