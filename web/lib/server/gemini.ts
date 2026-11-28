@@ -58,6 +58,7 @@ export type BriefFields = {
   mood?: string;
   colours?: string;
   format?: string;
+  imageNotes?: string; // what the buyer wants taken from their uploaded images
 };
 
 /** Turns the brief form into a clear prompt, so buyers don't need to know how to prompt an AI. */
@@ -69,8 +70,9 @@ export function buildBriefPrompt(f: BriefFields): string {
     f.mood && `Mood: ${f.mood}.`,
     f.colours && `Colours: ${f.colours}.`,
     f.format && `Format: ${f.format}.`,
+    f.imageNotes && `About the attached images: ${f.imageNotes}`,
     "Show the artwork itself, straight on, filling the frame, on a plain neutral background. No text, no logos, no signature, no watermark.",
-    "If a photo is attached, use it as the subject reference (likeness, pose, setting), not as the style.",
+    "Any attached images are the buyer's own references (for example the subject, a style they like, colours, or the room it is for). Follow the buyer's notes about them; otherwise use them as references for subject and style.",
   ];
   return lines.filter(Boolean).join("\n");
 }
@@ -81,10 +83,4 @@ export function buildRefinePrompt(instruction: string): string {
     instruction,
     "Keep everything else the same. No text, no logos, no signature, no watermark.",
   ].join("\n");
-}
-
-// Copying a living artist's style is a legal and trust risk on a marketplace for artists. Ask for the idea, not the artist.
-const STYLE_OF = /\b(in the style of|style of|à la|like (?:a|an)? ?(?:painting|work|piece)s? by|inspired by the work of)\b/i;
-export function asksForArtistStyle(text: string): boolean {
-  return STYLE_OF.test(text);
 }
