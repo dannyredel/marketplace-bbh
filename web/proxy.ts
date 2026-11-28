@@ -41,7 +41,9 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   }
 
   // 3. Log a visit for new visitors and for anyone arriving with their first ?ref=.
-  if (firstVisit || newRef) {
+  //    Skip /auth/* (magic-link landings), which are not real visits.
+  const isAuthPath = request.nextUrl.pathname.startsWith("/auth/");
+  if ((firstVisit || newRef) && !isAuthPath) {
     event.waitUntil(
       logEvent({
         name: "visit",
