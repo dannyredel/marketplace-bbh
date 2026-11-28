@@ -9,8 +9,9 @@ The contract between backend (Daniel) and frontend (Dylan). Plain words; the SQL
 - **private** = never shown publicly, never sent to the browser except to the owner.
 - `ref` = channel tag from the `?ref=` cookie (first visit wins), copied onto the row when it is created. This is how we count people and matches per channel.
 - `is_example` = seeded demo data. Shown with an "example" label, excluded from all numbers.
-- `embedding` = Gemini text embedding of the row's text, for matching on meaning (pgvector).
-- Makers sign up themselves with a magic link. Buyers **can** browse, search and send a brief with just name + email; an optional buyer login is supported (`buyer_user_id`) in case we keep accounts for both sides (see open decisions).
+- `embedding` = Gemini text embedding (768 dimensions) of the row's text, for matching on meaning (pgvector).
+- **Private details live in their own tables** (`maker_private`, `buyer_contacts`), because access rules work per row, not per column. That way makers can read a brief without seeing the buyer's email.
+- Makers sign up themselves with a magic link. Buyers **can** browse, search and send a brief with just name + email; an optional buyer login is supported (`buyer_contacts.user_id`) in case we keep accounts for both sides (see open decisions).
 
 ## Open decisions (Daniel + Dylan)
 
@@ -37,7 +38,7 @@ Cross-cutting filters (material, use, style, customisation) are **attributes on 
 |---|---|
 | `user_id` | Supabase login (required) |
 | `status` | `pending` → `live` (admin approval), or `hidden` |
-| `name`, `alias`, `slug` | Real name (**private** if we go anonymous); public display name; URL `/m/<slug>` |
+| `alias`, `slug` | Public display name (can be their real name); URL `/m/<slug>` |
 | `bio` | Short text (can be drafted from their website) |
 | `website`, `instagram` | **Main portfolio link**; we link back, we don't replace it |
 | `district`, `ships` | Berlin district; can ship (yes/no) |
@@ -47,10 +48,13 @@ Cross-cutting filters (material, use, style, customisation) are **attributes on 
 | `lead_time_days`, `monthly_capacity` | Typical turnaround; commissions they can take per month |
 | `how_clients_find_you`, `commission_income_share` | Onboarding questions (ICP research) |
 | `handmade_pledge_at` | Agreed "made by hand, no AI-generated work" |
-| `contact_email`, `phone` | **private** |
 | `phone_verified_at` | Vonage verify; "Verified" badge |
 | `image_consent_at`, `approved_at` | |
 | `embedding`, `is_example`, `ref` | |
+
+Makers can't set `status`, `approved_at`, `phone_verified_at`, `embedding` or `is_example` themselves; only admin/API can.
+
+**maker_private** (owner and server only): `maker_id`, `name` (real name), `contact_email`, `phone`.
 
 ## pieces
 
@@ -71,14 +75,17 @@ Existing work (3 to 8 per maker), often imported from the maker's own site.
 | `available`, `sort_order` | |
 | `embedding`, `is_example` | |
 
+## buyer_contacts
+
+**Private.** One row per buyer: `user_id` (optional login), `name`, `email`, `privacy_accepted_at`, `ref`. Only the server and the logged-in buyer can read it. Briefs and requests point here.
+
 ## briefs
 
 What a buyer wants, saved as one record, however they told us: typed form, chat or voice. A plain search is **not** a brief (it's a `search` event) until the buyer asks to be matched.
 
 | Field | Meaning |
 |---|---|
-| `buyer_user_id` | Optional login |
-| `buyer_name`, `buyer_email` | **private** |
+| `buyer_contact_id` | Who (details in `buyer_contacts`) |
 | `category_ids`, `uses` | What and where (filled by the form or by Gemini from chat/voice) |
 | `for_whom` | Who it's for / which room |
 | `budget_band` | `<100` / `100-300` / `300-800` / `800+` |
@@ -88,7 +95,7 @@ What a buyer wants, saved as one record, however they told us: typed form, chat 
 | `generated_image_path` | AI reference visual of the *buyer's idea* (never "in the style of" a maker) |
 | `input_mode`, `transcript` | `form` / `chat` / `voice`; raw text if chat/voice |
 | `status` | `open` → `matched` → `closed` |
-| `embedding`, `privacy_accepted_at`, `ref` | |
+| `embedding`, `ref` | |
 
 ## requests
 
@@ -100,7 +107,7 @@ A buyer asking **one** maker. A brief usually produces 1 to 3 requests.
 | `brief_id`, `piece_id` | Optional: the brief or piece it came from |
 | `source` | `suggestion` / `search` / `profile` / `piece` |
 | `promotion_id` | If the buyer found this maker through a promoted slot (for billing and fairness checks) |
-| `buyer_user_id`, `buyer_name`, `buyer_email` | **private** |
+| `buyer_contact_id` | Who (details in `buyer_contacts`) |
 | `message` | Buyer's note |
 | `status` | `pending` → `accepted` / `declined` / `expired` |
 | `responded_at`, `reminded_at`, `ref` | |
@@ -165,10 +172,13 @@ Append-only log for funnels, channels, ranking and experiments. In Postgres now,
 
 ## Who can see what
 
-- **Anyone:** live makers (alias, public fields), their pieces, categories.
-- **A maker:** read and edit their own profile and pieces; read requests, matches and messages addressed to them.
-- **A logged-in buyer:** their own briefs, requests, matches and messages.
-- **Nobody else** reads briefs, requests, matches, messages, promotions or events. All writes go through our API routes (`web/app/api/`) with the server key.
+- **Anyone:** live makers (public fields), their pieces, categories.
+- **A maker:** read and edit their own profile, private details, categories and pieces (images go in the `pieces` storage bucket under a folder named after their maker id); read requests, briefs, matches and messages addressed to them, but **not** the buyer's contact details.
+- **A logged-in buyer:** their own contact row, briefs, requests, matches and messages.
+- **Nobody else** reads briefs, requests, matches, messages, promotions or events. Creating briefs, requests, matches and messages, and logging events, all goes through our API routes (`web/app/api/`) with the server key.
+- **Storage:** `pieces` bucket is public; `briefs` bucket (buyer photos, generated visuals) is private.
+
+Migration: `migrations/20261128170000_init.sql` (tested: 22 access checks pass).
 
 ## ref values
 

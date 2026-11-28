@@ -5,7 +5,8 @@ Source: [../plan/build-plan.md](../plan/build-plan.md) (Sat 15:25 plan). Status:
 ## Sat 15:30–16:30
 - [x] Repo folder layout + ownership — Daniel — done
 - [x] `supabase/SCHEMA.md` (makers, pieces, briefs, requests, matches, events; M1–M3; `ref`) — Daniel — done
-- [ ] SQL migration + RLS from SCHEMA.md — Daniel — todo
+- [x] SQL migration + RLS from SCHEMA.md — Daniel — done (tested locally)
+- [ ] Create Supabase cloud project, link, `npx supabase db push` — Daniel — todo
 - [ ] Next.js app in `web/`, Supabase project, magic-link login, privacy note — Daniel — todo
 - [ ] `?ref=` cookie stored on first visit, attached to every signup/brief/request/match — Daniel — todo
 - [ ] First Vercel deploy (root dir = `web`) — Daniel — todo
