@@ -2,9 +2,9 @@
 // Brief studio: the buyer describes an idea, gets an AI reference image (Gemini), refines it, and picks one.
 // Posts to /api/brief/render (contract: web/lib/shared/BRIEF-RENDER.md).
 import { useState } from "react";
-import Link from "next/link";
 import { ui } from "@/lib/shared/ui";
 import { VoiceButton } from "@/components/voice/voice-button";
+import { SendBrief } from "@/components/brief/send-brief";
 
 type Render = { path: string; url: string; label: string };
 
@@ -51,6 +51,7 @@ export function BriefStudio() {
   const [chosen, setChosen] = useState<Render | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [usedVoice, setUsedVoice] = useState(false);
 
   const active = renders[current];
 
@@ -150,6 +151,7 @@ export function BriefStudio() {
   }
 
   return (
+    <div className="flex flex-col gap-space-lg">
     <div className="grid gap-space-lg lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       {/* Left: describe */}
       <form onSubmit={onRender} className={`${ui.card} flex flex-col gap-space-md`}>
@@ -170,7 +172,10 @@ export function BriefStudio() {
             <VoiceButton
               where="brief"
               className="absolute bottom-2 right-2"
-              onText={(t) => setDescription((d) => (d.trim() ? `${d.trim()} ${t}` : t).slice(0, 1500))}
+              onText={(t) => {
+                setUsedVoice(true);
+                setDescription((d) => (d.trim() ? `${d.trim()} ${t}` : t).slice(0, 1500));
+              }}
             />
           </div>
           <p className={ui.hint}>
@@ -344,11 +349,23 @@ export function BriefStudio() {
 
         {chosen && (
           <p className={ui.hint}>
-            Great. Next, pick the artists to send your brief to. You can also{" "}
-            <Link href="/" className="text-primary underline">browse artists</Link> and send it from their page.
+            Great. <a href="#send" className="text-primary underline">Next, choose the artists</a> to send your brief to.
           </p>
         )}
       </section>
+    </div>
+    <SendBrief
+      draft={{
+        description,
+        medium,
+        mood,
+        colours,
+        imageNotes,
+        generatedPath: chosen?.path ?? null,
+        uploadPaths: uploads.map((u) => u.path),
+        inputMode: usedVoice ? "voice" : "form",
+      }}
+    />
     </div>
   );
 }

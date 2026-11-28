@@ -1,0 +1,108 @@
+// "Ask about this artist": answers buyer questions from the artist's profile + information sheet only.
+// Unanswerable questions are forwarded to the artist (maker_questions) and, once answered, join the sheet's FAQ.
+import { createAdminSupabase } from "@/lib/server/supabase";
+import { generateJson } from "@/lib/server/gemini";
+import { SHEET_QUESTIONS, parseCommissionInfo } from "@/lib/shared/commission-info";
+import { formatEuro, formatLeadTime, formatSize } from "@/lib/shared/format";
+
+export type ChatTurn = { role: "buyer" | "assistant"; text: string };
+export type AskResult =
+  | { ok: true; answer: string; answered: boolean; forwarded: boolean }
+  | { ok: false; error: "maker_unavailable" | "not_configured" | "upstream" };
+
+/** Everything the assistant may say about an artist, as plain facts. */
+export async function makerFacts(makerId: string) {
+  const admin = createAdminSupabase();
+  const { data: maker } = await admin
+    .from("makers")
+    .select(
+      "id, alias, status, bio, district, ships, price_min, price_max, takes_commissions, customisation_level, lead_time_days, monthly_capacity, website, instagram, commission_info, phone_verified_at, maker_categories(categories(name))",
+    )
+    .eq("id", makerId)
+    .maybeSingle();
+  if (!maker || maker.status !== "live") return null;
+
+  const { data: pieces } = await admin
+    .from("pieces")
+    .select("title, description, materials, technique, price, width_cm, height_cm, depth_cm, available, customisation")
+    .eq("maker_id", makerId)
+    .order("sort_order")
+    .limit(12);
+
+  const info = parseCommissionInfo(maker.commission_info);
+  const price =
+    maker.price_min != null || maker.price_max != null
+      ? `Typical price range: ${[formatEuro(maker.price_min), formatEuro(maker.price_max)].filter(Boolean).join(" to ")}`
+      : null;
+  const lines = [
+    `Artist: ${maker.alias}${maker.district ? `, based in ${maker.district}, Berlin` : ""}.`,
+    maker.bio && `Bio: ${maker.bio}`,
+    `Categories: ${(maker.maker_categories ?? []).map((c) => c.categories?.name).filter(Boolean).join(", ") || "not listed"}.`,
+    `Takes commissions: ${maker.takes_commissions ? "yes" : "not right now"}.`,
+    maker.customisation_level && `Customisation: ${maker.customisation_level}.`,
+    price,
+    maker.lead_time_days && `Typical turnaround: ${formatLeadTime(maker.lead_time_days)}.`,
+    maker.monthly_capacity && `Commissions per month: about ${maker.monthly_capacity}.`,
+    `Ships: ${maker.ships ? "yes" : "no (Berlin pick-up or delivery only)"}.`,
+    maker.phone_verified_at && "Verified artist.",
+    "",
+    "Information sheet (written by the artist):",
+    ...SHEET_QUESTIONS.filter((q) => info.answers[q.id]).map((q) => `- ${q.label} ${info.answers[q.id]}`),
+    ...info.faq.map((f) => `- Q: ${f.q} A: ${f.a}`),
+    "",
+    "Pieces in the portfolio:",
+    ...(pieces ?? []).map(
+      (p) =>
+        `- "${p.title}": ${[
+          p.description,
+          [p.materials?.join(", "), p.technique].filter(Boolean).join(", "),
+          formatSize(p.width_cm, p.height_cm, p.depth_cm),
+          p.price != null ? formatEuro(p.price) : "price on request",
+          p.available ? "available" : "sold",
+        ]
+          .filter(Boolean)
+          .join("; ")}`,
+    ),
+  ];
+  return { maker, info, text: lines.filter((l) => typeof l === "string").join("\n") };
+}
+
+function systemPrompt(alias: string, facts: string) {
+  return `You are the Mecenas assistant on ${alias}'s artist profile. Mecenas is a Berlin marketplace where buyers commission art from independent artists.
+
+Answer the buyer's question using ONLY the facts below. Rules:
+- If the facts answer the question, answer it warmly and briefly (max 80 words), in the buyer's language.
+- If the facts do NOT answer it (or only partly), do not guess, estimate or invent anything (no prices, dates, sizes or policies that aren't written below). Say you don't know yet and that you've passed the question to ${alias}, who will add the answer to their profile. Set "answered" to false.
+- Never share or ask for contact details (email, phone, social handles beyond those listed) and never arrange payment. To go ahead, the buyer sends a request or brief on Mecenas; the artist then replies with yes/no and a quote.
+- Speak about the artist in the third person. You are not the artist.
+
+Reply as JSON: {"answer": string, "answered": boolean}
+
+FACTS
+${facts}`;
+}
+
+export async function askAboutMaker(makerId: string, question: string, history: ChatTurn[]): Promise<AskResult> {
+  const facts = await makerFacts(makerId);
+  if (!facts) return { ok: false, error: "maker_unavailable" };
+
+  const turns = [
+    ...history.slice(-8).map((t) => ({ role: t.role === "buyer" ? ("user" as const) : ("model" as const), text: t.text })),
+    { role: "user" as const, text: question },
+  ];
+  const res = await generateJson<{ answer?: string; answered?: boolean }>(systemPrompt(facts.maker.alias, facts.text), turns, {
+    temperature: 0.2,
+  });
+  if (!res.ok) {
+    console.error("assistant failed", res.error, res.detail);
+    return { ok: false, error: res.error === "not_configured" ? "not_configured" : "upstream" };
+  }
+  const answer = String(res.data.answer ?? "").trim().slice(0, 1200);
+  const answered = res.data.answered !== false && !!answer;
+  return {
+    ok: true,
+    answer: answer || `I don't know that yet, so I've passed your question to ${facts.maker.alias}.`,
+    answered,
+    forwarded: !answered,
+  };
+}
