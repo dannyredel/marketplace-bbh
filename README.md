@@ -1,0 +1,19 @@
+# marketplace-bbh
+
+Two-sided marketplace built at the Big Berlin Hack. Deadline: **Sunday 14:00**.
+
+- [challenge.md](challenge.md) — the full challenge brief and rules
+- Market: _TBD_
+- Live product: _TBD_
+
+## Submission checklist
+
+- [ ] Live product link
+- [ ] Matches + people per channel (use a separate tracked link per channel)
+- [ ] Short pitch: market, how we got both sides, monetization, what's next
+
+## Tracking
+
+| Channel | Link | Supply signups | Demand signups | Matches |
+|---------|------|----------------|----------------|---------|
+|         |      |                |                |         |
