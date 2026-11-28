@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Mecenas design tokens, same names as Dylan's Stitch export (design/stitch/v1), so its classes port 1:1:
+   bg-primary-container, text-on-surface-variant, font-headline-sm text-headline-sm, px-margin, gap-space-lg ... */
+@theme {
+  --color-background: #F4F4F2;
+  --color-error: #B3261E;
+  --color-error-container: #F9DEDC;
+  --color-inverse-on-surface: #F4F4F2;
+  --color-inverse-primary: #BFD5AE;
+  --color-inverse-surface: #232B20;
+  --color-on-background: #232B20;
+  --color-on-error: #FFFFFF;
+  --color-on-error-container: #410E0B;
+  --color-on-primary: #FFFFFF;
+  --color-on-primary-container: #F4F4F2;
+  --color-on-primary-fixed: #161E13;
+  --color-on-primary-fixed-variant: #3A4A30;
+  --color-on-secondary: #FFFFFF;
+  --color-on-secondary-container: #5E5141;
+  --color-on-secondary-fixed: #2A2219;
+  --color-on-secondary-fixed-variant: #5E5141;
+  --color-on-surface: #232B20;
+  --color-on-surface-variant: #6B6F66;
+  --color-on-tertiary: #FFFFFF;
+  --color-on-tertiary-container: #E4E9DE;
+  --color-on-tertiary-fixed: #161E13;
+  --color-on-tertiary-fixed-variant: #3A4336;
+  --color-outline: #8A8E85;
+  --color-outline-variant: #D6D6D1;
+  --color-primary: #4A5D3E;
+  --color-primary-container: #4A5D3E;
+  --color-primary-fixed: #DCE5D5;
+  --color-primary-fixed-dim: #BFD5AE;
+  --color-secondary: #8C7B65;
+  --color-secondary-container: #F1EADF;
+  --color-secondary-fixed: #F1EADF;
+  --color-secondary-fixed-dim: #D9CFC1;
+  --color-surface: #F4F4F2;
+  --color-surface-bright: #F4F4F2;
+  --color-surface-container: #EDEDEA;
+  --color-surface-container-high: #E7E7E4;
+  --color-surface-container-highest: #E2E2DE;
+  --color-surface-container-low: #F9F9F7;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-dim: #DADAD6;
+  --color-surface-tint: #4A5D3E;
+  --color-surface-variant: #E2E2DE;
+  --color-tertiary: #232B20;
+  --color-tertiary-container: #3A4336;
+  --color-tertiary-fixed: #E4E9DE;
+  --color-tertiary-fixed-dim: #C4C8BD;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --spacing-space-lg: 1.75rem;
+  --spacing-space-xl: 3rem;
+  --spacing-margin: 2rem;
+  --spacing-gutter: 1.5rem;
+  --spacing-space-xs: 0.25rem;
+  --spacing-gutter-desktop: 2.5rem;
+  --spacing-margin-mobile: 1.25rem;
+  --spacing-space-sm: 0.5rem;
+  --spacing-gutter-mobile: 1rem;
+  --spacing-margin-desktop: 4rem;
+  --spacing-space-md: 1rem;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-headline-md: var(--font-newsreader), Georgia, serif;
+  --font-headline-lg-mobile: var(--font-newsreader), Georgia, serif;
+  --font-label-md: var(--font-manrope), system-ui, sans-serif;
+  --font-label-sm: var(--font-manrope), system-ui, sans-serif;
+  --font-body-sm: var(--font-manrope), system-ui, sans-serif;
+  --font-body-md: var(--font-manrope), system-ui, sans-serif;
+  --font-headline-lg: var(--font-newsreader), Georgia, serif;
+  --font-display-lg-mobile: var(--font-newsreader), Georgia, serif;
+  --font-display-lg: var(--font-newsreader), Georgia, serif;
+  --font-headline-sm: var(--font-newsreader), Georgia, serif;
+  --font-label-lg: var(--font-manrope), system-ui, sans-serif;
+  --font-body-lg: var(--font-manrope), system-ui, sans-serif;
+
+  --text-headline-md: 28px;
+  --text-headline-md--line-height: 36px;
+  --text-headline-md--letter-spacing: -0.01em;
+  --text-headline-md--font-weight: 400;
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 36px;
+  --text-headline-lg-mobile--letter-spacing: -0.01em;
+  --text-headline-lg-mobile--font-weight: 400;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.06em;
+  --text-label-md--font-weight: 600;
+  --text-label-sm: 10px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.08em;
+  --text-label-sm--font-weight: 600;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--letter-spacing: 0.01em;
+  --text-body-sm--font-weight: 400;
+  --text-body-md: 15px;
+  --text-body-md--line-height: 24px;
+  --text-body-md--letter-spacing: 0em;
+  --text-body-md--font-weight: 400;
+  --text-headline-lg: 40px;
+  --text-headline-lg--line-height: 48px;
+  --text-headline-lg--letter-spacing: -0.015em;
+  --text-headline-lg--font-weight: 400;
+  --text-display-lg-mobile: 36px;
+  --text-display-lg-mobile--line-height: 44px;
+  --text-display-lg-mobile--letter-spacing: -0.015em;
+  --text-display-lg-mobile--font-weight: 400;
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 64px;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-lg--font-weight: 400;
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 30px;
+  --text-headline-sm--letter-spacing: 0em;
+  --text-headline-sm--font-weight: 500;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.02em;
+  --text-label-lg--font-weight: 600;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: -0.005em;
+  --text-body-lg--font-weight: 400;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-on-background);
+  font-family: var(--font-sans);
+}
+
+/* Google Material Symbols (icons used in the Stitch screens): <span className="material-symbols-outlined">verified</span> */
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  line-height: 1;
 }
