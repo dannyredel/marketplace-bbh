@@ -1,25 +1,25 @@
 # Stitch prompt: art and design commission marketplace
 
-Source: `design/context.md`. Paste the **main prompt** first to set the style and the home page, then add the other screens one at a time with the **screen prompts**, so every screen keeps the same design system. Replace `[Brand]` with the name once chosen.
+Source: `design/context.md`. Paste the **main prompt** first to set the style and the home page, then add the other screens one at a time with the **screen prompts**, so every screen keeps the same design system. Brand name: **Mecenas**.
 
 ---
 
 ## Main prompt (style + home page)
 
 ```
-Design a responsive, mobile-first web app for [Brand], a marketplace where people commission original art and design pieces from independent artists (paintings, photographs, embroidery, illustration, ceramics, prints, digital design).
+Design a responsive, mobile-first web app for Mecenas, a marketplace where people commission original art and design pieces from independent artists (paintings, photographs, embroidery, illustration, ceramics, prints, digital design).
 
 Overall feel: light, airy and gallery-like. Mostly white and very light warm-neutral backgrounds, generous white space, thin dividers, soft shadows, rounded corners on cards. One restrained accent colour for buttons and links. Elegant serif for headings, clean sans-serif for body text. The artwork is the hero: large images, minimal chrome, nothing cluttered.
 
 Home page, top to bottom:
-1. Header: logo "[Brand]", links "Browse", "Artists", "Create a brief", "Messages", and "Log in" / "Join". On mobile, a menu icon.
+1. Header: logo "Mecenas", links "Browse", "Artists", "Create a brief", "Messages", and "Log in" / "Join". On mobile, a menu icon.
 2. Hero: a large, central search bar as the main element, with placeholder "Describe what you're looking for… e.g. a watercolour of my dog in a Berlin street", a microphone icon for voice search and a search button. Short headline above it: "Find the artist for the piece you have in mind." Underneath, small suggestion chips: "Portrait from a photo", "Custom embroidery", "Wedding gift", "Abstract for my living room".
 3. Category strip: horizontally scrollable cards with an image and label each: Paintings, Photographs, Embroidery, Illustration, Ceramics, Prints, Digital design, "See all".
 4. "Featured artists": a horizontally scrollable row of artist cards (cover image of their work, artist alias, main category, small "Verified" badge, small "Featured" label on some).
 5. "Recommended for you": a grid of artwork cards (image, title, artist alias, medium, price from €).
 6. "Can't find it? Create a brief": a soft banner explaining that you can describe your idea by text or voice, get an AI-generated visual of it, and send it to matching artists. Button "Create a brief".
 7. "How it works", two columns: For buyers (search or brief → chat with the artist anonymously → agree your commission). For artists (build your portfolio → receive briefs that match your style → agree the commission).
-8. Footer: About, For artists, Privacy, Terms, Help. A line: "Artists and buyers stay anonymous; all conversations happen on [Brand]."
+8. Footer: About, For artists, Privacy, Terms, Help. A line: "Artists and buyers stay anonymous; all conversations happen on Mecenas."
 ```
 
 ---
