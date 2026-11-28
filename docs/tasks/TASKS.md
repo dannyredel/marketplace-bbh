@@ -7,9 +7,9 @@ Source: [../plan/build-plan.md](../plan/build-plan.md) (Sat 15:25 plan). Status:
 - [x] `supabase/SCHEMA.md` (makers, pieces, briefs, requests, matches, events; M1–M3; `ref`) — Daniel — done
 - [x] SQL migration + RLS from SCHEMA.md — Daniel — done (tested locally)
 - [x] Supabase cloud project (sxvhnqoptynyhivwkbvs, Frankfurt), migration pushed, types in web/lib/shared/database.types.ts — Daniel — done
-- [ ] Next.js app in `web/`, Supabase project, magic-link login, privacy note — Daniel — todo
-- [ ] `?ref=` cookie stored on first visit, attached to every signup/brief/request/match — Daniel — todo
-- [ ] First Vercel deploy (root dir = `web`) — Daniel — todo
+- [x] Next.js app in `web/`, Supabase project, magic-link login, privacy note — Daniel — done
+- [x] `?ref=` cookie stored on first visit (getTracking() to attach to rows) — Daniel — done
+- [x] First Vercel deploy: https://marketplace-bbh.vercel.app — Daniel — done
 - [ ] Sign up: Gemini API, Resend, ClickHouse — Daniel — todo
 - [ ] Maker signup form (Tally) with privacy note + one link per channel — Dylan — todo
 - [ ] CRM sheet (name, side, channel, status, next step) — Dylan — todo
