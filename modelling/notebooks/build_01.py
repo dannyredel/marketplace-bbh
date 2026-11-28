@@ -367,6 +367,6 @@ md(r"""
 """)
 
 nb = nbf.v4.new_notebook(); nb["cells"] = cells
-nb["metadata"]["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
+nb["metadata"]["kernelspec"] = {"name": "marketplace-bbh", "display_name": "Python (marketplace-bbh)", "language": "python"}
 out = Path(__file__).with_name("01_maker_ranking.ipynb")
 nbf.write(nb, out); print("wrote", out)

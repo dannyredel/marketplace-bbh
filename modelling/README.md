@@ -18,12 +18,15 @@ Notebook: [notebooks/01_maker_ranking.ipynb](notebooks/01_maker_ranking.ipynb) (
 ### Run
 From the repo root:
 ```bash
-pip install -r modelling/requirements.txt
-python -m modelling.bandits.simulate                 # policy race table, ~1 min
-python modelling/notebooks/build_01.py               # regenerate the notebook from code
-jupyter nbconvert --execute --to notebook --inplace --ExecutePreprocessor.kernel_name=base modelling/notebooks/01_maker_ranking.ipynb   # ~2 min
+python -m venv modelling/.venv                       # once (git-ignored)
+modelling/.venv/Scripts/python -m pip install -r modelling/requirements.txt ipykernel
+modelling/.venv/Scripts/python -m ipykernel install --user --name marketplace-bbh --display-name "Python (marketplace-bbh)"
+
+modelling/.venv/Scripts/python -m modelling.bandits.simulate        # policy race table, ~1 min
+modelling/.venv/Scripts/python modelling/notebooks/build_01.py      # regenerate the notebook from code
+modelling/.venv/Scripts/jupyter nbconvert --execute --to notebook --inplace modelling/notebooks/01_maker_ranking.ipynb   # ~2 min
 ```
-Use a kernel whose Python has the requirements (on Daniel's machine that is `base`; the `python3` kernel points to another project's venv). The outputs are `research/img/ranker_*.png`, plus `modelling/data/` (git-ignored): synthetic parquet tables and `posterior_snapshot.json`.
+(On macOS/Linux use `.venv/bin/` instead of `.venv/Scripts/`.) The notebook uses the kernel "Python (marketplace-bbh)". The outputs are `research/img/ranker_*.png`, plus `modelling/data/` (git-ignored): synthetic parquet tables and `posterior_snapshot.json`.
 
 ### Libraries (checked on PyPI, 2026-11-28)
 - **Own numpy LinTS/LinUCB.** No library combines slates, capacity prices, a fit prior and Monte Carlo propensities; ours is closed form and about 150 lines.
