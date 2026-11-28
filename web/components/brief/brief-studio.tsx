@@ -4,6 +4,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ui } from "@/lib/shared/ui";
+import { VoiceButton } from "@/components/voice/voice-button";
 
 type Render = { path: string; url: string; label: string };
 
@@ -166,17 +167,15 @@ export function BriefStudio() {
               placeholder="e.g. A watercolour of my dog sitting by the Spree at sunset, soft and loose, for above my sofa"
               className={`${ui.input} pr-12`}
             />
-            <button
-              type="button"
-              disabled
-              title="Voice input is coming soon"
-              aria-label="Voice input (coming soon)"
-              className="absolute bottom-3 right-3 text-on-surface-variant opacity-50"
-            >
-              <span className="material-symbols-outlined">mic</span>
-            </button>
+            <VoiceButton
+              where="brief"
+              className="absolute bottom-2 right-2"
+              onText={(t) => setDescription((d) => (d.trim() ? `${d.trim()} ${t}` : t).slice(0, 1500))}
+            />
           </div>
-          <p className={ui.hint}>Say what it shows, where it will hang and how it should feel. Voice input is coming soon.</p>
+          <p className={ui.hint}>
+            Say what it shows, where it will hang and how it should feel. Type it, or tap the mic and just talk.
+          </p>
         </div>
 
         <fieldset className="flex flex-col gap-space-xs">
@@ -334,6 +333,7 @@ export function BriefStudio() {
             <form onSubmit={onRefine} className="flex gap-space-xs">
               <input value={refine} onChange={(e) => setRefine(e.target.value)} maxLength={500}
                 placeholder="Change something: warmer light, remove the frame, add the TV tower…" className={ui.input} />
+              <VoiceButton where="refine" onText={(t) => setRefine((r) => (r.trim() ? `${r.trim()} ${t}` : t).slice(0, 500))} />
               <button type="submit" disabled={busy || !refine.trim()} className={ui.secondary}>Update</button>
             </form>
             <button type="button" onClick={() => choose(active)} className={ui.primary}>
