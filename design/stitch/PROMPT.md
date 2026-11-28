@@ -77,3 +77,40 @@ Add an artist dashboard in the same style. Sidebar or top tabs: Overview, Portfo
 - Ask for both widths when needed: "Show this screen on mobile and on desktop."
 - Placeholder artwork: ask for varied, realistic artwork images; no faces of real people.
 - Export each screen (ZIP: `code.html`, `DESIGN.md`, `screen.png`) and upload to `design/stitch/` or the Drive folder.
+
+---
+
+## Palette fix prompt (apply Mecenas palette, remove orange)
+
+Use when Stitch keeps its own colours. Attach the palette image if Stitch allows.
+
+```
+Apply this exact colour palette to EVERY screen in the project (home, category, artist directory, artist portfolio, piece detail, create a brief, messages, sign up / log in, artist dashboard). Replace all existing colours. Do not keep any colour that is not listed below.
+
+COLOURS (use these hex values exactly):
+- Primary (olive green) #4A5D3E: primary buttons, links, active nav items, selected chips, focus rings, progress bars, icons on buttons. Darker shade #3A4A30 for primary hover/pressed.
+- Secondary (warm taupe) #8C7B65: secondary accents only: small tags, the "Featured" label, secondary progress bars, secondary icon buttons. Light tints #D9CFC1 and #F1EADF allowed for subtle backgrounds of tags.
+- Tertiary (deep forest, near-black) #232B20: headings, body text, footer background, "inverted" buttons, dark icon buttons.
+- Neutral (off-white) #F4F4F2: page background. Cards and inputs: #FFFFFF or #EDEDEA. Borders and dividers: #D6D6D1. Muted/secondary text: #6B6F66.
+- Error / delete only: #B3261E, used ONLY for destructive actions (delete) and error messages.
+
+REMOVE ALL ORANGE: no orange, amber, peach, coral, terracotta, rust, salmon, gold, yellow or warm-red anywhere: not in buttons, badges, links, hover states, gradients, illustrations, icons, highlights, banners, stars/ratings or placeholder graphics. Ratings stars use #4A5D3E. The "Create a brief" banner uses a #EDEDEA or very light olive (#E4E9DE) background, not a warm colour. No gradients.
+
+TYPOGRAPHY:
+- Headlines: Newsreader (serif), colour #232B20.
+- Body and labels: Manrope (sans-serif), colour #232B20, muted text #6B6F66.
+
+COMPONENTS:
+- Primary button: fill #4A5D3E (or #3A4A30), white text.
+- Secondary button: fill #EDEDEA, text #232B20.
+- Inverted button: fill #232B20, white text.
+- Outlined button: transparent, 1px border #232B20, text #232B20.
+- Search bar: #EDEDEA field, 1px border #D6D6D1, grey search icon, mic icon in #4A5D3E.
+- Bottom/mobile nav: light #EDEDEA bar, active item is a #4A5D3E square with a white icon, inactive icons #232B20.
+- Icon buttons: #4A5D3E, #8C7B65 or #232B20 squares with white icons; #B3261E only for delete.
+- Keep the light, airy, gallery-like layout, spacing and rounded cards unchanged. Only change colours and fonts.
+
+Keep this exact design system on every screen and on any new screen you create.
+```
+
+**If Stitch still won't change it:** set the colours in Stitch's theme / design-system settings directly (Primary #4A5D3E, Secondary #8C7B65, Tertiary #232B20, Neutral #F4F4F2, fonts Newsreader + Manrope), then run the prompt above. If one screen keeps orange, select only that screen and run: "Apply the same palette as the home screen to this screen. Replace every orange, amber or warm colour with #4A5D3E or #8C7B65."
