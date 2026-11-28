@@ -40,6 +40,16 @@ Source: [../plan/build-plan.md](../plan/build-plan.md) (Sat 15:25 plan). Status:
 - [ ] Aikido scan, polish, stretch items — Daniel
 - [ ] Numbers freeze 13:00; deck, demo video; submit by 13:45 — Dylan (Daniel: data slides)
 
+## Modelling: maker ranking (offline, parallel track)
+Source: [../../research/2026-11-28-bandit-maker-ranking.md](../../research/2026-11-28-bandit-maker-ranking.md)
+- [ ] Synthetic DGP shaped like the Supabase tables (`modelling/dgp/synth.py`) — Daniel — doing
+- [ ] Pair features + hard filters in DuckDB SQL (`modelling/matching/features.py`) — Daniel — doing
+- [ ] Policies: fit, greedy, LinUCB, LinTS + capacity price + propensities (`modelling/bandits/`) — Daniel — doing
+- [ ] Off-policy evaluation: IPS / SNIPS / DR (`modelling/experiments/ope.py`) — Daniel — doing
+- [ ] Notebook `modelling/notebooks/01_maker_ranking.ipynb` + figures for the pitch (marked simulated) — Daniel — doing
+- [ ] Later: `ranker_log` columns on `requests` (policy, propensity, score, position, posterior_version) — Daniel — todo
+- [ ] Later: port LinTS scoring to `web/lib/server/matching.ts` (fit score from embeddings as prior) — Daniel — todo
+
 ## Open decisions (Daniel + Dylan, next sync)
 - [ ] Buyer accounts: email only vs login for both sides (see supabase/SCHEMA.md)
 - [ ] Contact after match: email intro vs anonymous in-app messaging

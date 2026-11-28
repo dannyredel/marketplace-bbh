@@ -1,6 +1,6 @@
 # Ranking makers for a brief as a contextual bandit
 
-_2026-11-28 · Daniel (owner) · status: problem definition + toy simulation, no product code yet_
+_2026-11-28 · Daniel (owner) · status: problem definition + toy simulation + industry framing, no product code yet_
 
 **TL;DR.** For each buyer brief we choose 3 makers to show. That is a **contextual combinatorial bandit with capacity constraints and delayed feedback**. The arms are makers, the context is the brief, and the reward is "the maker accepts the request" (an M1 match). On our synthetic DGP, learned contextual policies (greedy, LinUCB, contextual Thompson) beat our fit-score MVP by about 11% in accepts when makers have spare capacity. When capacity is tight, they lose to the fit score unless the ranker prices capacity. The plain Black Friday Thompson sampler (one Beta per maker, no context) is close to random. **Recommendation:** run contextual Thompson sampling (LinTS) with the fit score as the prior mean and a shadow price on used capacity, and log a propensity for every slot. The reason to prefer it over LinUCB is not regret, where LinUCB is slightly ahead in this DGP. The reasons are that Thompson randomises (so we can evaluate rankers off-policy), it handles batched and delayed feedback well, and it gives new makers exposure in a principled way.
 
@@ -191,6 +191,54 @@ $$\text{score}_{t,a} = \underbrace{\tilde\beta^\top\phi(x_t,a) + \tilde u_a}_{\t
 1. `ranker_log` table or columns on `requests`: `policy`, `propensity`, `score`, `slate_position`, `posterior_version`.
 2. Server: fit score (already in the MVP) → posterior draw → capacity price → top 3. Posterior = Bayesian linear model refit nightly from `requests` (tiny data, so closed form).
 3. Sim → dashboard: the figure above with a "simulated" label.
+
+---
+
+## 7. Is this industry practice? Bandits vs "just a recommender system"
+
+**Short answer: industry runs a recommender system with a bandit layer on top, not one instead of the other.** What §6 proposes is that combination at a small scale: a model that predicts P(accept | brief, maker), plus posterior sampling to decide what to show.
+
+### The standard stack
+
+```
+                 ┌──────────────────────── RECOMMENDER SYSTEM ────────────────────────┐
+ brief / user ──►│ 1. Retrieval        2. Ranking (supervised)        3. Decision layer │──► slate
+                 │ embeddings /        GBDT or neural net predicts     re-rank, explore, │
+                 │ two-tower model,    P(click / book / accept)        business rules,   │
+                 │ ~100s candidates    from logged interactions        log propensities  │
+                 └───────────────────────────────────────────────────────────▲──────────┘
+                                                                             │
+                                              bandits live HERE (step 3), not instead of 1-2
+```
+
+| Layer | What it is | Industry examples | Ours this weekend |
+|---|---|---|---|
+| Retrieval | Pull a few hundred plausible candidates, usually by embedding similarity | Two-tower models (YouTube, Pinterest), approximate nearest neighbours | Hard filters + Gemini embedding similarity |
+| Ranking | Supervised model of the outcome, trained on logged data | Airbnb search ranking (GBDT, then neural nets; learning to rank), most e-commerce search | **Can't train one yet:** about 50 briefs. The fit score is our content-based ranker |
+| Decision / exploration | Which items to actually show, with what randomness, under which constraints | Yahoo! news front page (LinUCB), Netflix artwork personalisation (contextual bandit), Spotify home shelves (bandits), cold-start boosts for new sellers or listings in marketplaces | LinTS draw + capacity price + relevance floor, with propensities logged |
+
+### Why the bandit layer exists at all
+A purely supervised ranker learns only from what it already showed. Items it never ranked high never get labels, so it keeps confirming its own past choices: popular makers stay popular and new makers stay invisible. This is the feedback loop / selection-bias problem an econometrician would recognise as non-random treatment assignment. The bandit layer fixes it in two ways:
+1. **It explores on purpose,** in proportion to uncertainty, so the logged data covers the makers and contexts the ranker is unsure about.
+2. **It makes the assignment mechanism known.** Every slot has a propensity, so a new ranker can be evaluated offline with IPS or doubly robust estimators before any A/B test.
+
+### Two-sided marketplaces: reciprocal recommendation
+In a two-sided market both sides have to say yes. The literature calls this **reciprocal recommendation** (LinkedIn recruiter and InMail response, job boards, dating apps). You model both "will the buyer request this maker?" and "will the maker accept?", and you respect the supply side's capacity. That is why our reward is the maker's **accept**, not a buyer click, and why capacity enters the score. Airbnb has the same problem with host acceptance in search ranking.
+
+### Which recommender fits our data stage
+
+| Approach | Needs | Fit for us |
+|---|---|---|
+| Popularity ranking | Some interaction counts | Bad: amplifies early winners, kills cold start |
+| Collaborative filtering (matrix factorisation) | Many repeat interactions per buyer and maker | No: briefs are one-off and we'll have tens, not thousands |
+| Content-based (embeddings) | Item and query text or images | **Yes, now.** That is the Gemini fit score |
+| Supervised ranker (GBDT/NN on logs) | Hundreds to thousands of labelled requests | Later: train it on the logs the bandit collects |
+| Contextual bandit on top | A model with uncertainty + logging | **Yes, cheap:** the small LinTS in §6 |
+
+### How to say it in the pitch
+"Our matching is a recommender: Gemini embeddings retrieve and rank makers by fit. On top sits an exploration layer, a Thompson sampler that gives new makers fair exposure, respects each maker's capacity and logs a propensity for every suggestion. That is how large platforms do it, sized for day one, and it means every match we make is also training data for the next ranker."
+
+Avoid "we built a bandit" as the headline. It oversells what a weekend's traffic can learn and undersells that the system is a standard, well-designed recommender.
 
 ## Caveats
 - The DGP is invented; the parameters (logit slope 2.5, responsiveness sd .9) drive the results. The ranking of policies is the robust part, not the percentages.

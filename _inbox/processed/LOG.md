@@ -6,3 +6,4 @@
 | 2026-11-28 | 2026-11-28-build-plan.md | `docs/plan/build-plan.md`; tasks extracted to `docs/tasks/TASKS.md`; `docs/plan/learnings.md` created |
 | 2026-11-28 | 2026-11-28-design-tooling.md | `design/TOOLING.md` |
 | 2026-11-28 | 2026-11-28-repo-structure.md | Executed (folders, READMEs, `.env.example`, `.gitignore`, `CLAUDE.md`); original kept here |
+| 2026-11-28 | 2026-11-28-bandit-maker-ranking.md | Newer version merged into `research/2026-11-28-bandit-maker-ranking.md` (adds §7 industry practice; image path fixed); pointer in `research/recsys.md`; modelling tasks in `docs/tasks/TASKS.md`; original kept here |
