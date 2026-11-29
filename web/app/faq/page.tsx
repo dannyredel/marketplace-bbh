@@ -19,7 +19,7 @@ const ARTISTS: [string, React.ReactNode][] = [
   ["Does it cost anything?", "No fees this season. You keep your clients and agree prices directly with them."],
   ["Do I have to accept every request?", "No. You see each request first and accept or decline it. Your email is only shared with a buyer after you accept."],
   ["I already have a website and Instagram. Why Mecenas?", "We bring you people who are actively looking to commission something, with a clear brief. Your profile links back to your own site."],
-  ["Can I also buy on Mecenas?", "Yes. It's one account: use “Switch to buying” in your studio to see the marketplace as a buyer."],
+  ["Can I also buy on Mecenas?", "Yes. It's one account: use “Switch to Collector” in your studio to see the marketplace as a buyer."],
   ["How do I delete my data?", "Reply to any email from us and we delete your profile and data."],
 ];
 

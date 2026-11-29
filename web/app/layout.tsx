@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Manrope, Newsreader } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { MarketChrome } from "@/components/market-chrome";
 import { BackgroundArt, BackgroundLayer } from "@/components/background-art";
 import "./globals.css";
 
@@ -29,9 +30,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={<BackgroundLayer />}>
           <BackgroundArt />
         </Suspense>
-        <div className="market-chrome contents"><SiteHeader /></div>
+        <Suspense fallback={null}>
+          <MarketChrome><SiteHeader /></MarketChrome>
+        </Suspense>
         <div className="flex flex-1 flex-col">{children}</div>
-        <div className="market-chrome contents"><SiteFooter /></div>
+        <Suspense fallback={null}>
+          <MarketChrome><SiteFooter /></MarketChrome>
+        </Suspense>
       </body>
     </html>
   );

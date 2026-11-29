@@ -1,5 +1,5 @@
 // Mecenas Studio: the artist side, with its own header (no marketplace navigation, no briefs, no search).
-// Same account as the marketplace; "Switch to buying" goes back (Airbnb/Etsy pattern).
+// Same account as the marketplace; "Switch to Collector" goes back (Airbnb/Etsy pattern).
 import { Suspense } from "react";
 import Link from "next/link";
 import { getCurrentMaker } from "@/lib/server/makers";
@@ -10,7 +10,6 @@ const quiet =
 export default function StudioLayout({ children }: LayoutProps<"/studio">) {
   return (
     <>
-      <div data-own-chrome hidden />
       <header className="sticky top-0 z-50 w-full border-b border-outline-variant bg-tertiary-container text-on-tertiary">
         <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between px-margin-mobile md:px-margin lg:px-margin-desktop">
           <Link href="/studio" className="flex items-baseline gap-2">
@@ -53,9 +52,9 @@ async function StudioAccount() {
           <span className="material-symbols-outlined text-[18px]">visibility</span>My public page
         </Link>
       )}
-      <Link href="/mode?to=buy" className={light} title="Same account, buyer view">
+      <Link href="/mode?to=buy" className={light} title="Same account, collector view">
         <span className="material-symbols-outlined text-[18px]">swap_horiz</span>
-        <span className="hidden sm:inline">Switch to buying</span>
+        <span className="hidden sm:inline">Switch to Collector</span>
       </Link>
       <form action="/auth/signout" method="post">
         <button type="submit" className={light}>
