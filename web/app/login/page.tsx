@@ -91,7 +91,7 @@ async function LoginBody({ searchParams }: Pick<PageProps<"/login">, "searchPara
           <span className={option}>
             <span className="material-symbols-outlined text-primary">shopping_bag</span>
             <span className="font-label-lg text-label-lg text-on-surface">Looking to buy</span>
-            <span className="font-body-sm text-body-sm text-on-surface-variant">See your requests, briefs and introductions</span>
+            <span className="font-body-sm text-body-sm text-on-surface-variant">See your briefs and the answers</span>
           </span>
         </label>
       </fieldset>
@@ -124,7 +124,7 @@ async function LoginBody({ searchParams }: Pick<PageProps<"/login">, "searchPara
       ) : (
         <>
           <button type="submit" className={ui.primary}>Email me a sign-in link</button>
-          <p className={ui.hint}>No password needed. Buyers can also send requests without an account.</p>
+          <p className={ui.hint}>No password needed. Buyers can also send briefs without an account.</p>
         </>
       )}
     </form>

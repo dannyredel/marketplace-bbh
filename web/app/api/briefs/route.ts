@@ -7,6 +7,7 @@ import { getOrigin } from "@/lib/server/origin";
 import { createRequest } from "@/lib/server/requests";
 import { latestShown } from "@/lib/server/ranker";
 import { MAX_UPLOADS_PER_BRIEF, ownsPath } from "@/lib/server/brief-images";
+import { redactContacts } from "@/lib/shared/no-contact";
 import { getSessionUser } from "@/lib/server/makers";
 import { linkBuyerContacts } from "@/lib/server/buyers";
 
@@ -27,7 +28,7 @@ export async function POST(request: NextRequest) {
   }
   if (body.website) return NextResponse.json({ ok: true, briefId: null, sent: [] }); // honeypot
 
-  const description = str(body.description, 1500);
+  const description = redactContacts(str(body.description, 1500)); // anonymous: no contact details in briefs
   const name = str(body.buyerName, 100);
   const email = str(body.buyerEmail, 200).toLowerCase();
   if (description.length < 10 || !name) return fail("invalid_input");
@@ -48,10 +49,10 @@ export async function POST(request: NextRequest) {
 
   const budget = BUDGETS.find((b) => b === body.budget) ?? null;
   const deadline = /^\d{4}-\d{2}-\d{2}$/.test(str(body.deadline, 10)) ? str(body.deadline, 10) : null;
-  const medium = str(body.medium, 80);
-  const mood = str(body.mood, 80);
-  const colours = str(body.colours, 120);
-  const imageNotes = str(body.imageNotes, 500);
+  const medium = redactContacts(str(body.medium, 80));
+  const mood = redactContacts(str(body.mood, 80));
+  const colours = redactContacts(str(body.colours, 120));
+  const imageNotes = redactContacts(str(body.imageNotes, 500));
   const inputMode = body.inputMode === "voice" ? "voice" : "form";
 
   const admin = createAdminSupabase();

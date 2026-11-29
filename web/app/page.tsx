@@ -57,7 +57,7 @@ export default function Home() {
             {[
               ["auto_awesome", "AI sketch of your idea", "A visual reference so the artist sees what you mean. The artist makes the real piece."],
               ["group", "Matched to fitting artists", "Based on what they make, their style and what they will and won't do."],
-              ["handshake", "Free to ask", "Artists accept or decline. Price and payment are agreed directly between you."],
+              ["handshake", "Free to ask", "Artists say yes or no and give a price, through Mecenas. You both stay anonymous."],
             ].map(([icon, title, text]) => (
               <li key={title} className="flex gap-space-sm">
                 <span className="material-symbols-outlined text-on-tertiary">{icon}</span>
@@ -78,8 +78,8 @@ export default function Home() {
               title="For buyers"
               steps={[
                 ["Search or describe", "Browse work by Berlin makers, or describe your idea in words or by voice."],
-                ["Send a request", "Ask about a piece or a commission. It's free and takes a minute."],
-                ["Get introduced", "When the artist accepts, we introduce you by email. You agree the details and price directly."],
+                ["Send a brief", "Describe what you'd like, by text or voice. It's free and takes a minute."],
+                ["Get a yes and a price", "The artist replies with yes or no and a price, through Mecenas. You both stay anonymous: contact details are never shared."],
               ]}
               cta={{ href: "/browse", label: "Start browsing" }}
             />

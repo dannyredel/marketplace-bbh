@@ -29,8 +29,8 @@ export default function JoinPage(props: PageProps<"/studio/join">) {
           {[
             ["bolt", "Set up in minutes: import your pieces from your own website, or upload a few photos."],
             ["link", "Your site stays your home. We link back to it."],
-            ["how_to_reg", "You accept or decline every request. Contact details are only shared when you accept."],
-            ["euro", "No fees this season. Price and payment are agreed directly with the buyer."],
+            ["how_to_reg", "You say yes or no to every brief and set your price. Collectors stay anonymous and contact details are never shared."],
+            ["euro", "No fees this season. You set your price; everything goes through Mecenas."],
             ["back_hand", "Handmade only: no AI-generated work."],
           ].map(([icon, text]) => (
             <li key={text} className="flex gap-space-sm">

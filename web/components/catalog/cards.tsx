@@ -1,4 +1,5 @@
 // Piece and artist cards, ported from the Stitch home/browse/directory screens.
+import { redactContacts } from "@/lib/shared/no-contact";
 import Link from "next/link";
 import { formatEuro, formatLeadTime, formatSize, pieceImageUrl } from "@/lib/shared/format";
 import type { MakerCard, PieceCard } from "@/lib/server/catalog";
@@ -80,7 +81,7 @@ export function MakerCardView({ maker }: { maker: MakerCard }) {
               ))}
             </div>
           )}
-          {maker.bio && <p className="mt-space-sm line-clamp-2 font-body-sm text-body-sm text-on-surface-variant">{maker.bio}</p>}
+          {maker.bio && <p className="mt-space-sm line-clamp-2 font-body-sm text-body-sm text-on-surface-variant">{redactContacts(maker.bio)}</p>}
         </div>
         <div className="flex items-center justify-between border-t border-outline-variant pt-space-sm font-label-md text-label-md text-on-surface-variant">
           <span>{maker.price_min ? `From ${formatEuro(maker.price_min)}` : "Prices on request"}</span>

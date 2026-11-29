@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { ui } from "@/lib/shared/ui";
 import { VoiceButton } from "@/components/voice/voice-button";
-import { SendBrief } from "@/components/brief/send-brief";
+import { SendBrief, type Suggestion } from "@/components/brief/send-brief";
 
 type Render = { path: string; url: string; label: string };
 
@@ -37,8 +37,9 @@ async function shrinkPhoto(file: File): Promise<string> {
   return canvas.toDataURL("image/jpeg", 0.85);
 }
 
-export function BriefStudio() {
-  const [description, setDescription] = useState("");
+// `target`: the artist chosen on their page ("Send a brief to …"); `initialDescription`: e.g. the piece they liked.
+export function BriefStudio({ target = null, initialDescription = "" }: { target?: Suggestion | null; initialDescription?: string }) {
+  const [description, setDescription] = useState(initialDescription);
   const [medium, setMedium] = useState("");
   const [mood, setMood] = useState("");
   const [colours, setColours] = useState("");
@@ -355,6 +356,7 @@ export function BriefStudio() {
       </section>
     </div>
     <SendBrief
+      preselected={target}
       draft={{
         description,
         medium,

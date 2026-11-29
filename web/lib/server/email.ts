@@ -4,7 +4,6 @@ export type Email = {
   subject: string;
   text: string;
   html?: string;
-  replyTo?: string;
 };
 
 const DEFAULT_FROM = "Berlin Makers <onboarding@resend.dev>";
@@ -31,8 +30,9 @@ export async function sendEmail(email: Email): Promise<boolean> {
         subject,
         text: email.text,
         html: email.html ?? textToHtml(email.text),
-        // Replies go to the other person (intros) or to our inbox (EMAIL_REPLY_TO), never to the no-inbox sender.
-        reply_to: email.replyTo ?? process.env.EMAIL_REPLY_TO ?? undefined,
+        // Replies only ever go to Mecenas (EMAIL_REPLY_TO), never to the other side: collectors and creators stay
+        // anonymous and never exchange contact details. There is deliberately no per-email reply-to option.
+        reply_to: process.env.EMAIL_REPLY_TO ?? undefined,
       }),
     });
     if (!res.ok) {

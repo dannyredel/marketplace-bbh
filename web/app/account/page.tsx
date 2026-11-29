@@ -1,4 +1,4 @@
-// Buyer side: "My requests". Shows the signed-in person's requests, introductions and briefs.
+// Buyer side: "My requests". Shows the signed-in person's briefs and their answers (anonymous, through Mecenas).
 // Requests sent earlier without an account (same email) are attached on first visit.
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -14,7 +14,7 @@ export const metadata = { title: "My requests" };
 
 const STATUS: Record<string, { label: string; text: string }> = {
   pending: { label: "Waiting", text: "The artist has your request and will accept or decline." },
-  accepted: { label: "Connected", text: "You're introduced. Check your email for the artist's contact details and reply there." },
+  accepted: { label: "Accepted", text: "The artist said yes. Their price and next steps come to you through Mecenas." },
   declined: { label: "Declined", text: "This artist couldn't take it on. Try another artist or send a brief." },
   expired: { label: "Expired", text: "No answer in time. Try another artist." },
 };

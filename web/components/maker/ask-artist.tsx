@@ -8,8 +8,8 @@ import { VoiceButton } from "@/components/voice/voice-button";
 type Turn = { role: "buyer" | "assistant"; text: string; unanswered?: boolean };
 
 const ERRORS: Record<string, string> = {
-  rate_limited: "You've asked a lot of questions today. Send a request and the artist will reply directly.",
-  not_configured: "The assistant isn't switched on yet. Send a request and the artist will reply.",
+  rate_limited: "You've asked a lot of questions today. Send a brief and the artist will answer through Mecenas.",
+  not_configured: "The assistant isn't switched on yet. Send a brief and the artist will answer through Mecenas.",
   maker_unavailable: "This artist isn't taking questions right now.",
   default: "The assistant couldn't answer just now. Please try again.",
 };
@@ -54,7 +54,7 @@ export function AskArtist({ makerId, alias, suggestions = [] }: { makerId: strin
         <div>
           <h2 className="font-headline-sm text-headline-sm text-on-surface">Ask about {alias}</h2>
           <p className={ui.hint}>
-            Our assistant answers from {alias}&apos;s own information sheet. Anything else, just include it in your request.
+            Our assistant answers from {alias}&apos;s own information sheet. Anything else, just include it in your brief.
           </p>
         </div>
       </div>
@@ -80,7 +80,7 @@ export function AskArtist({ makerId, alias, suggestions = [] }: { makerId: strin
                 {t.text}
                 {t.unanswered && (
                   <a href="#request" className="mt-1 flex items-center gap-1 font-label-md text-label-md text-primary hover:underline">
-                    <span className="material-symbols-outlined text-[14px]">edit_note</span>Add it to your request
+                    <span className="material-symbols-outlined text-[14px]">edit_note</span>Add it to your brief
                   </a>
                 )}
               </div>

@@ -26,7 +26,7 @@ const MESSAGES: Record<string, string> = {
   "error=pledge": "Please confirm the handmade pledge.",
   "error=consent": "Please allow us to show your photos.",
   "error=save": "Couldn't save. Please try again.",
-  "answered=accept": "Accepted! We've emailed you both each other's contact details.",
+  "answered=accept": "Accepted! The collector has been told. Your price and next steps go through Mecenas.",
   "answered=decline": "Declined. We've let the buyer know kindly.",
   "error=answer": "That request was already answered or couldn't be updated.",
   "saved=info": "Information sheet saved. It's on your profile now.",
@@ -439,7 +439,7 @@ function Flash({ text }: { text: string }) {
 function StatusBanner({ status, pieceCount }: { status: string; pieceCount: number }) {
   const text =
     status === "live"
-      ? "Your profile is live. Buyers can find you and send requests."
+      ? "Your profile is live. Collectors can find you and send you briefs."
       : status === "hidden"
         ? "Your profile is hidden. Get in touch if you'd like it back online."
         : pieceCount < 3

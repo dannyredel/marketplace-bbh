@@ -17,7 +17,7 @@ export function SiteFooter() {
           </Link>
         </nav>
         <p className="mb-space-lg max-w-xl font-body-sm text-body-sm italic text-on-surface-variant">
-          Made by hand, by people you can meet in Berlin. Payment is agreed directly between you and the artist.
+          Made by hand by independent Berlin artists. Artists and collectors stay anonymous; everything goes through Mecenas.
         </p>
         <p className="font-label-sm text-label-sm uppercase text-on-surface-variant">© 2026 Mecenas</p>
       </div>
