@@ -38,7 +38,10 @@ export function PhoneVerify() {
     return () => clearTimeout(t);
   }, [wait]);
 
-  const phone = `${country}${number.replace(/[^\d]/g, "").replace(/^0+/, "")}`;
+  const typed = number.trim();
+  const phone = /^(\+|00)/.test(typed)
+    ? `+${typed.replace(/^00/, "").replace(/[^\d]/g, "")}`
+    : `${country}${typed.replace(/[^\d]/g, "").replace(/^0+/, "")}`;
 
   async function send() {
     setError(null);
@@ -52,7 +55,15 @@ export function PhoneVerify() {
       if (res.status === 404 || res.status === 503) return setState("unavailable");
       const data = await res.json();
       if (!data.ok) {
-        setError(data.error === "invalid_phone" ? "Please check the number." : "We couldn't send the code. Please try again.");
+        setError(
+          data.error === "invalid_phone"
+            ? "Please check the number."
+            : data.error === "in_progress"
+              ? "A code is already on its way to this number. Please wait 2 minutes, or use the code you got."
+              : data.error === "rate_limited"
+                ? "Too many codes today. Please try again tomorrow or continue without."
+                : "We couldn't send the code. Please try again.",
+        );
         return setState("idle");
       }
       setRequestId(data.requestId);

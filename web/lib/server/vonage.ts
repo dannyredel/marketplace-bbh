@@ -39,7 +39,7 @@ export function maskPhone(e164: string): string {
   return `•••• ${e164.slice(-2)}`;
 }
 
-export type StartResult = { ok: true; requestId: string } | { ok: false; error: "not_configured" | "invalid_phone" | "upstream" };
+export type StartResult = { ok: true; requestId: string } | { ok: false; error: "not_configured" | "invalid_phone" | "in_progress" | "upstream" };
 
 export async function startVerification(e164: string): Promise<StartResult> {
   if (!isVonageConfigured()) return { ok: false, error: "not_configured" };
@@ -92,6 +92,7 @@ async function startViaRest(e164: string): Promise<StartResult> {
   const body = await res.json().catch(() => ({}));
   if (res.ok && body.request_id) return { ok: true, requestId: body.request_id };
   console.error("vonage newRequest failed", res.status, JSON.stringify(body).slice(0, 300));
+  if (res.status === 409) return { ok: false, error: "in_progress" }; // a code to this number is still active
   return { ok: false, error: res.status === 422 || res.status === 400 ? "invalid_phone" : "upstream" };
 }
 

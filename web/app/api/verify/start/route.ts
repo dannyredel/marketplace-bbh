@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
 
   const res = await startVerification(phone);
   await logEvent({ name: "phone_code_sent", anon_id: visitor, ref, properties: { ok: res.ok, purpose: "signup", country: phone.slice(0, 2) } });
-  if (!res.ok) return NextResponse.json(res, { status: res.error === "invalid_phone" ? 400 : 502 });
+  if (!res.ok) return NextResponse.json(res, { status: res.error === "invalid_phone" ? 400 : res.error === "in_progress" ? 409 : 502 });
   await setPendingPhone(res.requestId, phone);
   return NextResponse.json({ ok: true, requestId: res.requestId });
 }
