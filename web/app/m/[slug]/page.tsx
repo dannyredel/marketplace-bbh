@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createServerSupabase } from "@/lib/server/supabase";
 import { formatEuro, formatLeadTime, formatSize, pieceImageUrl } from "@/lib/shared/format";
-import { SHEET, parseCommissionInfo } from "@/lib/shared/commission-info";
+import { SHEET, parseCommissionInfo, suggestedQuestions } from "@/lib/shared/commission-info";
 import { ui } from "@/lib/shared/ui";
 import { RequestForm } from "@/components/request-form";
 import { AskArtist } from "@/components/maker/ask-artist";
@@ -199,7 +199,16 @@ async function MakerProfile({ params }: PageProps<"/m/[slug]">) {
         {/* Right: ask + request (sticky on desktop) */}
         <aside className="flex flex-col gap-space-lg lg:sticky lg:top-24 lg:col-span-5">
           <div id="ask" className="scroll-mt-24">
-            <AskArtist makerId={maker.id} alias={maker.alias} />
+            <AskArtist
+              makerId={maker.id}
+              alias={maker.alias}
+              suggestions={suggestedQuestions(info, {
+                priceKnown: maker.price_min != null || maker.price_max != null,
+                leadTimeKnown: !!maker.lead_time_days,
+                district: maker.district,
+                takesCommissions: maker.takes_commissions,
+              })}
+            />
           </div>
           {maker.takes_commissions && (
             <div id="request" className={`${ui.card} scroll-mt-24`}>
