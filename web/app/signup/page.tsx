@@ -24,7 +24,7 @@ const ROLES = [
     title: "Collector",
     kicker: "I'm looking for art",
     text: "Commission one-of-a-kind paintings, ceramics, textiles and design directly from independent Berlin artists.",
-    points: [["verified", "Every artist reviewed before going live"], ["handshake", "Pay the artist directly, no middleman"]],
+    points: [["verified", "Every artist reviewed before going live"], ["handshake", "Agree the price directly with the artist"]],
   },
   {
     id: "artist",
