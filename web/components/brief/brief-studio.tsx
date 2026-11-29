@@ -1,10 +1,10 @@
 "use client";
 // Brief studio: the buyer describes an idea, gets an AI reference image (Gemini), refines it, and picks one.
 // Posts to /api/brief/render (contract: web/lib/shared/BRIEF-RENDER.md).
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ui } from "@/lib/shared/ui";
 import { VoiceButton } from "@/components/voice/voice-button";
-import { SendBrief, type Suggestion } from "@/components/brief/send-brief";
+import { DRAFT_KEY, SendBrief, type BriefAccount, type Suggestion } from "@/components/brief/send-brief";
 
 type Render = { path: string; url: string; label: string };
 
@@ -38,7 +38,15 @@ async function shrinkPhoto(file: File): Promise<string> {
 }
 
 // `target`: the artist chosen on their page ("Send a brief to …"); `initialDescription`: e.g. the piece they liked.
-export function BriefStudio({ target = null, initialDescription = "" }: { target?: Suggestion | null; initialDescription?: string }) {
+export function BriefStudio({
+  target = null,
+  initialDescription = "",
+  account = null,
+}: {
+  target?: Suggestion | null;
+  initialDescription?: string;
+  account?: BriefAccount;
+}) {
   const [description, setDescription] = useState(initialDescription);
   const [medium, setMedium] = useState("");
   const [mood, setMood] = useState("");
@@ -55,6 +63,39 @@ export function BriefStudio({ target = null, initialDescription = "" }: { target
   const [usedVoice, setUsedVoice] = useState(false);
 
   const active = renders[current];
+
+  // Back from signing in: restore the brief saved just before (same browser, up to 2 hours).
+  useEffect(() => {
+    let saved: Record<string, unknown> | null = null;
+    try {
+      saved = JSON.parse(localStorage.getItem(DRAFT_KEY) ?? "null");
+      localStorage.removeItem(DRAFT_KEY);
+    } catch {}
+    if (!saved || typeof saved.savedAt !== "number" || Date.now() - saved.savedAt > 2 * 3600_000) return;
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time restore from localStorage after sign-in */
+    if (typeof saved.description === "string") setDescription(saved.description);
+    if (typeof saved.medium === "string") setMedium(saved.medium);
+    if (typeof saved.mood === "string") setMood(saved.mood);
+    if (typeof saved.colours === "string") setColours(saved.colours);
+    if (typeof saved.imageNotes === "string") setImageNotes(saved.imageNotes);
+    if (Array.isArray(saved.uploads)) setUploads(saved.uploads as Upload[]);
+    if (Array.isArray(saved.renders) && saved.renders.length) {
+      setRenders(saved.renders as Render[]);
+      setCurrent((saved.renders as Render[]).length - 1);
+    }
+    if (saved.chosen) setChosen(saved.chosen as Render);
+    if (saved.usedVoice) setUsedVoice(true);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, []);
+
+  function saveDraft() {
+    try {
+      localStorage.setItem(
+        DRAFT_KEY,
+        JSON.stringify({ description, medium, mood, colours, imageNotes, uploads, renders, chosen, usedVoice, savedAt: Date.now() }),
+      );
+    } catch {}
+  }
 
   async function call(payload: Record<string, unknown>, label: string) {
     setBusy(true);
@@ -357,6 +398,8 @@ export function BriefStudio({ target = null, initialDescription = "" }: { target
     </div>
     <SendBrief
       preselected={target}
+      account={account}
+      onBeforeSignIn={saveDraft}
       draft={{
         description,
         medium,

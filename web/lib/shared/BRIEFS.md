@@ -9,12 +9,12 @@ Body: `description` (required, ≥10 chars), `medium`, `mood`, `colours`, `image
 - `400 invalid_input` · `429 rate_limited` (30 per visitor per day). Logs `brief_suggest` with the ids shown, and `results_shown` (experiment `ranker`) with each slot's position, score, fit and propensity.
 
 ## `POST /api/briefs` (JSON)
+
+**Signed-in collectors only** (`401 sign_in` otherwise). Identity comes from the session: no name or email in the body. The collector's email is only used by Mecenas to notify them and is never shown to the artist; only the brief reaches the artist (see the anonymity rule in `CLAUDE.md`). Guests on `/brief` get "Create a free account" / "Sign in"; the draft is kept in `localStorage` (`mecenas_brief_draft`) and the `bbh_return` cookie brings them back to the brief after signing in.
 | Field | Required | Notes |
 |---|---|---|
 | `description` | yes | ≥10 chars |
 | `makerIds` | yes | 1 to 3 artist ids |
-| `buyerName`, `buyerEmail` | yes | |
-| `privacyAccepted` | yes | `true` |
 | `medium`, `mood`, `colours`, `imageNotes` | no | |
 | `generatedPath` | no | chosen render (`renders/<anon_id>/…`) → `briefs.generated_image_path` |
 | `uploadPaths` | no | buyer uploads (`uploads/<anon_id>/…`, max 6) → `briefs.reference_image_paths` (+ first in `reference_image_path`) |
@@ -24,5 +24,5 @@ Body: `description` (required, ≥10 chars), `medium`, `mood`, `colours`, `image
 | `website` | no | honeypot |
 
 - Creates/reuses the `buyer_contacts` row, inserts the `briefs` row, then one request per artist through `createRequest` (source `suggestion`), so each artist gets the usual accept/decline email.
-- `201 { ok: true, briefId, sent: [ids], failed: [{ makerId, error }] }` · `400 invalid_input | invalid_email | privacy | no_makers` · `409` if no request could be sent
+- `201 { ok: true, briefId, sent: [ids], failed: [{ makerId, error }] }` · `400 invalid_input | no_makers` · `401 sign_in` · `409` if no request could be sent
 - Logs `brief_sent`, linked to the suggestion it came from: `results_shown_id`, `ranker_arm`, `from_slate` (how many of the chosen artists were in that slate). Artists see the brief text and images (signed for 1 h) on their dashboard.
