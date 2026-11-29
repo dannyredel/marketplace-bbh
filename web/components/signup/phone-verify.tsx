@@ -6,6 +6,14 @@ import { ui } from "@/lib/shared/ui";
 
 const COUNTRIES = [
   { code: "+49", label: "DE +49" },
+  { code: "+31", label: "NL +31" },
+  { code: "+43", label: "AT +43" },
+  { code: "+32", label: "BE +32" },
+  { code: "+45", label: "DK +45" },
+  { code: "+34", label: "ES +34" },
+  { code: "+39", label: "IT +39" },
+  { code: "+48", label: "PL +48" },
+  { code: "+46", label: "SE +46" },
   { code: "+44", label: "UK +44" },
   { code: "+33", label: "FR +33" },
   { code: "+41", label: "CH +41" },
