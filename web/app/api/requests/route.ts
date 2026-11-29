@@ -3,6 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createRequest, type RequestSource } from "@/lib/server/requests";
 import { getTracking } from "@/lib/server/tracking";
 import { getOrigin } from "@/lib/server/origin";
+import { getSessionUser } from "@/lib/server/makers";
+import { linkBuyerContacts } from "@/lib/server/buyers";
 
 const SOURCES: RequestSource[] = ["suggestion", "search", "profile", "piece"];
 const STATUS: Record<string, number> = {
@@ -35,5 +37,8 @@ export async function POST(request: NextRequest) {
     },
     await getOrigin(),
   );
+  // Signed in with the same email? Attach it to their account so it shows under "My requests".
+  const sessionUser = await getSessionUser();
+  if (sessionUser?.email) await linkBuyerContacts(sessionUser.id, sessionUser.email);
   return NextResponse.json(result, { status: result.ok ? 201 : STATUS[result.error] ?? 400 });
 }

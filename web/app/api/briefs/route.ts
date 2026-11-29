@@ -7,6 +7,8 @@ import { getOrigin } from "@/lib/server/origin";
 import { createRequest } from "@/lib/server/requests";
 import { latestShown } from "@/lib/server/ranker";
 import { MAX_UPLOADS_PER_BRIEF, ownsPath } from "@/lib/server/brief-images";
+import { getSessionUser } from "@/lib/server/makers";
+import { linkBuyerContacts } from "@/lib/server/buyers";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -144,6 +146,9 @@ export async function POST(request: NextRequest) {
       from_slate: shown ? makerIds.filter((id) => shown.makerIds.includes(id)).length : null,
     },
   });
+  // Signed in with the same email? Attach it to their account so it shows under "My requests".
+  const sessionUser = await getSessionUser();
+  if (sessionUser?.email) await linkBuyerContacts(sessionUser.id, sessionUser.email);
   if (sent.length === 0) return NextResponse.json({ ok: false, error: failed[0]?.error ?? "server", briefId: brief.id }, { status: 409 });
   return NextResponse.json({ ok: true, briefId: brief.id, sent, failed }, { status: 201 });
 }

@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { getCurrentMaker, isAdmin } from "@/lib/server/makers";
+import { getRoleCookie } from "@/lib/server/roles";
 
 const NAV = [
   { href: "/browse", label: "Browse" },
@@ -59,15 +60,23 @@ async function AccountLinks() {
       </>
     );
   }
+  // One account can be both: show the studio for makers (or artists who signed in to set one up),
+  // and "My requests" for everyone else (plus makers, so they can buy too).
+  const role = await getRoleCookie();
+  const strong =
+    "inline-flex items-center gap-1 px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary";
   return (
     <>
       {isAdmin(user.email) && <Link href="/admin" className={quiet}>Admin</Link>}
-      <Link
-        href="/dashboard"
-        className="inline-flex items-center gap-1 px-space-sm py-space-xs font-label-lg text-label-lg text-on-surface transition-colors hover:text-primary"
-      >
-        <span className="material-symbols-outlined text-[18px]">palette</span>
-        {maker ? "My studio" : "Set up studio"}
+      {(maker || role !== "buyer") && (
+        <Link href="/dashboard" className={strong}>
+          <span className="material-symbols-outlined text-[18px]">palette</span>
+          {maker ? "My studio" : "Set up studio"}
+        </Link>
+      )}
+      <Link href="/account" className={maker || role !== "buyer" ? quiet : strong}>
+        <span className="material-symbols-outlined text-[18px]">receipt_long</span>
+        My requests
       </Link>
     </>
   );

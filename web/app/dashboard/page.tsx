@@ -64,6 +64,9 @@ async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
             Takes about 5 minutes. Then add 3 to 8 pieces. We review every profile before it goes live, and you decide
             on every request you get.
           </p>
+          <p className={ui.hint}>
+            Here to buy instead? <Link href="/account" className="text-primary underline">Go to My requests</Link>.
+          </p>
         </header>
         {flash && <Flash text={flash} />}
         <ProfileForm maker={null} priv={null} defaultEmail={user.email} categories={categories} selectedCategoryIds={[]} />
