@@ -25,3 +25,15 @@ Screenshots for the pitch go in this folder: `before.png` (first scan, Sun 29 No
 - **Website import is SSRF-safe**: only public http(s) addresses, size-capped downloads, image types only.
 - **Rate limits** on every costly or abusable endpoint (SMS, AI images, uploads, requests); honeypot fields against bots.
 - **Secrets** only in env vars (Vercel / `.env.local`), never in git.
+
+## Second scan (Aikido AI scan, Sun 29 Nov): 19 issues, second round of fixes
+
+| Finding | Status | What we did |
+|---|---|---|
+| Host Header Injection (`origin.ts`, login/sign-up actions) | **Fixed** | Links in emails use `SITE_URL` (set in Vercel), never the request's Host/Origin headers. |
+| Unrestricted File Upload / Uncontrolled Resource Consumption | **Fixed** | Storage buckets accept only image types, max 10 MB (migration `20261129130000_storage_limits.sql`, verified: text file → 415, 11 MB → 413); the upload form checks type and size too. |
+| matplotlib / numpy | **Fixed** | `modelling/requirements.txt`: numpy ≥ 2.3, matplotlib ≥ 3.10 (offline code, not deployed). |
+| Account Enumeration (`sms-actions.ts`) | **Reduced** | No phone digits in the sign-in URL any more. |
+| Path traversal, open redirect (`signup/page.tsx`) | **Fixed in round 1** | Validated by `safe-path.ts`; marked resolved in Aikido. |
+| CSRF (`auth/confirm/actions.ts`) | False positive | Next.js Server Actions only accept same-origin POSTs (built-in Origin check). |
+| XSS in `code.html` | Ignored | Stitch design reference, never served. |

@@ -1,13 +1,14 @@
 "use server";
 // Sign up: role (collector or creator), display name, email (+ phone, verified by SMS once Vonage is wired in).
 // Same account model as /login: one email = one login via a magic link; the role decides where the link lands.
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/server/supabase";
 import { getTracking, logEvent } from "@/lib/server/tracking";
 import { ROLE_COOKIE, type Role } from "@/lib/server/roles";
 import { isArtName, isCreatorName } from "@/lib/shared/art-names";
 import { readPhoneProof } from "@/lib/server/phone-proof";
+import { getOrigin } from "@/lib/server/origin";
 
 export async function signUp(formData: FormData) {
   const role: Role = formData.get("role") === "artist" ? "artist" : "buyer";
@@ -25,8 +26,7 @@ export async function signUp(formData: FormData) {
   // never a form field. It's stored on the new account and enables "sign in with a text code" next time.
   const verifiedPhone = await readPhoneProof();
 
-  const h = await headers();
-  const origin = h.get("origin") ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
+  const origin = await getOrigin(); // SITE_URL in production: links in emails never come from request headers
   const { ref, anonId } = await getTracking();
   (await cookies()).set(ROLE_COOKIE, role, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
 

@@ -48,6 +48,8 @@ export function AddPieceForm({ makerId, categories }: { makerId: string; categor
     const f = new FormData(e.currentTarget);
     const file = f.get("photo") as File | null;
     if (!file || file.size === 0) return setError(ERRORS.image);
+    // Images only, up to 25 MB before shrinking (the storage bucket also enforces image types and 10 MB).
+    if (!file.type.startsWith("image/") || file.size > 25 * 1024 * 1024) return setError(ERRORS.upload);
     setBusy(true);
     try {
       const blob = await shrink(file);

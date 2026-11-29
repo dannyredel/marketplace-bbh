@@ -9,7 +9,7 @@ import { getTracking, logEvent } from "@/lib/server/tracking";
 import { countToday } from "@/lib/server/brief-images";
 import { ROLE_COOKIE, landingAfterSignIn, type Role } from "@/lib/server/roles";
 import { readToken, signToken } from "@/lib/server/signed-token";
-import { checkVerification, isVonageConfigured, maskPhone, startVerification } from "@/lib/server/vonage";
+import { checkVerification, isVonageConfigured, startVerification } from "@/lib/server/vonage";
 import { sendMagicLink } from "./actions";
 
 const PENDING = "bbh_sms_login";
@@ -55,7 +55,7 @@ export async function startSignIn(formData: FormData) {
   store.set(PENDING, signToken("sms_login", { uid: user.id, email, rid: res.requestId, role }, 10 * 60), {
     httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/", maxAge: 10 * 60,
   });
-  redirect(`/login?step=code&to=${encodeURIComponent(maskPhone(phone))}${back}`);
+  redirect(`/login?step=code${back}`); // no phone digits in the URL (enumeration)
 }
 
 export async function finishSignIn(formData: FormData) {

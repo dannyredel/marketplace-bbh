@@ -1,10 +1,11 @@
 "use server";
 
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/server/supabase";
 import { getTracking, logEvent } from "@/lib/server/tracking";
 import { ROLE_COOKIE, type Role } from "@/lib/server/roles";
+import { getOrigin } from "@/lib/server/origin";
 
 export async function sendMagicLink(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
@@ -17,8 +18,7 @@ export async function sendMagicLink(formData: FormData) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) redirect(`${page}?error=email${back}`);
   if (!consent) redirect(`${page}?error=privacy${back}`);
 
-  const h = await headers();
-  const origin = h.get("origin") ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
+  const origin = await getOrigin(); // SITE_URL in production: links in emails never come from request headers
   const { ref, anonId } = await getTracking();
 
   // Remember which side they signed in for, so the link lands them in the right place.
