@@ -4,6 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerSupabase } from "@/lib/server/supabase";
 import { safeNext } from "../safe-next";
 import { landingAfterSignIn } from "@/lib/server/roles";
+import { bindVerifiedPhone } from "@/lib/server/phone-proof";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
@@ -13,7 +14,10 @@ export async function GET(request: NextRequest) {
   if (code) {
     const supabase = await createServerSupabase();
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(`${origin}${await landingAfterSignIn(next, data.user)}`);
+    if (!error) {
+      if (data.user) await bindVerifiedPhone(data.user.id); // email + phone both proven in this browser
+      return NextResponse.redirect(`${origin}${await landingAfterSignIn(next, data.user)}`);
+    }
     console.error("exchangeCodeForSession failed", error.message);
     // Most common cause: the link was opened in a different browser than the one that asked for it
     // (this ?code= flow needs a cookie from that browser). The token_hash flow (/auth/confirm) avoids it.

@@ -38,7 +38,8 @@ export async function startSignIn(formData: FormData) {
 
   if (!isVonageConfigured()) return sendMagicLink(formData);
   const user = await findUser(email);
-  const phone = typeof user?.user_metadata?.verified_phone === "string" ? user.user_metadata.verified_phone : null;
+  // app_metadata: written only by the server after email + phone were both proven (bindVerifiedPhone).
+  const phone = typeof user?.app_metadata?.verified_phone === "string" ? user.app_metadata.verified_phone : null;
   // New or unverified accounts (and anyone without a verified phone) get the email link as before.
   if (!user || !user.email_confirmed_at || !phone) return sendMagicLink(formData);
 

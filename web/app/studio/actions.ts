@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createAdminSupabase, createServerSupabase } from "@/lib/server/supabase";
 import { getCurrentMaker, uniqueSlug } from "@/lib/server/makers";
 import { isCreatorName } from "@/lib/shared/art-names";
+import { getVerifiedPhone } from "@/lib/server/phone-proof";
 import { getTracking, logEvent } from "@/lib/server/tracking";
 
 const str = (f: FormData, k: string, max = 500) => {
@@ -115,10 +116,12 @@ export async function saveProfile(formData: FormData) {
 
   // Phone verified at sign-up (Vonage) → "Verified" badge. Makers can't set phone_verified_at themselves (column
   // grant), so the server does it, and keeps the number private in maker_private.
-  if (user.meta.phone_verified_at && user.meta.verified_phone && !maker?.phone_verified_at) {
+  // Read from app_metadata (server-written, not user-editable) so the badge cannot be faked.
+  const verified = !maker?.phone_verified_at ? await getVerifiedPhone(user.id) : null;
+  if (verified) {
     const admin = createAdminSupabase();
-    await admin.from("makers").update({ phone_verified_at: user.meta.phone_verified_at }).eq("id", makerId!);
-    await admin.from("maker_private").update({ phone: `+${user.meta.verified_phone}` }).eq("maker_id", makerId!);
+    await admin.from("makers").update({ phone_verified_at: verified.at }).eq("id", makerId!);
+    await admin.from("maker_private").update({ phone: `+${verified.phone}` }).eq("maker_id", makerId!);
   }
 
   redirect(maker ? "/studio?saved=profile" : "/studio?welcome=1");

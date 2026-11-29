@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createServerSupabase } from "@/lib/server/supabase";
 import { landingAfterSignIn } from "@/lib/server/roles";
+import { bindVerifiedPhone } from "@/lib/server/phone-proof";
 import { safeNext } from "../safe-next";
 
 const TYPES: EmailOtpType[] = ["email", "signup", "magiclink", "invite", "recovery", "email_change"];
@@ -22,5 +23,7 @@ export async function confirmEmail(formData: FormData) {
     console.error("verifyOtp failed", error.message);
     redirect("/login?error=link");
   }
+  // Email just proven in this browser: if it also verified a phone by SMS just now, link that phone to the account.
+  if (data.user) await bindVerifiedPhone(data.user.id);
   redirect(await landingAfterSignIn(next, data.user));
 }

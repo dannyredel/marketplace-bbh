@@ -7,7 +7,7 @@ import { createServerSupabase } from "@/lib/server/supabase";
 import { getTracking, logEvent } from "@/lib/server/tracking";
 import { ROLE_COOKIE, type Role } from "@/lib/server/roles";
 import { isArtName, isCreatorName } from "@/lib/shared/art-names";
-import { clearPhoneProof, readPhoneProof } from "@/lib/server/phone-proof";
+import { readPhoneProof } from "@/lib/server/phone-proof";
 
 export async function signUp(formData: FormData) {
   const role: Role = formData.get("role") === "artist" ? "artist" : "buyer";
@@ -38,7 +38,6 @@ export async function signUp(formData: FormData) {
       emailRedirectTo: `${origin}/auth/callback?next=${next}`,
       data: {
         privacy_accepted_at: new Date().toISOString(), ref, first_role: role, display_name: alias,
-        ...(verifiedPhone ? { verified_phone: verifiedPhone, phone_verified_at: new Date().toISOString() } : {}),
       },
     },
   });
@@ -47,7 +46,8 @@ export async function signUp(formData: FormData) {
     redirect(`/signup?error=send${back}`);
   }
 
-  if (verifiedPhone) await clearPhoneProof();
+  // The proof cookie stays until the email link is confirmed in this browser; only then is the phone linked
+  // (bindVerifiedPhone), so nobody can attach their phone to an email address they do not control.
   await logEvent({ name: "signup_started", anon_id: anonId, ref, side: role === "buyer" ? "buyer" : "maker", properties: { via: "signup", phone_verified: !!verifiedPhone } });
   redirect(`/signup?sent=1${back}`);
 }

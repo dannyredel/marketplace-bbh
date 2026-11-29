@@ -5,8 +5,17 @@
 import { Auth } from "@vonage/auth";
 import { Channels, Verify2 } from "@vonage/verify2";
 
+// Two ways to authenticate: an Application (VONAGE_APPLICATION_ID + VONAGE_PRIVATE_KEY, via the SDK) or the account
+// API key + secret (VONAGE_API_KEY + VONAGE_API_SECRET, Basic auth on the REST API). Either is enough.
+const hasApp = () => !!(process.env.VONAGE_APPLICATION_ID && process.env.VONAGE_PRIVATE_KEY);
+const basicAuth = () =>
+  process.env.VONAGE_API_KEY && process.env.VONAGE_API_SECRET
+    ? `Basic ${Buffer.from(`${process.env.VONAGE_API_KEY}:${process.env.VONAGE_API_SECRET}`).toString("base64")}`
+    : null;
+const REST = `https://${process.env.VONAGE_API_HOST ?? "api.nexmo.com"}/v2/verify`;
+
 export function isVonageConfigured(): boolean {
-  return !!(process.env.VONAGE_APPLICATION_ID && process.env.VONAGE_PRIVATE_KEY);
+  return hasApp() || basicAuth() !== null;
 }
 
 function client(): Verify2 {
@@ -34,6 +43,7 @@ export type StartResult = { ok: true; requestId: string } | { ok: false; error: 
 
 export async function startVerification(e164: string): Promise<StartResult> {
   if (!isVonageConfigured()) return { ok: false, error: "not_configured" };
+  if (!hasApp()) return startViaRest(e164);
   try {
     const res = await client().newRequest({
       brand: "Mecenas",
@@ -56,10 +66,42 @@ export async function startVerification(e164: string): Promise<StartResult> {
 /** True if the code is right. Vonage limits wrong attempts per request on its side. */
 export async function checkVerification(requestId: string, code: string): Promise<boolean> {
   if (!isVonageConfigured() || !/^\d{4,10}$/.test(code)) return false;
+  if (!hasApp()) return checkViaRest(requestId, code);
   try {
     const status = await client().checkCode(requestId, code);
     return status === "completed";
   } catch {
     return false;
   }
+}
+
+// ---- REST with API key + secret (same request as the SDK path).
+async function startViaRest(e164: string): Promise<StartResult> {
+  const res = await fetch(REST, {
+    method: "POST",
+    headers: { Authorization: basicAuth()!, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      brand: "Mecenas",
+      workflow: [{ channel: "sms", to: e164 }, { channel: "voice", to: e164 }],
+      code_length: 6,
+      channel_timeout: 120,
+    }),
+    signal: AbortSignal.timeout(15_000),
+  }).catch(() => null);
+  if (!res) return { ok: false, error: "upstream" };
+  const body = await res.json().catch(() => ({}));
+  if (res.ok && body.request_id) return { ok: true, requestId: body.request_id };
+  console.error("vonage newRequest failed", res.status, JSON.stringify(body).slice(0, 300));
+  return { ok: false, error: res.status === 422 || res.status === 400 ? "invalid_phone" : "upstream" };
+}
+
+async function checkViaRest(requestId: string, code: string): Promise<boolean> {
+  if (!/^[0-9a-f-]{36}$/i.test(requestId)) return false;
+  const res = await fetch(`${REST}/${requestId}`, {
+    method: "POST",
+    headers: { Authorization: basicAuth()!, "Content-Type": "application/json" },
+    body: JSON.stringify({ code }),
+    signal: AbortSignal.timeout(15_000),
+  }).catch(() => null);
+  return !!res?.ok;
 }

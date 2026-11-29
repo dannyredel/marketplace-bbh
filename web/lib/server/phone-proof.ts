@@ -25,3 +25,27 @@ export async function readPhoneProof(): Promise<string | null> {
 export async function clearPhoneProof() {
   (await cookies()).delete(PROOF);
 }
+
+/**
+ * Link the SMS-verified phone to an account. Only called right after the email link was confirmed in this browser,
+ * so the person has proven both the email and the phone. Stored in app_metadata, which only the server can write
+ * (user_metadata is editable by the user, so a "verified" flag there could be faked).
+ */
+export async function bindVerifiedPhone(userId: string) {
+  const phone = await readPhoneProof();
+  if (!phone) return;
+  const { createAdminSupabase } = await import("@/lib/server/supabase");
+  const { error } = await createAdminSupabase().auth.admin.updateUserById(userId, {
+    app_metadata: { verified_phone: phone, phone_verified_at: new Date().toISOString() },
+  });
+  if (error) console.error("bindVerifiedPhone failed", error.message);
+  else await clearPhoneProof();
+}
+
+/** The account's verified phone (E.164 digits) from app_metadata, read fresh from Supabase. */
+export async function getVerifiedPhone(userId: string): Promise<{ phone: string; at: string } | null> {
+  const { createAdminSupabase } = await import("@/lib/server/supabase");
+  const { data } = await createAdminSupabase().auth.admin.getUserById(userId);
+  const m = data.user?.app_metadata ?? {};
+  return typeof m.verified_phone === "string" && typeof m.phone_verified_at === "string" ? { phone: m.verified_phone, at: m.phone_verified_at } : null;
+}
