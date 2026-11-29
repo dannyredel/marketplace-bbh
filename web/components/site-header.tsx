@@ -19,13 +19,9 @@ export function SiteHeader() {
             Mecenas
           </Link>
           <nav className="flex items-center">
-            <Link
-              href="/brief"
-              className="inline-flex items-center gap-1 rounded-lg bg-primary-container px-space-sm py-space-xs font-label-lg text-label-lg text-on-primary shadow-[0_2px_8px_-2px_rgba(35,43,32,0.08)] transition-colors hover:bg-primary md:px-space-md md:py-space-sm"
-            >
-              <span className={`${icon} md:hidden`}>add</span>
-              <span className="hidden sm:inline">Commission a piece</span>
-              <span className="sm:hidden">Commission</span>
+            <Link href="/brief" className={quiet} title="Commission a piece">
+              <span className={icon}>brush</span>
+              <span className={label}>Commission a piece</span>
             </Link>
           </nav>
         </div>
