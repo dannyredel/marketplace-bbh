@@ -60,7 +60,7 @@ async function Signup({ searchParams }: Pick<PageProps<"/signup">, "searchParams
           Join the <em className="text-primary">Studio</em>
         </h1>
         <p className="max-w-xl font-body-lg text-body-lg text-on-surface-variant">
-          Find and commission your next bespoke piece or own digital studio with Mecenas
+          Find and commission your next bespoke piece or own your own digital studio with Mecenas
         </p>
 
         <div className="flex items-baseline justify-between">
