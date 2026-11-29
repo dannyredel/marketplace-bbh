@@ -9,6 +9,7 @@ import { formatEuro, formatSize, pieceImageUrl } from "@/lib/shared/format";
 import { ui } from "@/lib/shared/ui";
 import { ProfileForm } from "@/components/dashboard/profile-form";
 import { AddPieceForm } from "@/components/dashboard/add-piece-form";
+import { ImportFromSite } from "@/components/dashboard/import-from-site";
 import { InfoSheetForm } from "@/components/dashboard/info-sheet-form";
 import { parseCommissionInfo, completeness } from "@/lib/shared/commission-info";
 import { deletePiece } from "./actions";
@@ -361,7 +362,8 @@ async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
           </div>
           {pieceCount > 0 && pieceGrid(pieces!, true)}
           {pieceCount < 12 && (
-            <div id="add-piece" className="scroll-mt-24">
+            <div id="add-piece" className="flex scroll-mt-24 flex-col gap-space-md">
+              <ImportFromSite defaultUrl={maker.website ?? ""} room={12 - pieceCount} />
               <AddPieceForm makerId={maker.id} categories={categories} />
             </div>
           )}
