@@ -8,6 +8,7 @@ import { createServerSupabase } from "@/lib/server/supabase";
 import { landingAfterSignIn } from "@/lib/server/roles";
 import { bindVerifiedPhone } from "@/lib/server/phone-proof";
 import { safeNext } from "../safe-next";
+import { safeRedirectPath } from "@/lib/shared/safe-path";
 
 const TYPES: EmailOtpType[] = ["email", "signup", "magiclink", "invite", "recovery", "email_change"];
 
@@ -25,5 +26,5 @@ export async function confirmEmail(formData: FormData) {
   }
   // Email just proven in this browser: if it also verified a phone by SMS just now, link that phone to the account.
   if (data.user) await bindVerifiedPhone(data.user.id);
-  redirect(await landingAfterSignIn(next, data.user));
+  redirect(safeRedirectPath(await landingAfterSignIn(next, data.user), "/"));
 }

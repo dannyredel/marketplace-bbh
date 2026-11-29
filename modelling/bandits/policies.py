@@ -15,6 +15,7 @@ Closed form and tiny (5 + n_makers dims), so a nightly refit on real data is a m
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from dataclasses import dataclass
 
 import numpy as np
@@ -249,5 +250,10 @@ POLICY_LABELS = dict(random="Random", fit="Fit score (MVP)", beta_ts="Thompson, 
 
 
 def save_snapshot(model: BayesLinear, path, maker_ids=None):
-    with open(path, "w") as f:
+    # Only write .json files inside the modelling folder (no arbitrary paths; Aikido: file inclusion).
+    base = Path(__file__).resolve().parents[1]
+    target = Path(path).resolve()
+    if target.suffix != ".json" or base not in target.parents:
+        raise ValueError(f"snapshot path must be a .json file under {base}")
+    with open(target, "w") as f:
         json.dump(model.snapshot(maker_ids), f, indent=1)

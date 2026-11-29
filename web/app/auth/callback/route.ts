@@ -5,6 +5,7 @@ import { createServerSupabase } from "@/lib/server/supabase";
 import { safeNext } from "../safe-next";
 import { landingAfterSignIn } from "@/lib/server/roles";
 import { bindVerifiedPhone } from "@/lib/server/phone-proof";
+import { safeRedirectPath } from "@/lib/shared/safe-path";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl;
@@ -16,7 +17,7 @@ export async function GET(request: NextRequest) {
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
       if (data.user) await bindVerifiedPhone(data.user.id); // email + phone both proven in this browser
-      return NextResponse.redirect(`${origin}${await landingAfterSignIn(next, data.user)}`);
+      return NextResponse.redirect(`${origin}${safeRedirectPath(await landingAfterSignIn(next, data.user), "/")}`);
     }
     console.error("exchangeCodeForSession failed", error.message);
     // Most common cause: the link was opened in a different browser than the one that asked for it

@@ -7,6 +7,7 @@ import { getCurrentMaker, uniqueSlug } from "@/lib/server/makers";
 import { isCreatorName } from "@/lib/shared/art-names";
 import { getVerifiedPhone } from "@/lib/server/phone-proof";
 import { getTracking, logEvent } from "@/lib/server/tracking";
+import { isPiecePath } from "@/lib/shared/safe-path";
 
 const str = (f: FormData, k: string, max = 500) => {
   const v = String(f.get(k) ?? "").trim().slice(0, max);
@@ -149,7 +150,7 @@ export async function createPiece(input: NewPiece): Promise<{ ok: boolean; error
   const { user, maker } = await getCurrentMaker();
   if (!user || !maker) return { ok: false, error: "not_logged_in" };
   if (!input.title?.trim()) return { ok: false, error: "title" };
-  if (!input.imagePath?.startsWith(`${maker.id}/`)) return { ok: false, error: "image" };
+  if (!input.imagePath || !isPiecePath(input.imagePath, maker.id)) return { ok: false, error: "image" };
 
   const f = new FormData();
   for (const [k, v] of Object.entries(input)) if (v != null) f.set(k, String(v));
@@ -196,7 +197,8 @@ export async function deletePiece(formData: FormData) {
   const supabase = await createServerSupabase();
   const { data: piece } = await supabase.from("pieces").select("image_path").eq("id", id).eq("maker_id", maker.id).maybeSingle();
   await supabase.from("pieces").delete().eq("id", id).eq("maker_id", maker.id);
-  if (piece?.image_path && !/^https?:/.test(piece.image_path)) {
+  // Only delete files inside this maker's own folder (never a path pointing elsewhere).
+  if (piece?.image_path && isPiecePath(piece.image_path, maker.id)) {
     await supabase.storage.from("pieces").remove([piece.image_path]);
   }
   redirect("/studio?saved=deleted");

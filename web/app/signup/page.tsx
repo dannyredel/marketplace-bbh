@@ -8,6 +8,7 @@ import { PhoneVerify } from "@/components/signup/phone-verify";
 import { NamePicker } from "@/components/signup/name-picker";
 import { randomName } from "@/lib/shared/art-names";
 import { signUp } from "./actions";
+import { safeRedirectPath } from "@/lib/shared/safe-path";
 
 export const metadata = { title: "Join the Studio" };
 
@@ -194,5 +195,6 @@ function firstName(kind: "collector" | "creator") {
 /** Where "Continue without an account" goes: the page they first asked for (same-site paths only), else home. */
 function continueTo(next: string | string[] | undefined): string {
   const n = Array.isArray(next) ? next[0] : next;
-  return n && n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/signup") ? n : "/";
+  const safe = safeRedirectPath(n, "/");
+  return safe.startsWith("/signup") ? "/" : safe;
 }

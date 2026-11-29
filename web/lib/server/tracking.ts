@@ -3,6 +3,7 @@
 import { cookies } from "next/headers";
 import { createClient } from "@supabase/supabase-js";
 import type { Database, Json } from "@/lib/shared/database.types";
+import { isUuid } from "@/lib/shared/safe-path";
 
 export const REF_COOKIE = "bbh_ref";
 export const ANON_COOKIE = "bbh_anon";
@@ -21,7 +22,8 @@ export async function getTracking() {
   const store = await cookies();
   return {
     ref: cleanRef(store.get(REF_COOKIE)?.value) ?? "direct",
-    anonId: store.get(ANON_COOKIE)?.value ?? null,
+    // Only a UUID (as set by proxy.ts) is trusted: it is used in storage paths and limits (no "../" tricks).
+    anonId: isUuid(store.get(ANON_COOKIE)?.value) ? store.get(ANON_COOKIE)!.value : null,
   };
 }
 

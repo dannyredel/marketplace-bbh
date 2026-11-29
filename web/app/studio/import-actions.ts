@@ -5,6 +5,7 @@ import { getCurrentMaker } from "@/lib/server/makers";
 import { createServerSupabase } from "@/lib/server/supabase";
 import { logEvent } from "@/lib/server/tracking";
 import { downloadImage, findImages, titleFrom, type FoundImage } from "@/lib/server/site-import";
+import { safeExt } from "@/lib/shared/safe-path";
 
 export type ScanResult = { ok: true; images: (FoundImage & { title: string })[]; page: string } | { ok: false; error: string };
 
@@ -36,7 +37,7 @@ export async function importImages(page: string, items: { url: string; title: st
   const results = await Promise.allSettled(
     chosen.map(async (item) => {
       const img = await downloadImage(item.url);
-      const path = `${maker.id}/import-${randomUUID()}.${img.ext}`;
+      const path = `${maker.id}/import-${randomUUID()}.${safeExt(img.ext)}`;
       // Upload as the signed-in maker: the storage policy only allows their own folder.
       const { error: upErr } = await supabase.storage.from("pieces").upload(path, img.buffer, { contentType: img.type });
       if (upErr) throw new Error(upErr.message);

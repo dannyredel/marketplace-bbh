@@ -2,6 +2,7 @@
 // Paths are namespaced by visitor (anon id), so a visitor can only use their own files.
 import { createAdminSupabase } from "@/lib/server/supabase";
 import type { InlineImage } from "@/lib/server/gemini";
+import { isUuid } from "@/lib/shared/safe-path";
 
 export const BUCKET = "briefs";
 export const MAX_UPLOADS_PER_BRIEF = 6;
@@ -10,8 +11,13 @@ const TYPES: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png",
 
 export type Folder = "uploads" | "renders";
 
+const FILE_RE = /^[0-9a-f-]{36}\.(jpg|png|webp)$/;
+
+/** True only for `<folder>/<visitor uuid>/<file uuid>.<jpg|png|webp>`: no traversal, no other visitor's files. */
 export function ownsPath(path: string, folder: Folder, visitor: string): boolean {
-  return path.startsWith(`${folder}/${visitor}/`) && !path.includes("..");
+  if (!isUuid(visitor)) return false;
+  const prefix = `${folder}/${visitor}/`;
+  return path.startsWith(prefix) && FILE_RE.test(path.slice(prefix.length));
 }
 
 /** "data:image/jpeg;base64,...." → { mimeType, data }, or null if not an allowed image. */
@@ -24,6 +30,7 @@ export function parseDataUrl(dataUrl: string): InlineImage | null {
 
 /** Save an image and return its path plus a 1 h signed URL. */
 export async function saveImage(folder: Folder, visitor: string, image: InlineImage) {
+  if (!isUuid(visitor)) throw new Error("invalid visitor id");
   const admin = createAdminSupabase();
   const path = `${folder}/${visitor}/${crypto.randomUUID()}.${TYPES[image.mimeType] ?? "png"}`;
   const { error } = await admin.storage
@@ -36,6 +43,8 @@ export async function saveImage(folder: Folder, visitor: string, image: InlineIm
 
 /** Read a stored image back as base64, for sending to Gemini. */
 export async function loadImage(path: string): Promise<InlineImage | null> {
+  const [folder, visitor, file] = path.split("/");
+  if (!(folder === "uploads" || folder === "renders") || !isUuid(visitor) || !FILE_RE.test(file ?? "") || path.split("/").length !== 3) return null;
   const { data, error } = await createAdminSupabase().storage.from(BUCKET).download(path);
   if (error || !data) return null;
   return { mimeType: data.type || "image/png", data: Buffer.from(await data.arrayBuffer()).toString("base64") };

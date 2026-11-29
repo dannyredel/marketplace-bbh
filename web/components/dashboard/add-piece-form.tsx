@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { createBrowserSupabase } from "@/lib/shared/supabase-browser";
 import { createPiece } from "@/app/studio/actions";
 import { ui } from "@/lib/shared/ui";
+import { safeExt } from "@/lib/shared/safe-path";
 
 type Category = { id: string; name: string; children: { id: string; name: string }[] };
 
@@ -50,7 +51,8 @@ export function AddPieceForm({ makerId, categories }: { makerId: string; categor
     setBusy(true);
     try {
       const blob = await shrink(file);
-      const ext = blob.type === "image/webp" ? "webp" : (file.name.split(".").pop() || "jpg").toLowerCase();
+      // Extension from the file name is untrusted: letters/digits only, else jpg.
+      const ext = blob.type === "image/webp" ? "webp" : safeExt(file.name.split(".").pop());
       const path = `${makerId}/${crypto.randomUUID()}.${ext}`;
       const { error: upErr } = await createBrowserSupabase()
         .storage.from("pieces")
