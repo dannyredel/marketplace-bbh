@@ -1,5 +1,6 @@
 // Maker dashboard (Stitch: artist_dashboard_mecenas). No profile yet → onboarding form; otherwise the Stitch layout:
 // header, tabs (?tab=overview|portfolio|briefs|info|profile), stat cards, incoming briefs, portfolio, get featured. Session reads sit inside <Suspense> (Next 16 Cache Components).
+import { connection } from "next/server";
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -42,6 +43,7 @@ export default function DashboardPage(props: PageProps<"/studio">) {
 }
 
 async function Dashboard({ searchParams }: PageProps<"/studio">) {
+  await connection(); // uses the clock / random names: render per request, not at build (Next 16)
   const q = await searchParams;
   const { user, maker } = await getCurrentMaker();
   if (!user) redirect("/studio/join");

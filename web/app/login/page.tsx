@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ui } from "@/lib/shared/ui";
 import { sendMagicLink } from "./actions";
+import { finishSignIn, startSignIn } from "./sms-actions";
+import { isVonageConfigured } from "@/lib/server/vonage";
 
 export const metadata = { title: "Sign in" };
 
@@ -11,6 +13,8 @@ const ERRORS: Record<string, string> = {
   privacy: "Please accept the privacy note to continue.",
   send: "We couldn't send the link. Please try again in a minute.",
   link: "That sign-in link didn't work or has expired. Please request a new one.",
+  code: "That code didn't match. Please check the text message and try again.",
+  code_expired: "That code has expired. Please sign in again.",
   link_browser: "That link has to be opened in the same browser where you asked for it. Request a new one below and open it there.",
 };
 
@@ -43,11 +47,35 @@ async function LoginBody({ searchParams }: Pick<PageProps<"/login">, "searchPara
     );
   }
 
+  // Step 2 of a text-code sign-in (Vonage): the code went to the phone verified at sign-up.
+  if (params.step === "code") {
+    const to = typeof params.to === "string" ? params.to : "your phone";
+    return (
+      <form action={finishSignIn} className={`${ui.card} flex flex-col gap-space-md`}>
+        <input type="hidden" name="to" value={to} />
+        <span className="material-symbols-outlined text-[32px] text-primary">sms</span>
+        <p className="font-headline-sm text-headline-sm text-on-surface">Enter the code we texted you</p>
+        <p className="font-body-md text-body-md text-on-surface-variant">
+          We sent a 6-digit code to {to}. It&apos;s valid for a few minutes. If no text arrives, we&apos;ll call you
+          with the code instead.
+        </p>
+        <input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]*" maxLength={10} required
+          placeholder="6-digit code" aria-label="Code" className={`${ui.input} text-center tracking-[0.4em]`} autoFocus />
+        {error && <p className="font-body-sm text-body-sm text-error">{error}</p>}
+        <button type="submit" className={ui.primary}>Sign in</button>
+        <Link href={buyer ? "/login?as=buyer" : "/login"} className="text-center font-label-lg text-label-lg text-primary hover:underline">
+          Start again or use an email link
+        </Link>
+      </form>
+    );
+  }
+
+  const sms = isVonageConfigured();
   const option =
     "flex cursor-pointer flex-col gap-1 rounded-xl border border-outline-variant bg-surface-container-lowest p-space-md transition-colors peer-checked:border-primary peer-checked:bg-tertiary-fixed peer-focus-visible:ring-2 peer-focus-visible:ring-primary";
 
   return (
-    <form action={sendMagicLink} className="flex flex-col gap-space-md">
+    <form action={sms ? startSignIn : sendMagicLink} className="flex flex-col gap-space-md">
       <fieldset className="grid grid-cols-1 gap-space-sm sm:grid-cols-2">
         <legend className={`${ui.label} mb-space-sm`}>I&apos;m here as</legend>
         <label>
@@ -84,8 +112,21 @@ async function LoginBody({ searchParams }: Pick<PageProps<"/login">, "searchPara
 
       {error && <p className="font-body-sm text-body-sm text-error">{error}</p>}
 
-      <button type="submit" className={ui.primary}>Email me a sign-in link</button>
-      <p className={ui.hint}>No password needed. Buyers can also send requests without an account.</p>
+      {sms ? (
+        <>
+          <button type="submit" className={ui.primary}>Sign in</button>
+          <button type="submit" formAction={sendMagicLink} formNoValidate={false} className={ui.secondary}>Email me a link instead</button>
+          <p className={ui.hint}>
+            We text a code to the phone you verified when you joined, so there&apos;s no email to open. New here, or no
+            verified phone? We email you a sign-in link instead.
+          </p>
+        </>
+      ) : (
+        <>
+          <button type="submit" className={ui.primary}>Email me a sign-in link</button>
+          <p className={ui.hint}>No password needed. Buyers can also send requests without an account.</p>
+        </>
+      )}
     </form>
   );
 }

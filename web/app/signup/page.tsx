@@ -1,5 +1,6 @@
 // Sign up (Stitch: sign_up_mecenas), reworked per Dylan's brief: "Join the Studio", Mecenas palette only, honest
 // copy (magic link instead of a password, no escrow/vault/encryption claims), phone check by SMS (Vonage, next step).
+import { connection } from "next/server";
 import { Suspense } from "react";
 import Link from "next/link";
 import { ui } from "@/lib/shared/ui";
@@ -47,6 +48,7 @@ export default function SignupPage({ searchParams }: PageProps<"/signup">) {
 }
 
 async function Signup({ searchParams }: Pick<PageProps<"/signup">, "searchParams">) {
+  await connection(); // uses the clock / random names: render per request, not at build (Next 16)
   const params = await searchParams;
   const role = params.role === "artist" ? "artist" : "buyer";
   const error = typeof params.error === "string" ? ERRORS[params.error] : undefined;
