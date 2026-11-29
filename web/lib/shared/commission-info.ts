@@ -82,3 +82,34 @@ export function completeness(info: CommissionInfo): number {
   const score = (filled + Math.min(info.faq.length, 4) * 0.5) / SHEET_QUESTIONS.length;
   return Math.min(100, Math.round(score * 100));
 }
+
+/**
+ * Starter questions for "Ask about this artist" that the assistant can actually answer: one per filled-in sheet
+ * answer (most useful first), then the artist's own FAQ, then facts every profile has. Max `n`.
+ */
+export function suggestedQuestions(
+  info: CommissionInfo,
+  facts: { priceKnown: boolean; leadTimeKnown: boolean; district: string | null; takesCommissions: boolean },
+  n = 4,
+): string[] {
+  const a = info.answers;
+  const out: string[] = [];
+  const add = (ok: unknown, q: string) => {
+    if (ok && !out.includes(q)) out.push(q);
+  };
+  add(a.price_guide || facts.priceKnown, "How much does a commission cost?");
+  add(a.turnaround || facts.leadTimeKnown, "How long does a commission take?");
+  add(a.from_photos, "Can you work from my photos?");
+  add(a.sizes, "What sizes can you make?");
+  add(a.process, "How does a commission work with you?");
+  add(a.delivery, "Do you deliver, or can I collect?");
+  add(a.deposit, "Do you ask for a deposit?");
+  add(a.revisions, "How many changes are included?");
+  add(a.materials, "What materials do you use?");
+  add(a.framing, "Does it come framed and ready to hang?");
+  add(a.will_not_do, "Is there anything you don't take on?");
+  for (const f of info.faq) add(true, f.q.length <= 70 ? f.q : `${f.q.slice(0, 67)}…`);
+  add(facts.district, "Where is the studio?");
+  add(true, facts.takesCommissions ? "Are you taking commissions right now?" : "When will you take commissions again?");
+  return out.slice(0, n);
+}

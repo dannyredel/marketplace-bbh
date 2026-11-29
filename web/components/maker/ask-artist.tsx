@@ -7,7 +7,6 @@ import { VoiceButton } from "@/components/voice/voice-button";
 
 type Turn = { role: "buyer" | "assistant"; text: string; forwarded?: boolean };
 
-const SUGGESTIONS = ["How much would a piece about 60 × 80 cm cost?", "How long does a commission take?", "Can you work from a photo?", "Do you deliver in Berlin?"];
 const ERRORS: Record<string, string> = {
   rate_limited: "You've asked a lot of questions today. Send a request and the artist will reply directly.",
   not_configured: "The assistant isn't switched on yet. Send a request and the artist will reply.",
@@ -15,7 +14,8 @@ const ERRORS: Record<string, string> = {
   default: "The assistant couldn't answer just now. Please try again.",
 };
 
-export function AskArtist({ makerId, alias }: { makerId: string; alias: string }) {
+// `suggestions` come from suggestedQuestions() in lib/shared/commission-info.ts: only questions the sheet answers.
+export function AskArtist({ makerId, alias, suggestions = [] }: { makerId: string; alias: string; suggestions?: string[] }) {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
@@ -61,7 +61,7 @@ export function AskArtist({ makerId, alias }: { makerId: string; alias: string }
 
       {turns.length === 0 ? (
         <div className="flex flex-wrap gap-space-xs">
-          {SUGGESTIONS.map((s) => (
+          {suggestions.map((s) => (
             <button key={s} type="button" onClick={() => ask(s)} disabled={busy}
               className="rounded-full border border-outline-variant bg-surface-container px-space-md py-1 text-left font-body-sm text-body-sm text-on-surface transition-colors hover:bg-surface-container-highest">
               {s}
