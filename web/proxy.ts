@@ -54,7 +54,34 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
     );
   }
 
+  // 4. First visit → the sign-up page (Dylan's "Join the Studio"), keeping where they were going in ?next=
+  //    so "Continue without an account" brings them back. "First visit" = no visitor cookie yet (not the IP:
+  //    no personal data stored, and shared IPs would skip it). Never for email links, link-preview bots or prefetches.
+  if (firstVisit && shouldSendToSignup(request)) {
+    const target = request.nextUrl.clone();
+    target.pathname = "/signup";
+    target.search = "";
+    const next = request.nextUrl.pathname + request.nextUrl.search;
+    if (next !== "/") target.searchParams.set("next", next);
+    const redirect = NextResponse.redirect(target);
+    for (const c of response.cookies.getAll()) redirect.cookies.set(c);
+    return redirect;
+  }
+
   return response;
+}
+
+const NO_SIGNUP_REDIRECT = ["/signup", "/login", "/auth", "/r/", "/api", "/studio", "/admin", "/mode", "/privacy", "/faq"];
+const BOT_UA = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|slack|discord|linkedin|twitter|embedly|vercel|headless|lighthouse/i;
+
+function shouldSendToSignup(request: NextRequest): boolean {
+  if (request.method !== "GET") return false;
+  const path = request.nextUrl.pathname;
+  if (NO_SIGNUP_REDIRECT.some((p) => path === p || path.startsWith(p.endsWith("/") ? p : `${p}/`))) return false;
+  if (!(request.headers.get("accept") ?? "").includes("text/html")) return false; // only real page loads
+  if (request.headers.get("rsc") || request.headers.get("next-router-prefetch") || request.headers.get("purpose") === "prefetch") return false;
+  if (BOT_UA.test(request.headers.get("user-agent") ?? "")) return false;
+  return true;
 }
 
 export const config = {

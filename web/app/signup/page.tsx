@@ -171,6 +171,12 @@ async function Signup({ searchParams }: Pick<PageProps<"/signup">, "searchParams
             <p className="border-t border-outline-variant pt-space-md text-center font-body-sm text-body-sm text-on-surface-variant">
               Already have an account? <Link href="/login" className="font-label-lg text-label-lg text-primary hover:underline">Log in here</Link>
             </p>
+            <p className="text-center font-body-sm text-body-sm text-on-surface-variant">
+              Just looking?{" "}
+              <Link href={continueTo(params.next)} className="font-label-lg text-label-lg text-primary hover:underline">
+                Continue without an account
+              </Link>
+            </p>
           </div>
         )}
       </section>
@@ -181,4 +187,10 @@ async function Signup({ searchParams }: Pick<PageProps<"/signup">, "searchParams
 /** First suggested name, picked on the server for each visit (kept out of the component body: render purity). */
 function firstName(kind: "collector" | "creator") {
   return randomName(kind);
+}
+
+/** Where "Continue without an account" goes: the page they first asked for (same-site paths only), else home. */
+function continueTo(next: string | string[] | undefined): string {
+  const n = Array.isArray(next) ? next[0] : next;
+  return n && n.startsWith("/") && !n.startsWith("//") && !n.startsWith("/signup") ? n : "/";
 }
