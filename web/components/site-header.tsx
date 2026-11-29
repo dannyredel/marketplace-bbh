@@ -73,7 +73,7 @@ async function AccountLinks() {
         </Link>
       )}
       {maker ? (
-        <Link href="/mode?to=studio" className={quiet} title="Same account, creator view">
+        <Link href="/mode?to=studio" prefetch={false} className={quiet} title="Same account, creator view">
           <span className={icon}>swap_horiz</span>
           <span className={label}>Switch to Creator</span>
         </Link>

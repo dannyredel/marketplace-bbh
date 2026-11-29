@@ -11,6 +11,7 @@ const ERRORS: Record<string, string> = {
   privacy: "Please accept the privacy note to continue.",
   send: "We couldn't send the link. Please try again in a minute.",
   link: "That sign-in link didn't work or has expired. Please request a new one.",
+  link_browser: "That link has to be opened in the same browser where you asked for it. Request a new one below and open it there.",
 };
 
 export default function LoginPage({ searchParams }: PageProps<"/login">) {

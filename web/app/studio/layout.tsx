@@ -52,7 +52,7 @@ async function StudioAccount() {
           <span className="material-symbols-outlined text-[18px]">visibility</span>My public page
         </Link>
       )}
-      <Link href="/mode?to=buy" className={light} title="Same account, collector view">
+      <Link href="/mode?to=buy" prefetch={false} className={light} title="Same account, collector view">
         <span className="material-symbols-outlined text-[18px]">swap_horiz</span>
         <span className="hidden sm:inline">Switch to Collector</span>
       </Link>
