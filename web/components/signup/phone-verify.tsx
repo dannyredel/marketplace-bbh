@@ -18,6 +18,7 @@ const COUNTRIES = [
   { code: "+33", label: "FR +33" },
   { code: "+41", label: "CH +41" },
   { code: "+1", label: "US +1" },
+  { code: "+27", label: "ZA +27" },
 ];
 
 type State = "idle" | "sending" | "sent" | "checking" | "verified" | "unavailable";
