@@ -1,8 +1,9 @@
 "use server";
 // Maker onboarding: profile and pieces. Uses the user's own session (RLS + column grants decide what they may change).
 import { redirect } from "next/navigation";
-import { createServerSupabase } from "@/lib/server/supabase";
+import { createAdminSupabase, createServerSupabase } from "@/lib/server/supabase";
 import { getCurrentMaker, uniqueSlug } from "@/lib/server/makers";
+import { isCreatorName } from "@/lib/shared/art-names";
 import { getTracking, logEvent } from "@/lib/server/tracking";
 
 const str = (f: FormData, k: string, max = 500) => {
@@ -34,8 +35,13 @@ export async function saveProfile(formData: FormData) {
   const { user, maker } = await getCurrentMaker();
   if (!user) redirect("/login");
 
+  // Studio names are generated (NamePicker), not typed. Existing artists may keep the name they already have.
   const alias = str(formData, "alias", 80);
-  if (!alias) redirect("/studio?error=alias");
+  if (!alias || (!isCreatorName(alias) && alias !== maker?.alias)) redirect("/studio?error=alias");
+  if (alias !== maker?.alias) {
+    const { data: taken } = await createAdminSupabase().from("makers").select("id").eq("alias", alias).limit(1);
+    if (taken?.length) redirect("/studio?error=alias_taken");
+  }
   if (!maker && formData.get("pledge") !== "on") redirect("/studio?error=pledge");
   if (!maker && formData.get("consent") !== "on") redirect("/studio?error=consent");
 

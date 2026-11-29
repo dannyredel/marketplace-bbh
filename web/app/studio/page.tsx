@@ -21,7 +21,8 @@ export const metadata = { title: "Your studio" };
 const MESSAGES: Record<string, string> = {
   "saved=profile": "Profile saved.",
   "saved=deleted": "Piece deleted.",
-  "error=alias": "Please add the name shown on Mecenas.",
+  "error=alias": "Please pick a studio name with the generator.",
+  "error=alias_taken": "Another artist already has that name. Reroll for a new one.",
   "error=pledge": "Please confirm the handmade pledge.",
   "error=consent": "Please allow us to show your photos.",
   "error=save": "Couldn't save. Please try again.",
@@ -70,7 +71,7 @@ async function Dashboard({ searchParams }: PageProps<"/studio">) {
           </p>
         </header>
         {flash && <Flash text={flash} />}
-        <ProfileForm maker={null} priv={null} defaultEmail={user.email} categories={categories} selectedCategoryIds={[]} />
+        <ProfileForm maker={null} priv={null} defaultEmail={user.email} defaultAlias={user.meta.display_name} categories={categories} selectedCategoryIds={[]} />
       </div>
     );
   }
@@ -117,7 +118,7 @@ async function Dashboard({ searchParams }: PageProps<"/studio">) {
   const fromAction: Record<string, Tab> = {
     "saved=info": "info", "saved=answered": "questions", "saved=dismissed": "questions", "error=answer_empty": "questions",
     "answered=accept": "briefs", "answered=decline": "briefs", "error=answer": "briefs", "saved=deleted": "portfolio",
-    "saved=profile": "profile", "error=alias": "profile", "error=save": "profile",
+    "saved=profile": "profile", "error=alias": "profile", "error=alias_taken": "profile", "error=save": "profile",
   };
   const tab: Tab =
     (TABS.find((t) => t.id === q.tab)?.id as Tab | undefined) ??

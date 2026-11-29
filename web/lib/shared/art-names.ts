@@ -37,3 +37,27 @@ export function isArtName(name: string): boolean {
   const adj = ADJECTIVES.find((a) => name.startsWith(`${a} `));
   return !!adj && NOUNS.includes(name.slice(adj.length + 1));
 }
+
+// ---------------------------------------------------------------- creator (artist) studio names
+// "<adjective> <art noun> <studio title>", e.g. "Moonlit Kiln Studio", "Cobalt Loom Works" (25,000 names).
+export const STUDIO_TITLES = ["Studio", "Works", "Workshop", "Press", "Collective", "Guild", "Foundry", "Gallery", "House", "Society"];
+
+export function randomCreatorName(previous?: string): string {
+  for (let i = 0; i < 10; i++) {
+    const base = randomArtName();
+    if (base.endsWith(" Studio")) continue; // avoid "Golden Studio Studio"
+    const name = `${base} ${pick(STUDIO_TITLES)}`;
+    if (name !== previous) return name;
+  }
+  return `${ADJECTIVES[0]} ${NOUNS[0]} ${STUDIO_TITLES[0]}`;
+}
+
+/** True if `name` is "<adjective> <noun> <studio title>" from the lists above. */
+export function isCreatorName(name: string): boolean {
+  const title = STUDIO_TITLES.find((t) => name.endsWith(` ${t}`));
+  return !!title && isArtName(name.slice(0, -(title.length + 1)));
+}
+
+export type NameKind = "collector" | "creator";
+export const randomName = (kind: NameKind, previous?: string) =>
+  kind === "creator" ? randomCreatorName(previous) : randomArtName(previous);

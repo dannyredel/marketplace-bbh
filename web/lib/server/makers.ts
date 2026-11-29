@@ -9,7 +9,7 @@ export async function getSessionUser() {
   return {
     id: claims.sub,
     email: typeof claims.email === "string" ? claims.email : null,
-    meta: (claims.user_metadata ?? {}) as { ref?: string; privacy_accepted_at?: string },
+    meta: (claims.user_metadata ?? {}) as { ref?: string; privacy_accepted_at?: string; display_name?: string },
   };
 }
 

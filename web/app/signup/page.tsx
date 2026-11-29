@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ui } from "@/lib/shared/ui";
 import { PhoneVerify } from "@/components/signup/phone-verify";
 import { NamePicker } from "@/components/signup/name-picker";
-import { randomArtName } from "@/lib/shared/art-names";
+import { randomName } from "@/lib/shared/art-names";
 import { signUp } from "./actions";
 
 export const metadata = { title: "Join the Studio" };
@@ -134,7 +134,7 @@ async function Signup({ searchParams }: Pick<PageProps<"/signup">, "searchParams
                 <span className={ui.label}>Your display name</span>
                 <span className="rounded-full bg-secondary-container px-space-sm py-0.5 font-label-sm text-label-sm text-on-secondary-container">Shown on Mecenas</span>
               </span>
-              <NamePicker initial={firstName()} />
+              <NamePicker initial={firstName(role === "artist" ? "creator" : "collector")} kind={role === "artist" ? "creator" : "collector"} followRole />
               <span className={ui.hint}>Like it? Keep it. If not, reroll as often as you like. Your real name and contact details stay private.</span>
             </div>
 
@@ -179,6 +179,6 @@ async function Signup({ searchParams }: Pick<PageProps<"/signup">, "searchParams
 }
 
 /** First suggested name, picked on the server for each visit (kept out of the component body: render purity). */
-function firstName() {
-  return randomArtName();
+function firstName(kind: "collector" | "creator") {
+  return randomName(kind);
 }
