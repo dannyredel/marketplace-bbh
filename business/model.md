@@ -1,6 +1,16 @@
 # Business models: long list, ranked
 
-Status: sketch for later evaluation. This weekend everything is free and no money passes through us (challenge rule).
+This weekend everything is free and no money passes through us (challenge rule).
+
+## Chosen path
+
+1. **Now: free for both sides** to build supply and learn what buyers ask for.
+2. **Next: promoted placement, paid per brief received** (#3 below). An artist only pays when a promoted slot brings a real brief, like Almedia's advertisers paying per completed action. It works before we handle payments.
+3. **Then: commission on each deal (#1) plus a small buyer service fee (#2)**, once quote → deposit → delivery runs through Mecenas (Stripe Connect). This is also what keeps deals on the platform, together with anonymity.
+
+**Rough unit economics (estimate, to validate):** typical commissions in our artists' price ranges are €300–800. At a 12% take rate, that's about €35–95 per deal; with a 5% buyer fee, about €50–135 per deal. Promoted placement at around €5–10 per brief received. The key numbers to learn next are brief → accept rate, accept → deal rate, and deals per artist per month.
+
+The long list below is how we got there.
 
 **Principle:** charge when value is almost certain, i.e. when a deal is happening, not before. Makers hate fixed fees when demand is uncertain.
 
