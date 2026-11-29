@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <main className="flex w-full flex-col">
       {/* Hero */}
-      <section className="relative w-full overflow-hidden bg-surface-container-lowest">
+      <section className="relative w-full overflow-hidden bg-surface-container-lowest/45">
         <div className="pointer-events-none absolute -top-32 left-1/2 h-[520px] w-[980px] -translate-x-1/2 rounded-full bg-gradient-to-b from-primary-fixed/40 via-surface-container-low/40 to-transparent blur-3xl" />
         <div className={`${wrap} relative z-10 flex flex-col items-center pb-24 pt-space-xl text-center md:pb-32`}>
           <div className="mb-space-md inline-flex items-center gap-2 rounded-full bg-surface-container-high px-3 py-1 font-label-md text-label-md uppercase tracking-wider text-on-surface-variant shadow-sm">
@@ -69,7 +69,7 @@ export default function Home() {
       </section>
 
       {/* How it works */}
-      <section className="w-full bg-surface-container-low py-space-xl">
+      <section className="w-full bg-surface-container-low/60 py-space-xl backdrop-blur-[2px]">
         <div className={wrap}>
           <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary">The process</span>
           <h2 className="mt-1 font-headline-lg text-headline-lg text-on-surface">How Mecenas works</h2>
@@ -110,7 +110,7 @@ async function HomeContent() {
   return (
     <>
       {/* Explore mediums */}
-      <section className="w-full overflow-hidden bg-surface py-space-xl">
+      <section className="w-full overflow-hidden bg-surface/35 py-space-xl">
         <div className={`${wrap} mb-space-md`}>
           <p className="mb-1 font-label-sm text-label-sm uppercase tracking-widest text-primary">Browse</p>
           <h2 className="font-headline-lg text-headline-lg text-on-surface">Explore by medium</h2>
@@ -142,7 +142,7 @@ async function HomeContent() {
       </section>
 
       {/* Artists */}
-      <section className="w-full bg-surface-container-low py-space-xl">
+      <section className="w-full bg-surface-container-low/60 py-space-xl backdrop-blur-[2px]">
         <div className={`${wrap} mb-space-lg flex items-end justify-between gap-4`}>
           <div>
             <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary">Meet the makers</span>
@@ -165,7 +165,7 @@ async function HomeContent() {
 
       {/* Latest work */}
       {pieces.length > 0 && (
-        <section className="w-full bg-surface py-space-xl">
+        <section className="w-full bg-surface/35 py-space-xl">
           <div className={`${wrap} mb-space-lg flex items-end justify-between gap-4`}>
             <div>
               <span className="font-label-sm text-label-sm uppercase tracking-widest text-primary">New on Mecenas</span>

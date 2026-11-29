@@ -128,6 +128,11 @@
   --text-body-lg--font-weight: 400;
 }
 
+:root {
+  /* Strength of the faded background photography (components/background-art.tsx). 0 = off. */
+  --bg-art-opacity: 0.38;
+}
+
 body {
   background: var(--color-background);
   color: var(--color-on-background);
