@@ -13,9 +13,9 @@
 | `website` | no | honeypot |
 
 - `200 { ok: true, answer, answered, forwarded }`. Gemini (`GEMINI_TEXT_MODEL`, default `gemini-flash-latest`) answers **only from the artist's profile, sheet, FAQ and pieces**; it never invents prices or dates, never shares contact details, never arranges payment.
-- If the facts don't answer it: `answered: false, forwarded: true` and a row in `maker_questions` (once per visitor per question per day).
+- If the facts don't answer it: `answered: false` (buyer is told to include it in their request) and a row in `maker_questions` (once per visitor per question per day, logging only).
 - `400 invalid_input` · `404 maker_unavailable` · `429 rate_limited` (40 per visitor per day) · `502` · `503 not_configured`
 - Logs `artist_question` (answered, forwarded, turn).
 
-## Questions inbox
-Open `maker_questions` show on the artist dashboard. **Answer** → saved, status `answered`, and appended to `commission_info.faq`, so the assistant answers it for everyone next time. **Dismiss** → status `dismissed`.
+## No questions inbox (decision, Dylan)
+Artists never message buyers: they only say yes/no to a request and give a price. When the sheet doesn't cover a question, the assistant says so and suggests the buyer includes it in their request (`answered: false`; the chat shows "Add it to your request"). The question is still logged in `maker_questions` as a signal of gaps in the sheet, but nobody is asked to answer it. `forwarded` is always `false` (kept for compatibility).

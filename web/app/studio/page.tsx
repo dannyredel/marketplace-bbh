@@ -1,5 +1,5 @@
 // Maker dashboard (Stitch: artist_dashboard_mecenas). No profile yet → onboarding form; otherwise the Stitch layout:
-// header, tabs (?tab=overview|portfolio|briefs|questions|info|profile), stat cards, incoming briefs, portfolio, get featured. Session reads sit inside <Suspense> (Next 16 Cache Components).
+// header, tabs (?tab=overview|portfolio|briefs|info|profile), stat cards, incoming briefs, portfolio, get featured. Session reads sit inside <Suspense> (Next 16 Cache Components).
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -14,7 +14,6 @@ import { InfoSheetForm } from "@/components/dashboard/info-sheet-form";
 import { parseCommissionInfo, completeness } from "@/lib/shared/commission-info";
 import { deletePiece } from "./actions";
 import { answerRequest } from "./request-actions";
-import { answerQuestion } from "./info-actions";
 
 export const metadata = { title: "Your studio" };
 
@@ -30,9 +29,6 @@ const MESSAGES: Record<string, string> = {
   "answered=decline": "Declined. We've let the buyer know kindly.",
   "error=answer": "That request was already answered or couldn't be updated.",
   "saved=info": "Information sheet saved. It's on your profile now.",
-  "saved=answered": "Answered. It's been added to your information sheet, so the assistant knows next time.",
-  "saved=dismissed": "Question dismissed.",
-  "error=answer_empty": "Please write an answer, or dismiss the question.",
 };
 
 export default function DashboardPage(props: PageProps<"/studio">) {
@@ -76,7 +72,7 @@ async function Dashboard({ searchParams }: PageProps<"/studio">) {
     );
   }
 
-  const [{ data: pieces }, { data: priv }, { data: makerCats }, { data: requests }, { data: questions }] = await Promise.all([
+  const [{ data: pieces }, { data: priv }, { data: makerCats }, { data: requests }] = await Promise.all([
     supabase.from("pieces").select("id, title, image_path, price, width_cm, height_cm, depth_cm, available, technique").eq("maker_id", maker.id).order("sort_order"),
     supabase.from("maker_private").select("name, contact_email, phone").eq("maker_id", maker.id).maybeSingle(),
     supabase.from("maker_categories").select("category_id").eq("maker_id", maker.id),
@@ -84,13 +80,6 @@ async function Dashboard({ searchParams }: PageProps<"/studio">) {
       .from("requests")
       .select("id, status, message, created_at, pieces(title, image_path), briefs(description, budget_band, deadline, generated_image_path, reference_image_paths)")
       .eq("maker_id", maker.id)
-      .order("created_at", { ascending: false })
-      .limit(20),
-    supabase
-      .from("maker_questions")
-      .select("id, question, created_at")
-      .eq("maker_id", maker.id)
-      .eq("status", "open")
       .order("created_at", { ascending: false })
       .limit(20),
   ]);
@@ -110,13 +99,12 @@ async function Dashboard({ searchParams }: PageProps<"/studio">) {
   const accepted = all.filter((r) => r.status === "accepted");
   const newThisWeek = all.filter((r) => isWithinDays(r.created_at, 7)).length;
   const pieceCount = pieces?.length ?? 0;
-  const openQuestions = questions ?? [];
   const catNames = new Map(categories.flatMap((t) => [t, ...t.children]).map((c) => [c.id, c.name]));
   const myCats = (makerCats ?? []).map((c) => catNames.get(c.category_id)).filter(Boolean) as string[];
 
   // Tab from ?tab=, or from what was just saved, so the artist lands where they were.
   const fromAction: Record<string, Tab> = {
-    "saved=info": "info", "saved=answered": "questions", "saved=dismissed": "questions", "error=answer_empty": "questions",
+    "saved=info": "info",
     "answered=accept": "briefs", "answered=decline": "briefs", "error=answer": "briefs", "saved=deleted": "portfolio",
     "saved=profile": "profile", "error=alias": "profile", "error=alias_taken": "profile", "error=save": "profile",
   };
@@ -124,7 +112,7 @@ async function Dashboard({ searchParams }: PageProps<"/studio">) {
     (TABS.find((t) => t.id === q.tab)?.id as Tab | undefined) ??
     Object.entries(q).map(([k, v]) => fromAction[`${k}=${v}`]).find(Boolean) ??
     (q.welcome === "1" ? "portfolio" : "overview");
-  const counts: Partial<Record<Tab, number>> = { briefs: pending.length, questions: openQuestions.length };
+  const counts: Partial<Record<Tab, number>> = { briefs: pending.length };
 
   const briefCard = (r: (typeof all)[number]) => {
     const imgs = r.briefs ? [r.briefs.generated_image_path, ...(r.briefs.reference_image_paths ?? [])].filter((p): p is string => !!p && signed.has(p)) : [];
@@ -290,8 +278,8 @@ async function Dashboard({ searchParams }: PageProps<"/studio">) {
             <StatCard label="New requests" value={pending.length} icon="mail" foot={["Waiting for you", `+${newThisWeek} this week`]} href="/studio?tab=briefs" />
             <StatCard label="Accepted commissions" value={accepted.length} icon="palette" foot={["Connected by email", `${all.length} requests in total`]} href="/studio?tab=briefs" />
             <StatCard label="Information sheet" value={`${sheetPct}%`} icon="description" progress={sheetPct}
-              foot={[openQuestions.length ? `${openQuestions.length} buyer question${openQuestions.length === 1 ? "" : "s"} to answer` : "No open questions", sheetPct < 100 ? "Fill in more →" : "Complete"]}
-              href={openQuestions.length ? "/studio?tab=questions" : "/studio?tab=info"} />
+              foot={["Our assistant answers buyers from it", sheetPct < 100 ? "Fill in more →" : "Complete"]}
+              href="/studio?tab=info" />
           </section>
 
           <section className="flex flex-col gap-space-md">
@@ -371,29 +359,6 @@ async function Dashboard({ searchParams }: PageProps<"/studio">) {
         </section>
       )}
 
-      {tab === "questions" && (
-        <section id="questions" className="flex flex-col gap-space-md">
-          <h2 className="font-headline-md text-headline-md text-on-surface">Questions from buyers</h2>
-          <p className={ui.hint}>
-            Our assistant couldn&apos;t answer these from your information sheet. Answer once and it&apos;s added to your
-            sheet, so the assistant can answer it for everyone after.
-          </p>
-          {openQuestions.length === 0 && <p className={`${ui.card} ${ui.hint}`}>No open questions. The assistant is answering everything from your sheet.</p>}
-          {openQuestions.map((qn) => (
-            <form key={qn.id} action={answerQuestion} className={`${ui.card} flex flex-col gap-space-sm`}>
-              <input type="hidden" name="id" value={qn.id} />
-              <span className={ui.label}>Asked {timeAgo(qn.created_at)}</span>
-              <p className="font-body-lg text-body-lg text-on-surface">“{qn.question}”</p>
-              <textarea name="answer" rows={2} maxLength={1200} placeholder="Your answer" className={ui.input} />
-              <div className="flex gap-space-sm">
-                <button name="action" value="answer" className={ui.primary}>Answer</button>
-                <button name="action" value="dismiss" className={ui.secondary}>Dismiss</button>
-              </div>
-            </form>
-          ))}
-        </section>
-      )}
-
       {tab === "info" && (
         <section id="info-sheet" className="flex flex-col gap-space-md">
           <h2 className="font-headline-md text-headline-md text-on-surface">Information sheet</h2>
@@ -420,12 +385,11 @@ async function Dashboard({ searchParams }: PageProps<"/studio">) {
   );
 }
 
-type Tab = "overview" | "portfolio" | "briefs" | "questions" | "info" | "profile";
+type Tab = "overview" | "portfolio" | "briefs" | "info" | "profile";
 const TABS: { id: Tab; label: string }[] = [
   { id: "overview", label: "Overview" },
   { id: "portfolio", label: "Portfolio" },
   { id: "briefs", label: "Briefs" },
-  { id: "questions", label: "Questions" },
   { id: "info", label: "Info sheet" },
   { id: "profile", label: "Profile" },
 ];

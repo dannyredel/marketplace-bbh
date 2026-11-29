@@ -1,5 +1,7 @@
 // "Ask about this artist": answers buyer questions from the artist's profile + information sheet only.
-// Unanswerable questions are forwarded to the artist (maker_questions) and, once answered, join the sheet's FAQ.
+// The artist never messages buyers: what the sheet doesn't cover, the buyer puts in their request, and the artist
+// takes it into account when they say yes/no and give a price. Unanswered questions are only logged
+// (maker_questions) as a signal of gaps in the sheet; nobody is asked to reply to them.
 import { createAdminSupabase } from "@/lib/server/supabase";
 import { generateJson } from "@/lib/server/gemini";
 import { SHEET_QUESTIONS, parseCommissionInfo } from "@/lib/shared/commission-info";
@@ -72,7 +74,7 @@ function systemPrompt(alias: string, facts: string) {
 
 Answer the buyer's question using ONLY the facts below. Rules:
 - If the facts answer the question, answer it warmly and briefly (max 80 words), in the buyer's language.
-- If the facts do NOT answer it (or only partly), do not guess, estimate or invent anything (no prices, dates, sizes or policies that aren't written below). Say you don't know yet and that you've passed the question to ${alias}, who will add the answer to their profile. Set "answered" to false.
+- If the facts do NOT answer it (or only partly), do not guess, estimate or invent anything (no prices, dates, sizes or policies that aren't written below). Say briefly that ${alias}'s information doesn't cover this yet, and suggest the buyer includes it in their request: ${alias} replies to every request with yes or no and a price, and will take it into account. Do not say you will pass the question on. Set "answered" to false.
 - Never share or ask for contact details (email, phone, social handles beyond those listed) and never arrange payment. To go ahead, the buyer sends a request or brief on Mecenas; the artist then replies with yes/no and a quote.
 - Speak about the artist in the third person. You are not the artist.
 
@@ -101,8 +103,10 @@ export async function askAboutMaker(makerId: string, question: string, history: 
   const answered = res.data.answered !== false && !!answer;
   return {
     ok: true,
-    answer: answer || `I don't know that yet, so I've passed your question to ${facts.maker.alias}.`,
+    answer:
+      answer ||
+      `${facts.maker.alias}'s information doesn't cover that yet. Add it to your request: ${facts.maker.alias} replies with yes or no and a price, and will take it into account.`,
     answered,
-    forwarded: !answered,
+    forwarded: false, // kept for API compatibility; nothing is forwarded to the artist any more
   };
 }

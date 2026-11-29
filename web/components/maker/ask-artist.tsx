@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { ui } from "@/lib/shared/ui";
 import { VoiceButton } from "@/components/voice/voice-button";
 
-type Turn = { role: "buyer" | "assistant"; text: string; forwarded?: boolean };
+type Turn = { role: "buyer" | "assistant"; text: string; unanswered?: boolean };
 
 const ERRORS: Record<string, string> = {
   rate_limited: "You've asked a lot of questions today. Send a request and the artist will reply directly.",
@@ -37,7 +37,7 @@ export function AskArtist({ makerId, alias, suggestions = [] }: { makerId: strin
         body: JSON.stringify({ question: q, history }),
       });
       const data = await res.json();
-      if (data.ok) setTurns((t) => [...t, { role: "assistant", text: data.answer, forwarded: data.forwarded }]);
+      if (data.ok) setTurns((t) => [...t, { role: "assistant", text: data.answer, unanswered: data.answered === false }]);
       else setError(ERRORS[data.error] ?? ERRORS.default);
     } catch {
       setError(ERRORS.default);
@@ -54,7 +54,7 @@ export function AskArtist({ makerId, alias, suggestions = [] }: { makerId: strin
         <div>
           <h2 className="font-headline-sm text-headline-sm text-on-surface">Ask about {alias}</h2>
           <p className={ui.hint}>
-            Our assistant answers from {alias}&apos;s own information sheet. Anything it can&apos;t answer goes to {alias}.
+            Our assistant answers from {alias}&apos;s own information sheet. Anything else, just include it in your request.
           </p>
         </div>
       </div>
@@ -78,10 +78,10 @@ export function AskArtist({ makerId, alias, suggestions = [] }: { makerId: strin
                 }`}
               >
                 {t.text}
-                {t.forwarded && (
-                  <span className="mt-1 flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant">
-                    <span className="material-symbols-outlined text-[14px]">outgoing_mail</span>Passed on to {alias}
-                  </span>
+                {t.unanswered && (
+                  <a href="#request" className="mt-1 flex items-center gap-1 font-label-md text-label-md text-primary hover:underline">
+                    <span className="material-symbols-outlined text-[14px]">edit_note</span>Add it to your request
+                  </a>
                 )}
               </div>
             </div>

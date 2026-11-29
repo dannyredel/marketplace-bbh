@@ -17,9 +17,9 @@ export function InfoSheetForm({ info }: { info: CommissionInfo }) {
           <div className="h-full rounded-full bg-primary transition-all" style={{ width: `${pct}%` }} />
         </div>
         <p className={ui.hint}>
-          Buyers ask our assistant about you before they commission. It answers only from this sheet, so the more you
-          fill in, the fewer messages you get. Questions it can&apos;t answer come to you below, and your answers are
-          added here automatically.
+          Buyers ask our assistant about you before they commission, and it answers only from this sheet. You never
+          message buyers: anything the sheet doesn&apos;t cover, they include in their request, and you take it into
+          account when you say yes or no and give your price. The more you fill in, the better the requests you get.
         </p>
       </div>
 
@@ -41,8 +41,8 @@ export function InfoSheetForm({ info }: { info: CommissionInfo }) {
 
       {info.faq.length > 0 && (
         <section className={`${ui.card} flex flex-col gap-space-md`}>
-          <h3 className="font-headline-sm text-headline-sm text-on-surface">Answers to buyer questions</h3>
-          <p className={ui.hint}>Added from questions you answered. Edit them, or clear an answer to remove it.</p>
+          <h3 className="font-headline-sm text-headline-sm text-on-surface">Extra answers</h3>
+          <p className={ui.hint}>Earlier answers the assistant also uses. Edit them, or clear an answer to remove it.</p>
           {info.faq.map((f, i) => (
             <label key={i} className="flex flex-col gap-space-xs">
               <span className={ui.label}>{f.q}</span>
