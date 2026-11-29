@@ -6,6 +6,7 @@ import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/server/supabase";
 import { getTracking, logEvent } from "@/lib/server/tracking";
 import { ROLE_COOKIE, type Role } from "@/lib/server/roles";
+import { isArtName } from "@/lib/shared/art-names";
 
 export async function signUp(formData: FormData) {
   const role: Role = formData.get("role") === "artist" ? "artist" : "buyer";
@@ -13,7 +14,8 @@ export async function signUp(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const back = `&role=${role}`;
 
-  if (!alias) redirect(`/signup?error=alias${back}`);
+  // Names are generated, not typed: only accept a name from the generator's word lists.
+  if (!alias || !isArtName(alias)) redirect(`/signup?error=alias${back}`);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) redirect(`/signup?error=email${back}`);
   if (formData.get("privacy") !== "on") redirect(`/signup?error=privacy${back}`);
   if (formData.get("website")) redirect("/signup?sent=1"); // honeypot

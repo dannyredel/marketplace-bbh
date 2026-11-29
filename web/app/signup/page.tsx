@@ -4,12 +4,14 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { ui } from "@/lib/shared/ui";
 import { PhoneVerify } from "@/components/signup/phone-verify";
+import { NamePicker } from "@/components/signup/name-picker";
+import { randomArtName } from "@/lib/shared/art-names";
 import { signUp } from "./actions";
 
 export const metadata = { title: "Join the Studio" };
 
 const ERRORS: Record<string, string> = {
-  alias: "Please choose a display name.",
+  alias: "Please pick a display name.",
   email: "Please enter a valid email address.",
   privacy: "Please accept the privacy note to continue.",
   send: "We couldn't send the email. Please try again in a minute.",
@@ -127,14 +129,14 @@ async function Signup({ searchParams }: Pick<PageProps<"/signup">, "searchParams
               </span>
             </div>
 
-            <label className="flex flex-col gap-space-xs">
+            <div className="flex flex-col gap-space-xs">
               <span className="flex items-center justify-between">
-                <span className={ui.label}>Display name</span>
+                <span className={ui.label}>Your display name</span>
                 <span className="rounded-full bg-secondary-container px-space-sm py-0.5 font-label-sm text-label-sm text-on-secondary-container">Shown on Mecenas</span>
               </span>
-              <input name="alias" required maxLength={80} placeholder="e.g. Studio Vesper or your first name" className={ui.input} />
-              <span className={ui.hint}>Your real name and contact details stay private.</span>
-            </label>
+              <NamePicker initial={firstName()} />
+              <span className={ui.hint}>Like it? Keep it. If not, reroll as often as you like. Your real name and contact details stay private.</span>
+            </div>
 
             <label className="flex flex-col gap-space-xs">
               <span className={ui.label}>Email</span>
@@ -174,4 +176,9 @@ async function Signup({ searchParams }: Pick<PageProps<"/signup">, "searchParams
       </section>
     </form>
   );
+}
+
+/** First suggested name, picked on the server for each visit (kept out of the component body: render purity). */
+function firstName() {
+  return randomArtName();
 }
