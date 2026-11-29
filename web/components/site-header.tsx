@@ -18,11 +18,12 @@ export function SiteHeader() {
           <Link href="/" className="font-headline-sm text-headline-sm tracking-tight text-on-surface">
             Mecenas
           </Link>
-          <nav className="flex items-center">
+          <nav className="flex items-center gap-1 md:gap-space-sm">
             <Link href="/brief" className={quiet} title="Commission a piece">
               <span className={icon}>brush</span>
               <span className={label}>Commission a piece</span>
             </Link>
+            <MyRequests />
           </nav>
         </div>
         <div className="flex items-center gap-1 md:gap-space-sm">
@@ -47,7 +48,6 @@ function MyRequests() {
 function SignedOutLinks() {
   return (
     <>
-      <MyRequests />
       <Link href="/studio/join" className={quiet} title="Create an artist profile">
         <span className={icon}>palette</span>
         <span className={label}>Create an artist profile</span>
@@ -72,7 +72,6 @@ async function AccountLinks() {
           <span className={label}>Admin</span>
         </Link>
       )}
-      <MyRequests />
       {maker ? (
         <Link href="/mode?to=studio" className={quiet} title="Same account, artist view">
           <span className={icon}>swap_horiz</span>
