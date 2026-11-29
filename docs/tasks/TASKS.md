@@ -66,7 +66,9 @@ Source: [../../research/2026-11-28-bandit-maker-ranking.md](../../research/2026-
 - [x] Pitch chart `research/img/msprt_peeking.png` (simulated A/A peeking; show next to the real readout, labelled separately) — Daniel — done
 
 ## Next (after the experimentation work)
-- [ ] Experiments console: list, detail with chart over time, start/stop + weights (registry to a Supabase table). Plan: build-plan §11 — Daniel — todo
+- [x] Experiments console: list, detail with chart over time + simulated replays, start/stop + split presets with change log — Daniel — done
+- [ ] Apply migration `20261129020000_experiment_settings.sql` (`npx supabase db push`); until then console controls are read-only — Daniel — todo
+- [ ] Buyer-side learning (picks, profile views) + 2-3 tap intake + weights in Supabase. Plan: build-plan §11b — Daniel (+ Dylan for intake UI) — todo
 - [ ] Demo mode: per-viewer switch, example artists only in demo, no emails to examples. Plan: build-plan §12b — Daniel (server, seed) + Dylan (toggle, badge, banner) — todo
 - [ ] Exclude `is_example` makers from live suggestions (needed before any seeding) — Daniel — todo
 

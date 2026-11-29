@@ -31,23 +31,37 @@ export type Readout = {
   hi: number | null;
   pValue: number; // always valid: running minimum of 1/Lambda over every look
   status: "not enough data" | "keep running" | "treatment better" | "control better";
+  path: PathPoint[]; // the readout after each look (downsampled), for the chart over time
 };
 
+export type PathPoint = { units: number; at?: string; theta: number; lo: number; hi: number; p: number; rateA: number; rateB: number };
+
 /** Sequential readout over units in time order. arm 0 = control, 1 = treatment; y = 0/1. Looks after every unit. */
-export function sequentialReadout(units: { arm: 0 | 1; y: number }[], tau = 0.1, alpha = 0.05, higherIsBetter = true): Readout {
+export function sequentialReadout(
+  units: { arm: 0 | 1; y: number; at?: string }[],
+  tau = 0.1,
+  alpha = 0.05,
+  higherIsBetter = true,
+  maxPoints = 160,
+): Readout {
   const s: [number, number] = [0, 0];
   const n: [number, number] = [0, 0];
   let p = 1;
   let last: MsprtStep | null = null;
-  for (const u of units) {
+  const all: PathPoint[] = [];
+  for (let i = 0; i < units.length; i++) {
+    const u = units[i];
     s[u.arm] += u.y;
     n[u.arm] += 1;
     const step = msprtStep(s[0], n[0], s[1], n[1], tau, alpha);
     if (step) {
       p = Math.min(p, step.invLambda);
       last = step;
+      all.push({ units: i + 1, at: u.at, theta: step.theta, lo: step.lo, hi: step.hi, p, rateA: s[0] / n[0], rateB: s[1] / n[1] });
     }
-  }
+ }
+  const every = Math.max(1, Math.ceil(all.length / maxPoints));
+  const path = all.filter((_, i) => i % every === 0 || i === all.length - 1);
   let status: Readout["status"] = last ? "keep running" : "not enough data";
   if (last && p < alpha) status = (last.theta > 0) === higherIsBetter ? "treatment better" : "control better";
   return {
@@ -59,6 +73,7 @@ export function sequentialReadout(units: { arm: 0 | 1; y: number }[], tau = 0.1,
     hi: last?.hi ?? null,
     pValue: p,
     status,
+    path,
   };
 }
 
