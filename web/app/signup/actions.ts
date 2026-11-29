@@ -1,0 +1,45 @@
+"use server";
+// Sign up: role (collector or creator), display name, email (+ phone, verified by SMS once Vonage is wired in).
+// Same account model as /login: one email = one login via a magic link; the role decides where the link lands.
+import { cookies, headers } from "next/headers";
+import { redirect } from "next/navigation";
+import { createServerSupabase } from "@/lib/server/supabase";
+import { getTracking, logEvent } from "@/lib/server/tracking";
+import { ROLE_COOKIE, type Role } from "@/lib/server/roles";
+
+export async function signUp(formData: FormData) {
+  const role: Role = formData.get("role") === "artist" ? "artist" : "buyer";
+  const alias = String(formData.get("alias") ?? "").trim().slice(0, 80);
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const back = `&role=${role}`;
+
+  if (!alias) redirect(`/signup?error=alias${back}`);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) redirect(`/signup?error=email${back}`);
+  if (formData.get("privacy") !== "on") redirect(`/signup?error=privacy${back}`);
+  if (formData.get("website")) redirect("/signup?sent=1"); // honeypot
+
+  // Phone verification (Vonage Verify): the form posts the verified phone + request id once that step exists.
+  // Until then the phone is optional and nothing is stored as verified.
+
+  const h = await headers();
+  const origin = h.get("origin") ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
+  const { ref, anonId } = await getTracking();
+  (await cookies()).set(ROLE_COOKIE, role, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
+
+  const next = role === "buyer" ? "/account" : "/studio";
+  const supabase = await createServerSupabase();
+  const { error } = await supabase.auth.signInWithOtp({
+    email,
+    options: {
+      emailRedirectTo: `${origin}/auth/callback?next=${next}`,
+      data: { privacy_accepted_at: new Date().toISOString(), ref, first_role: role, display_name: alias },
+    },
+  });
+  if (error) {
+    console.error("signup signInWithOtp failed", error.message);
+    redirect(`/signup?error=send${back}`);
+  }
+
+  await logEvent({ name: "signup_started", anon_id: anonId, ref, side: role === "buyer" ? "buyer" : "maker", properties: { via: "signup" } });
+  redirect(`/signup?sent=1${back}`);
+}
