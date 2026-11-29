@@ -14,7 +14,7 @@ export const SHEET: SheetSection[] = [
     questions: [
       { id: "price_guide", long: true, label: "How do you price a commission?", hint: "e.g. from €250 for A3, €450 for 60 × 80 cm; what changes the price" },
       { id: "sizes", label: "What sizes can you make?", hint: "Smallest and largest, or standard sizes you work in" },
-      { id: "deposit", label: "Do you ask for a deposit?", hint: "e.g. 30% to start, the rest on delivery. Payment is agreed directly with the buyer." },
+      { id: "deposit", label: "Do you ask for a deposit?", hint: "e.g. 30% to start, the rest on delivery. Never add contact or bank details here." },
     ],
   },
   {

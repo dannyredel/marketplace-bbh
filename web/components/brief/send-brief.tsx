@@ -16,7 +16,7 @@ export type BriefDraft = {
   inputMode: "form" | "voice";
 };
 
-type Suggestion = {
+export type Suggestion = {
   id: string; alias: string; slug: string; district: string | null; priceRange: string | null;
   image: string | null; reason: string; verified: boolean;
 };
@@ -40,9 +40,10 @@ const ERRORS: Record<string, string> = {
   server: "Something went wrong on our side. Please try again in a minute.",
 };
 
-export function SendBrief({ draft }: { draft: BriefDraft }) {
-  const [suggestions, setSuggestions] = useState<Suggestion[] | null>(null);
-  const [picked, setPicked] = useState<string[]>([]);
+export function SendBrief({ draft, preselected = null }: { draft: BriefDraft; preselected?: Suggestion | null }) {
+  // From an artist's page: that artist is already chosen; "Suggest more artists" can add others.
+  const [suggestions, setSuggestions] = useState<Suggestion[] | null>(preselected ? [preselected] : null);
+  const [picked, setPicked] = useState<string[]>(preselected ? [preselected.id] : []);
   const [state, setState] = useState<"idle" | "finding" | "sending" | "sent">("idle");
   const [sentTo, setSentTo] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -59,8 +60,10 @@ export function SendBrief({ draft }: { draft: BriefDraft }) {
       });
       const data = await res.json();
       if (data.ok) {
-        setSuggestions(data.makers);
-        setPicked(data.makers.slice(0, MAX_PICK).map((m: Suggestion) => m.id));
+        const found: Suggestion[] = data.makers.filter((m: Suggestion) => m.id !== preselected?.id);
+        const list = preselected ? [preselected, ...found] : found;
+        setSuggestions(list);
+        setPicked(preselected ? [preselected.id] : list.slice(0, MAX_PICK).map((m) => m.id));
       } else setError(ERRORS[data.error] ?? ERRORS.server);
     } catch {
       setError(ERRORS.server);
@@ -130,6 +133,15 @@ export function SendBrief({ draft }: { draft: BriefDraft }) {
           with yes or no and a quote. A preview image is optional.
         </p>
       </div>
+
+      {preselected && suggestions?.length === 1 && (
+        <div className="flex flex-wrap items-center gap-space-sm">
+          <span className={ui.hint}>Sending to {preselected.alias}. You can add up to {MAX_PICK - 1} more artists.</span>
+          <button type="button" onClick={find} disabled={!ready || state === "finding"} className={ui.secondary}>
+            {state === "finding" ? "Finding artists…" : "Suggest more artists"}
+          </button>
+        </div>
+      )}
 
       {!suggestions && (
         <div>
@@ -205,14 +217,14 @@ export function SendBrief({ draft }: { draft: BriefDraft }) {
               <input type="checkbox" name="privacy" required className="mt-1 accent-[#4A5D3E]" />
               <span>
                 I agree to the <Link href="/privacy" className="text-primary underline">privacy note</Link>. My email is
-                only shared with an artist if they accept my brief.
+                never shown to the artist.
               </span>
             </label>
             <div className="flex flex-wrap items-center gap-space-md">
               <button type="submit" disabled={picked.length === 0 || state === "sending"} className={ui.primary}>
                 {state === "sending" ? "Sending…" : `Send brief to ${picked.length} artist${picked.length === 1 ? "" : "s"}`}
               </button>
-              <span className={ui.hint}>Payment, if any, is agreed directly between you and the artist.</span>
+              <span className={ui.hint}>You stay anonymous: the artist only sees your brief, never your name or email.</span>
             </div>
           </form>
         </>

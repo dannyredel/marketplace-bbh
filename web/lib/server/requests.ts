@@ -1,9 +1,12 @@
-// The match flow: buyer request → maker accepts/declines (signed email links) → match (M1) + intro email to both.
+// The match flow: buyer brief → maker accepts/declines (signed email links) → match (M1).
+// ANONYMOUS ALWAYS: collector and creator never see each other's name, email or phone, and emails never let them
+// reply to each other (no reply-to the other side). Only Mecenas talks to each side.
 // All writes use the admin client (server only); RLS blocks clients from writing these tables directly.
 import { createAdminSupabase } from "@/lib/server/supabase";
 import { sendEmail } from "@/lib/server/email";
 import { signedRequestLink, type RequestAction } from "@/lib/server/signed-links";
 import { logEvent } from "@/lib/server/tracking";
+import { redactContacts } from "@/lib/shared/no-contact";
 
 export type RequestSource = "suggestion" | "search" | "profile" | "piece";
 
@@ -38,7 +41,7 @@ async function makerEmail(admin: ReturnType<typeof createAdminSupabase>, makerId
 export async function createRequest(input: NewRequestInput, origin: string): Promise<NewRequestResult> {
   const email = input.buyerEmail.trim().toLowerCase();
   const name = input.buyerName.trim().slice(0, 100);
-  const message = input.message.trim().slice(0, 2000);
+  const message = redactContacts(input.message.trim()).slice(0, 2000); // no contact details in briefs
   if (!EMAIL_RE.test(email)) return { ok: false, error: "invalid_email" };
   if (!input.privacyAccepted) return { ok: false, error: "privacy" };
   if (!name || !message) return { ok: false, error: "invalid_input" };
@@ -111,24 +114,24 @@ export async function createRequest(input: NewRequestInput, origin: string): Pro
 
   const to = await makerEmail(admin, maker.id, maker.user_id);
   if (to) {
-    const firstName = name.split(/\s+/)[0];
+    // The collector stays anonymous: no name, no email, no way to reply to them.
     await sendEmail({
       to,
-      subject: `New request from ${firstName}${pieceTitle ? ` about "${pieceTitle}"` : ""}`,
+      subject: `New brief on Mecenas${pieceTitle ? ` about "${pieceTitle}"` : ""}`,
       text: [
         `Hi ${maker.alias},`,
         ``,
-        `${firstName} would like to work with you${pieceTitle ? ` and asked about "${pieceTitle}"` : ""}:`,
+        `A collector sent you a brief${pieceTitle ? ` about "${pieceTitle}"` : ""}:`,
         ``,
         `"${message}"`,
         ``,
-        `Interested? Accept and we'll introduce you to each other by email:`,
+        `Yes, I'd like to make this:`,
         signedRequestLink(origin, request.id, "accept"),
         ``,
-        `Not for you? Decline (we'll let them know kindly):`,
+        `Not for me (we'll let them know kindly):`,
         signedRequestLink(origin, request.id, "decline"),
         ``,
-        `Their contact details are shared only if you accept.`,
+        `Collectors and creators stay anonymous on Mecenas. Everything about this commission goes through Mecenas.`,
       ].join("\n"),
     });
   } else {
@@ -198,7 +201,7 @@ export async function respondToRequest(requestId: string, action: RequestAction,
       : Promise.resolve({ data: null }),
   ]);
   if (!maker || !buyer) return { ok: false, error: "server" };
-  const buyerName = buyer.name || "there";
+  const buyerName = buyer.name || "there"; // only used in emails TO the buyer, never shown to the creator
   const about = piece?.title ? ` about "${piece.title}"` : "";
 
   if (action === "decline") {
@@ -210,7 +213,7 @@ export async function respondToRequest(requestId: string, action: RequestAction,
         ``,
         `${maker.alias} isn't able to take on your request${about} right now. That's usually about timing, not your idea.`,
         ``,
-        `Other Berlin makers might be a great fit: ${origin}`,
+        `Other Berlin artists might be a great fit: ${origin}/brief`,
       ].join("\n"),
     });
     await logEvent({ name: "request_declined", side: "maker", ref: updated.ref, entity_type: "request", entity_id: updated.id });
@@ -229,39 +232,35 @@ export async function respondToRequest(requestId: string, action: RequestAction,
   if (updated.brief_id) await admin.from("briefs").update({ status: "matched" }).eq("id", updated.brief_id);
 
   const makerTo = await makerEmail(admin, maker.id, maker.user_id);
-  const nextStep = "A good next step: a 15-minute call or a studio visit to talk about the piece, size, timing and price.";
-  const noMoney = "Any payment is agreed directly between you two; we never handle money.";
-
+  // No introduction and no contact details either way: Mecenas carries the commission from here.
   await Promise.all([
     sendEmail({
       to: buyer.email,
-      replyTo: makerTo ?? undefined,
-      subject: `${maker.alias} accepted your request`,
+      subject: `${maker.alias} accepted your brief`,
       text: [
         `Hi ${buyerName},`,
         ``,
-        `Good news: ${maker.alias} would like to hear more about your request${about}.`,
+        `Good news: ${maker.alias} would like to make your piece${about}.`,
         ``,
-        makerTo ? `You can reach them at ${makerTo} (or just reply to this email).` : `They will get in touch with you by email.`,
+        `Their price and next steps come to you through Mecenas. You can follow your briefs under "My requests": ${origin}/account`,
         ``,
-        nextStep,
-        noMoney,
+        `For everyone's privacy, artists and collectors stay anonymous on Mecenas and contact details are never shared.`,
       ].join("\n"),
     }),
     makerTo
       ? sendEmail({
           to: makerTo,
-          replyTo: buyer.email,
-          subject: `You're connected with ${buyerName}`,
+          subject: `You accepted a brief on Mecenas`,
           text: [
             `Hi ${maker.alias},`,
             ``,
-            `Thanks for accepting. Here's how to reach ${buyerName}: ${buyer.email} (or just reply to this email).`,
+            `Thanks for accepting this brief${about}:`,
             ``,
-            `Their request: "${updated.message ?? ""}"`,
+            `"${updated.message ?? ""}"`,
             ``,
-            nextStep,
-            noMoney,
+            `The next step is your price, through Mecenas. Your studio: ${origin}/studio`,
+            ``,
+            `The collector stays anonymous and contact details are never shared, so please keep everything on Mecenas.`,
           ].join("\n"),
         })
       : Promise.resolve(false),

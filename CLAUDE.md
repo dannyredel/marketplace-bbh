@@ -16,6 +16,8 @@ The team drops raw input into `_inbox/`. When asked to process the inbox (or whe
 
 No spam, no paid ads, no rewarding signups, privacy note on signup, no holding money, everything built this weekend.
 
+**Anonymity rule (Dylan, non-negotiable):** a collector can reach a creator **only with a brief** (`/brief` → `POST /api/briefs`). Both sides stay anonymous in every scenario: never show, email or exchange names, emails, phone numbers, websites, social handles or any other contact details between them; no reply-to the other side in emails; no direct message forms. All free text one side writes and the other sees goes through `redactContacts()` (`web/lib/shared/no-contact.ts`).
+
 ## Layout and ownership
 
 **Working mode (from Sat night, testing phase): full-stack by feature.** Either of us can change any folder; a fix touches the page *and* the code behind it in one PR. Split work by feature (e.g. "Dylan: brief flow, Daniel: dashboard"), not by layer, and say who is on what at each sync. Pull `main` often, keep PRs small.

@@ -5,19 +5,19 @@ export const metadata = { title: "FAQ" };
 
 const BUYERS: [string, React.ReactNode][] = [
   ["What is Mecenas?", "A marketplace for commissioning original work from independent Berlin artists and makers: paintings, ceramics, textiles, furniture, jewellery and more. Everything is made by hand."],
-  ["How do I commission a piece?", <>Find a piece you like and send the artist a request, or <Link href="/brief" className="text-primary underline">describe your idea</Link> (typed or spoken) and we suggest artists who fit. The artist accepts or declines; if they accept, we introduce you by email.</>],
-  ["What does it cost?", "Asking is free. The artist sets the price and you agree it directly with them. Mecenas doesn't charge buyers anything this season."],
-  ["How do I pay?", "Directly to the artist, in the way you agree together. Mecenas never holds your money."],
+  ["How do I commission a piece?", <><Link href="/brief" className="text-primary underline">Send a brief</Link>: describe your idea (typed or spoken), and send it to an artist you like or to artists we suggest. The artist replies with yes or no and a price. You both stay anonymous and everything goes through Mecenas.</>],
+  ["What does it cost?", "Sending a brief is free. The artist sets the price and answers through Mecenas. Mecenas doesn't charge buyers anything this season."],
+  ["How do I pay?", "The artist's price comes to you through Mecenas, and you never need their contact details. Paying through Mecenas is coming soon; nothing is charged on the site this season."],
   ["What is the AI sketch in a brief?", "A quick visual of your idea, so the artist sees what you mean. It's a starting point for the conversation, not the artwork: the artist makes the real piece by hand."],
-  ["Do I need an account?", <>No. You can send a request with just your name and email. With an account (<Link href="/login" className="text-primary underline">sign in</Link>, no password) you can see all your requests and their status in one place.</>],
-  ["Who sees my contact details?", "Only the artist, and only after they accept your request. We never sell your data."],
+  ["Do I need an account?", <>No. You can send a brief with just your first name and email (never shown to the artist). With an account (<Link href="/login" className="text-primary underline">sign in</Link>, no password) you can see all your requests and their status in one place.</>],
+  ["Who sees my contact details?", "Nobody. Artists and collectors stay anonymous to each other and only see display names; everything goes through Mecenas. We never sell your data."],
 ];
 
 const ARTISTS: [string, React.ReactNode][] = [
   ["Who can join?", "Independent Berlin artists and makers who make their work by hand and take commissions or sell originals. We review every profile before it goes live. No AI-generated work."],
   ["How long does it take to set up?", <>About 5 minutes. <Link href="/studio/join" className="text-primary underline">Sign in as an artist</Link>, fill in your profile, then import pieces from your own website or upload a few photos.</>],
-  ["Does it cost anything?", "No fees this season. You keep your clients and agree prices directly with them."],
-  ["Do I have to accept every request?", "No. You see each request first and accept or decline it. Your email is only shared with a buyer after you accept."],
+  ["Does it cost anything?", "No fees this season. You set your prices; collectors stay anonymous and everything goes through Mecenas."],
+  ["Do I have to accept every request?", "No. You see each brief first and say yes or no. Your contact details are never shared with collectors."],
   ["I already have a website and Instagram. Why Mecenas?", "We bring you people who are actively looking to commission something, with a clear brief. Your profile links back to your own site."],
   ["Can I also buy on Mecenas?", "Yes. It's one account: use “Switch to Collector” in your studio to see the marketplace as a buyer."],
   ["How do I delete my data?", "Reply to any email from us and we delete your profile and data."],

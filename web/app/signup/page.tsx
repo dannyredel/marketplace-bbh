@@ -25,7 +25,7 @@ const ROLES = [
     title: "Collector",
     kicker: "I'm looking for art",
     text: "Commission one-of-a-kind paintings, ceramics, textiles and design directly from independent Berlin artists.",
-    points: [["verified", "Every artist reviewed before going live"], ["handshake", "Agree the price directly with the artist"]],
+    points: [["verified", "Every artist reviewed before going live"], ["handshake", "Stay anonymous, everything through Mecenas"]],
   },
   {
     id: "artist",
@@ -33,7 +33,7 @@ const ROLES = [
     title: "Creator",
     kicker: "I'm an artist",
     text: "Open your own digital studio, receive briefs that fit your work, and decide on every request yourself.",
-    points: [["forum", "Our assistant answers buyer questions for you"], ["payments", "Your price, paid to you directly"]],
+    points: [["forum", "Our assistant answers buyer questions for you"], ["payments", "You set your price, collectors stay anonymous"]],
   },
 ] as const;
 
@@ -154,8 +154,8 @@ async function Signup({ searchParams }: Pick<PageProps<"/signup">, "searchParams
               </p>
               <ul className="flex list-disc flex-col gap-1 pl-space-md font-body-sm text-body-sm text-on-surface">
                 <li>Your email and phone number are never shown on Mecenas.</li>
-                <li>Artists and collectors see each other&apos;s display name; contact details are shared only when both agree.</li>
-                <li>Payment is agreed directly between you and the artist. Mecenas never holds your money.</li>
+                <li>Artists and collectors only ever see each other&apos;s display name. Contact details are never shared.</li>
+                <li>Everything about a commission goes through Mecenas. Mecenas never holds your money.</li>
               </ul>
             </div>
 

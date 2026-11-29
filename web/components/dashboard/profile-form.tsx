@@ -108,7 +108,7 @@ export function ProfileForm({ maker, priv, defaultEmail, defaultAlias, categorie
 
       <section className={`${ui.card} flex flex-col gap-space-md`}>
         <h2 className="font-headline-sm text-headline-sm text-on-surface">Private details</h2>
-        <p className={ui.hint}>Never shown publicly. Your email is only shared with a buyer after you accept their request.</p>
+        <p className={ui.hint}>Never shown publicly and never shared with collectors.</p>
         <div className="grid grid-cols-1 gap-space-md sm:grid-cols-3">
           <Field label="Full name">
             <input name="name" defaultValue={priv?.name ?? ""} className={ui.input} autoComplete="name" />

@@ -17,7 +17,7 @@ export default function PrivacyPage() {
         </li>
         <li>
           <strong>Who sees it:</strong> your email and phone are never shown publicly. A maker only sees what you
-          asked for; contact details are shared only once both sides agree.
+          asked for. Artists and buyers stay anonymous to each other: contact details are never shared, and everything goes through Mecenas.
         </li>
         <li>
           <strong>AI:</strong> descriptions and voice notes may be processed by AI services to structure your request

@@ -26,7 +26,7 @@ async function RespondBody({ params, searchParams }: PageProps<"/r/[id]/[action]
     return accept ? (
       <>
         <h1 className="text-3xl font-semibold">You&apos;re connected 🎉</h1>
-        <p>We just emailed you both each other&apos;s contact details. Reply to that email to say hello.</p>
+        <p>We&apos;ve told the collector. Your price and next steps go through Mecenas; contact details are never shared.</p>
       </>
     ) : (
       <>
@@ -60,8 +60,8 @@ async function RespondBody({ params, searchParams }: PageProps<"/r/[id]/[action]
       <blockquote className="border-l-4 pl-4 italic">{summary.message}</blockquote>
       <p className="text-sm">
         {accept
-          ? "If you accept, we'll email you both each other's contact details so you can talk directly."
-          : "If you decline, we'll let them know kindly. Your contact details are never shared."}
+          ? "If you accept, we'll tell the collector. You both stay anonymous: everything goes through Mecenas."
+          : "If you decline, we'll let them know kindly. Contact details are never shared."}
       </p>
       <form action={confirmResponse}>
         <input type="hidden" name="id" value={id} />

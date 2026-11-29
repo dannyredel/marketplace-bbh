@@ -1,5 +1,6 @@
 "use server";
 // Artist information sheet + answering buyer questions. Uses the artist's own session (RLS + column grants).
+import { redactContacts } from "@/lib/shared/no-contact";
 import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/server/supabase";
 import { getCurrentMaker } from "@/lib/server/makers";
@@ -14,7 +15,7 @@ export async function saveCommissionInfo(formData: FormData) {
   const current = parseCommissionInfo(maker.commission_info);
   const answers: Record<string, string> = {};
   for (const q of SHEET_QUESTIONS) {
-    const v = String(formData.get(q.id) ?? "").trim().slice(0, MAX_ANSWER);
+    const v = redactContacts(String(formData.get(q.id) ?? "").trim().slice(0, MAX_ANSWER)); // public: no contacts
     if (v) answers[q.id] = v;
   }
   // FAQ entries can be edited or removed from the same form.

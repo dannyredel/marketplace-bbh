@@ -1,5 +1,5 @@
 // Artist portfolio page (/m/<slug>): profile, portfolio, the artist's information sheet, "Ask about this artist"
-// and a request form. Design follows the Stitch screens (no portfolio screen was exported; built in the same style).
+// and "Send a brief" (the only way to reach an artist; anonymous). Design follows the Stitch screens (no portfolio screen was exported; built in the same style).
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,7 +7,7 @@ import { createServerSupabase } from "@/lib/server/supabase";
 import { formatEuro, formatLeadTime, formatSize, pieceImageUrl } from "@/lib/shared/format";
 import { SHEET, parseCommissionInfo, suggestedQuestions } from "@/lib/shared/commission-info";
 import { ui } from "@/lib/shared/ui";
-import { RequestForm } from "@/components/request-form";
+import { redactContacts } from "@/lib/shared/no-contact";
 import { AskArtist } from "@/components/maker/ask-artist";
 
 const SLUG_RE = /^[a-z0-9-]{1,60}$/;
@@ -32,7 +32,7 @@ async function MakerProfile({ params }: PageProps<"/m/[slug]">) {
   const { data: maker } = await supabase
     .from("makers")
     .select(
-      "id, alias, slug, status, bio, district, ships, website, instagram, price_min, price_max, takes_commissions, customisation_level, lead_time_days, phone_verified_at, commission_info, is_example, maker_categories(categories(name, slug))",
+      "id, alias, slug, status, bio, district, ships, price_min, price_max, takes_commissions, customisation_level, lead_time_days, phone_verified_at, commission_info, is_example, maker_categories(categories(name, slug))",
     )
     .eq("slug", slug)
     .maybeSingle();
@@ -98,7 +98,7 @@ async function MakerProfile({ params }: PageProps<"/m/[slug]">) {
             </div>
           </div>
           <div className="flex flex-wrap gap-space-sm">
-            {maker.takes_commissions && <a href="#request" className={ui.primary}>Request a commission</a>}
+            {maker.takes_commissions && <Link href={`/brief?artist=${maker.slug}`} className={ui.primary}>Send a brief</Link>}
             <a href="#ask" className={ui.secondary}>Ask a question</a>
           </div>
         </div>
@@ -107,18 +107,11 @@ async function MakerProfile({ params }: PageProps<"/m/[slug]">) {
       <div className="mt-space-xl grid grid-cols-1 items-start gap-space-xl lg:grid-cols-12 lg:gap-gutter-desktop">
         {/* Left: about + portfolio + information sheet */}
         <div className="flex flex-col gap-space-xl lg:col-span-7">
-          {(maker.bio || maker.website || maker.instagram) && (
+          {/* Anonymous marketplace: no website / Instagram / contact links on public pages. */}
+          {maker.bio && (
             <section className="flex flex-col gap-space-sm">
               <h2 className="font-headline-md text-headline-md text-on-surface">About</h2>
-              {maker.bio && <p className="font-body-lg text-body-lg leading-relaxed text-on-surface">{maker.bio}</p>}
-              <div className="flex flex-wrap gap-space-md">
-                {maker.website && (
-                  <a href={maker.website} target="_blank" rel="noopener" className="font-label-lg text-label-lg text-primary hover:underline">Website</a>
-                )}
-                {maker.instagram && (
-                  <a href={`https://instagram.com/${maker.instagram}`} target="_blank" rel="noopener" className="font-label-lg text-label-lg text-primary hover:underline">Instagram</a>
-                )}
-              </div>
+              <p className="font-body-lg text-body-lg leading-relaxed text-on-surface">{redactContacts(maker.bio)}</p>
             </section>
           )}
 
@@ -171,7 +164,7 @@ async function MakerProfile({ params }: PageProps<"/m/[slug]">) {
                   {s.items.map((it) => (
                     <div key={it.q}>
                       <dt className="font-label-md text-label-md text-on-surface-variant">{it.q}</dt>
-                      <dd className="whitespace-pre-line font-body-md text-body-md text-on-surface">{it.a}</dd>
+                      <dd className="whitespace-pre-line font-body-md text-body-md text-on-surface">{redactContacts(it.a)}</dd>
                     </div>
                   ))}
                 </dl>
@@ -184,14 +177,14 @@ async function MakerProfile({ params }: PageProps<"/m/[slug]">) {
                   {info.faq.map((f, i) => (
                     <div key={i}>
                       <dt className="font-label-md text-label-md text-on-surface-variant">{f.q}</dt>
-                      <dd className="whitespace-pre-line font-body-md text-body-md text-on-surface">{f.a}</dd>
+                      <dd className="whitespace-pre-line font-body-md text-body-md text-on-surface">{redactContacts(f.a)}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
             )}
             {sheetSections.length === 0 && info.faq.length === 0 && (
-              <p className={ui.hint}>{maker.alias} hasn&apos;t filled in their information sheet yet. Ask a question and it goes straight to them.</p>
+              <p className={ui.hint}>{maker.alias} hasn&apos;t filled in their information sheet yet. Ask the assistant, or send a brief: everything goes through Mecenas.</p>
             )}
           </section>
         </div>
@@ -211,14 +204,16 @@ async function MakerProfile({ params }: PageProps<"/m/[slug]">) {
             />
           </div>
           {maker.takes_commissions && (
-            <div id="request" className={`${ui.card} scroll-mt-24`}>
-              <h2 className="mb-space-sm font-headline-sm text-headline-sm text-on-surface">Request a commission</h2>
-              <p className={`${ui.hint} mb-space-md`}>
-                Describe what you&apos;d like. {maker.alias} replies with yes or no and a quote; payment is agreed directly
-                between you. Have an idea but no picture?{" "}
-                <Link href="/brief" className="text-primary underline">Create a brief</Link>.
+            <div id="request" className={`${ui.card} flex scroll-mt-24 flex-col gap-space-sm`}>
+              <h2 className="font-headline-sm text-headline-sm text-on-surface">Commission {maker.alias}</h2>
+              <p className={ui.hint}>
+                Describe your idea in a brief (by text or voice, with an AI sketch if you like). {maker.alias} replies with
+                yes or no and a price. You both stay anonymous: everything goes through Mecenas, and contact details are
+                never shared.
               </p>
-              <RequestForm makerId={maker.id} makerAlias={maker.alias} source="profile" ctaLabel={`Send to ${maker.alias}`} />
+              <Link href={`/brief?artist=${maker.slug}`} className={`${ui.primary} gap-1`}>
+                Send a brief to {maker.alias} <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+              </Link>
             </div>
           )}
         </aside>

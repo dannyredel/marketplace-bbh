@@ -1,5 +1,6 @@
 "use server";
 // Maker onboarding: profile and pieces. Uses the user's own session (RLS + column grants decide what they may change).
+import { redactContacts } from "@/lib/shared/no-contact";
 import { redirect } from "next/navigation";
 import { createAdminSupabase, createServerSupabase } from "@/lib/server/supabase";
 import { getCurrentMaker, uniqueSlug } from "@/lib/server/makers";
@@ -52,7 +53,7 @@ export async function saveProfile(formData: FormData) {
 
   const fields = {
     alias,
-    bio: str(formData, "bio", 1500),
+    bio: redactContacts(str(formData, "bio", 1500)) || null, // public text: no contact details
     district: str(formData, "district", 60),
     ships: formData.get("ships") === "on",
     website: cleanUrl(str(formData, "website", 300)),
@@ -161,8 +162,8 @@ export async function createPiece(input: NewPiece): Promise<{ ok: boolean; error
     .from("pieces")
     .insert({
       maker_id: maker.id,
-      title: input.title.trim().slice(0, 120),
-      description: str(f, "description", 1500),
+      title: redactContacts(input.title.trim().slice(0, 120)),
+      description: redactContacts(str(f, "description", 1500)) || null,
       materials: list(f, "materials"),
       technique: str(f, "technique", 80),
       width_cm: num(f, "width"),

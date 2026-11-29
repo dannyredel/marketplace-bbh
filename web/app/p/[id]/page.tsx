@@ -1,10 +1,10 @@
-// Piece detail, ported from design/stitch/v1/silent_dawn_over_sognefjord_mecenas. Real data; request form instead of chat.
+// Piece detail, ported from design/stitch/v1/silent_dawn_over_sognefjord_mecenas. Real data; "Send a brief" (the only way to reach an artist; anonymous).
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createServerSupabase } from "@/lib/server/supabase";
 import { formatEuro, formatLeadTime, formatSize, pieceImageUrl } from "@/lib/shared/format";
-import { RequestForm } from "@/components/request-form";
+import { redactContacts } from "@/lib/shared/no-contact";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -28,7 +28,7 @@ async function PieceDetail({ params }: PageProps<"/p/[id]">) {
   const { data: piece } = await supabase
     .from("pieces")
     .select(
-      "id, title, description, image_path, source_url, materials, technique, customisation, width_cm, height_cm, depth_cm, price, available, is_example, makers(id, alias, slug, district, lead_time_days, takes_commissions, phone_verified_at), piece_categories(categories(name, slug))",
+      "id, title, description, image_path, materials, technique, customisation, width_cm, height_cm, depth_cm, price, available, is_example, makers(id, alias, slug, district, lead_time_days, takes_commissions, phone_verified_at), piece_categories(categories(name, slug))",
     )
     .eq("id", id)
     .maybeSingle();
@@ -136,25 +136,21 @@ async function PieceDetail({ params }: PageProps<"/p/[id]">) {
           )}
 
           {piece.description && (
-            <p className="font-body-md text-body-md leading-relaxed text-on-surface">{piece.description}</p>
+            <p className="font-body-md text-body-md leading-relaxed text-on-surface">{redactContacts(piece.description)}</p>
           )}
-          {piece.source_url && (
-            <a href={piece.source_url} target="_blank" rel="noopener" className="font-body-sm text-body-sm text-primary underline">
-              See it on {maker.alias}&apos;s site
-            </a>
-          )}
+          {/* No link to the artist's own site: anonymous marketplace, everything goes through Mecenas. */}
 
-          <div id="request">
-            <h2 className="mb-space-sm font-headline-sm text-headline-sm text-on-surface">
-              {piece.available ? "Ask about this piece or a similar commission" : "Request a similar commission"}
+          <div id="request" className="flex flex-col gap-space-sm rounded-xl border border-outline-variant bg-surface-container-lowest p-space-md">
+            <h2 className="font-headline-sm text-headline-sm text-on-surface">
+              {piece.available ? "Want this piece, or one like it?" : "Commission something like this"}
             </h2>
-            <RequestForm
-              makerId={maker.id}
-              makerAlias={maker.alias}
-              pieceId={piece.id}
-              source="piece"
-              ctaLabel={`Send to ${maker.alias}`}
-            />
+            <p className="font-body-sm text-body-sm text-on-surface-variant">
+              Send {maker.alias} a brief. They reply with yes or no and a price. You both stay anonymous: everything goes
+              through Mecenas, and contact details are never shared.
+            </p>
+            <Link href={`/brief?artist=${maker.slug}&piece=${piece.id}`} className="inline-flex items-center justify-center gap-1 rounded-lg bg-primary-container px-space-lg py-space-sm font-label-lg text-label-lg text-on-primary shadow-sm transition-colors hover:bg-primary">
+              Send a brief to {maker.alias} <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </Link>
           </div>
         </div>
       </section>
