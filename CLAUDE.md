@@ -18,34 +18,23 @@ No spam, no paid ads, no rewarding signups, privacy note on signup, no holding m
 
 ## Layout and ownership
 
-Daniel owns backend, engine and data. Dylan owns frontend, design and growth.
+**Working mode (from Sat night, testing phase): full-stack by feature.** Either of us can change any folder; a fix touches the page *and* the code behind it in one PR. Split work by feature (e.g. "Dylan: brief flow, Daniel: dashboard"), not by layer, and say who is on what at each sync. Pull `main` often, keep PRs small.
 
 ```
-web/              Next.js app (Vercel root dir = web)
-  app/            pages, layouts                       → Dylan
-  components/     UI components                        → Dylan
-  app/api/        API routes (requests, accept, intro) → Daniel
-  lib/server/     Supabase server client, email, matching → Daniel
-  lib/shared/     types from the schema                → Daniel writes, both use
-supabase/         SCHEMA.md, migrations/, seed/        → Daniel
-design/           DESIGN.md, DESIGN-BRIEF.md, TOOLING.md, stitch/, refs/ → Dylan
-modelling/        dgp/, matching/, bandits/, experiments/, notebooks/ → Daniel
-analytics/        events.md, clickhouse/               → Daniel
-research/         recsys, matching, bandits, ab-testing notes → Daniel
-growth/           channels.md, outreach/, crm/         → Dylan
-business/         model, ads, lock-in, ICP notes       → Dylan (Daniel contributes)
-docs/             ideas/, plan/ (build-plan, learnings), tasks/TASKS.md → both
+web/              Next.js app (Vercel root dir = web): app/ pages + app/api/ routes, components/, lib/server/, lib/shared/
+supabase/         SCHEMA.md, migrations/, seed/
+design/           Stitch exports, design notes
+modelling/        dgp/, matching/, bandits/, experiments/, notebooks/ (Daniel)
+analytics/        events.md, clickhouse/ (Daniel)
+research/         method notes (Daniel)
+growth/           channels.md, outreach/, crm/ (Dylan leads)
+business/         model, ads, lock-in, ICP notes (Dylan leads)
+docs/             ideas/, plan/ (build-plan, learnings), tasks/TASKS.md
 _inbox/           drop zone
 ```
 
-| Area | Owner | Other person |
-|---|---|---|
-| `supabase/`, `web/app/api/`, `web/lib/server/`, `modelling/`, `analytics/`, `research/` | Daniel | reads only |
-| `web/app/` (pages), `web/components/`, `design/`, `growth/`, `business/` | Dylan | reads only (Daniel adds to `business/`) |
-| `web/lib/shared/`, `docs/` | both | small changes, merge often |
-
-- **Contract between halves:** `supabase/SCHEMA.md` + `web/lib/shared/` types. If a field changes, the owner tells the other person first.
+- **Schema changes:** tell the other person first. Add a migration in `supabase/migrations/` and say so at the top of the PR. **Daniel applies the migration to Supabase before merging** (`npx supabase db push --remote`), then regenerates `web/lib/shared/database.types.ts`. Keep `supabase/SCHEMA.md` in sync.
 - **Git:** branches `daniel/...` and `dylan/...`; merge to `main` at least every 2 h (at each sync). `main` auto-deploys.
 - **Merging (Vercel Hobby plan):** Vercel only deploys commits authored by Daniel. So **Dylan never merges to `main` himself** (no push to `main`, no merging his own PR). Dylan pushes a `dylan/...` branch and opens a PR; **Daniel merges it with "Create a merge commit"** (not squash, not rebase), so the commit on `main` is Daniel's and deploys. Dylan previews locally with `npm run dev` (Vercel preview links fail for his branches).
-- **Secrets:** only in `web/.env.local` (git-ignored) and Vercel env vars. Key names in `.env.example`.
+- **Secrets:** only in `web/.env.local` (git-ignored) and Vercel env vars; shared privately, never via GitHub. Key names in `.env.example`. Local tests with the Resend key send **real emails**.
 - **Personal data:** never commit real names, emails or phone numbers. `growth/crm/*.csv` is git-ignored.
