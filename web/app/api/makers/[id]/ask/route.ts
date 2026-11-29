@@ -42,8 +42,9 @@ export async function POST(request: NextRequest, ctx: RouteContext<"/api/makers/
     return NextResponse.json(result, { status });
   }
 
-  // Forward what the sheet couldn't answer (once per visitor per question per day).
-  if (result.forwarded) {
+  // Log what the sheet couldn't answer (once per visitor per question per day): a signal of gaps in the sheet only;
+  // the artist is not asked to reply (they only say yes/no and quote).
+  if (!result.answered) {
     const admin = createAdminSupabase();
     const since = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
     const { count } = await admin
