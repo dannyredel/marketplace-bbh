@@ -113,6 +113,14 @@ export async function saveProfile(formData: FormData) {
     if (catError) console.error("maker_categories insert failed", catError.message);
   }
 
+  // Phone verified at sign-up (Vonage) → "Verified" badge. Makers can't set phone_verified_at themselves (column
+  // grant), so the server does it, and keeps the number private in maker_private.
+  if (user.meta.phone_verified_at && user.meta.verified_phone && !maker?.phone_verified_at) {
+    const admin = createAdminSupabase();
+    await admin.from("makers").update({ phone_verified_at: user.meta.phone_verified_at }).eq("id", makerId!);
+    await admin.from("maker_private").update({ phone: `+${user.meta.verified_phone}` }).eq("maker_id", makerId!);
+  }
+
   redirect(maker ? "/studio?saved=profile" : "/studio?welcome=1");
 }
 

@@ -10,8 +10,26 @@ export async function getRoleCookie(): Promise<Role | null> {
   return v === "buyer" || v === "artist" ? v : null;
 }
 
-/** The email template always links to next=/dashboard: buyers go to /account, artists to /studio. */
-export async function landingFor(next: string): Promise<string> {
-  if (next === "/dashboard" || next === "/studio") return (await getRoleCookie()) === "buyer" ? "/account" : "/studio";
+
+type SignedInUser = { user_metadata?: Record<string, unknown> } | null | undefined;
+
+
+/**
+ * Where to land right after a sign-in link worked.
+ * - Collectors (buyers) always land on the Mecenas home page.
+ * - Creators (artists) land in their studio (or the page they asked for).
+ * The role cookie is missing when the link is opened in another browser (mail app, phone), so fall back to the
+ * role they signed up with (user_metadata.first_role), and remember it in the cookie for next time.
+ */
+export async function landingAfterSignIn(next: string, user: SignedInUser): Promise<string> {
+  const store = await cookies();
+  let role = await getRoleCookie();
+  if (!role) {
+    const first = user?.user_metadata?.first_role;
+    role = first === "buyer" || first === "artist" ? first : null;
+    if (role) store.set(ROLE_COOKIE, role, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
+  }
+  if (role === "buyer") return "/";
+  if (next === "/dashboard" || next === "/studio" || next === "/account") return "/studio";
   return next;
 }

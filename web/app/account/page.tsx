@@ -1,5 +1,6 @@
 // Buyer side: "My requests". Shows the signed-in person's requests, introductions and briefs.
 // Requests sent earlier without an account (same email) are attached on first visit.
+import { connection } from "next/server";
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -29,6 +30,7 @@ export default function AccountPage() {
 }
 
 async function Account() {
+  await connection(); // uses the clock / random names: render per request, not at build (Next 16)
   const { user, maker } = await getCurrentMaker();
   if (!user) redirect("/login?as=buyer");
   await linkBuyerContacts(user.id, user.email);

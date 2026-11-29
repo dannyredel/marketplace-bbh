@@ -7,6 +7,7 @@ import { createServerSupabase } from "@/lib/server/supabase";
 import { getTracking, logEvent } from "@/lib/server/tracking";
 import { ROLE_COOKIE, type Role } from "@/lib/server/roles";
 import { isArtName, isCreatorName } from "@/lib/shared/art-names";
+import { clearPhoneProof, readPhoneProof } from "@/lib/server/phone-proof";
 
 export async function signUp(formData: FormData) {
   const role: Role = formData.get("role") === "artist" ? "artist" : "buyer";
@@ -20,8 +21,9 @@ export async function signUp(formData: FormData) {
   if (formData.get("privacy") !== "on") redirect(`/signup?error=privacy${back}`);
   if (formData.get("website")) redirect("/signup?sent=1"); // honeypot
 
-  // Phone verification (Vonage Verify): the form posts the verified phone + request id once that step exists.
-  // Until then the phone is optional and nothing is stored as verified.
+  // Phone verified by SMS (Vonage) in this browser? The proof is a signed httpOnly cookie set by /api/verify/check,
+  // never a form field. It's stored on the new account and enables "sign in with a text code" next time.
+  const verifiedPhone = await readPhoneProof();
 
   const h = await headers();
   const origin = h.get("origin") ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
@@ -34,7 +36,10 @@ export async function signUp(formData: FormData) {
     email,
     options: {
       emailRedirectTo: `${origin}/auth/callback?next=${next}`,
-      data: { privacy_accepted_at: new Date().toISOString(), ref, first_role: role, display_name: alias },
+      data: {
+        privacy_accepted_at: new Date().toISOString(), ref, first_role: role, display_name: alias,
+        ...(verifiedPhone ? { verified_phone: verifiedPhone, phone_verified_at: new Date().toISOString() } : {}),
+      },
     },
   });
   if (error) {
@@ -42,6 +47,7 @@ export async function signUp(formData: FormData) {
     redirect(`/signup?error=send${back}`);
   }
 
-  await logEvent({ name: "signup_started", anon_id: anonId, ref, side: role === "buyer" ? "buyer" : "maker", properties: { via: "signup" } });
+  if (verifiedPhone) await clearPhoneProof();
+  await logEvent({ name: "signup_started", anon_id: anonId, ref, side: role === "buyer" ? "buyer" : "maker", properties: { via: "signup", phone_verified: !!verifiedPhone } });
   redirect(`/signup?sent=1${back}`);
 }
