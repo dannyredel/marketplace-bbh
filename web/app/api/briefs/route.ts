@@ -11,7 +11,6 @@ import { redactContacts } from "@/lib/shared/no-contact";
 import { getSessionUser } from "@/lib/server/makers";
 import { linkBuyerContacts } from "@/lib/server/buyers";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const BUDGETS = ["<100", "100-300", "300-800", "800+"] as const;
 const MAX_MAKERS = 3;
@@ -29,11 +28,14 @@ export async function POST(request: NextRequest) {
   if (body.website) return NextResponse.json({ ok: true, briefId: null, sent: [] }); // honeypot
 
   const description = redactContacts(str(body.description, 1500)); // anonymous: no contact details in briefs
-  const name = str(body.buyerName, 100);
-  const email = str(body.buyerEmail, 200).toLowerCase();
-  if (description.length < 10 || !name) return fail("invalid_input");
-  if (!EMAIL_RE.test(email)) return fail("invalid_email");
-  if (body.privacyAccepted !== true) return fail("privacy");
+  if (description.length < 10) return fail("invalid_input");
+
+  // Briefs are sent from the collector's account: no name or email typed into the form (and nothing from the body
+  // is trusted for identity). Their email is only used for Mecenas to notify them, never shown to the artist.
+  const user = await getSessionUser();
+  if (!user?.email) return fail("sign_in", 401);
+  const email = user.email.toLowerCase();
+  const name = (user.meta.display_name ?? "").slice(0, 100) || "Collector";
 
   const makerIds = Array.isArray(body.makerIds)
     ? [...new Set(body.makerIds.map(String).filter((id) => UUID_RE.test(id)))].slice(0, MAX_MAKERS)
@@ -56,19 +58,20 @@ export async function POST(request: NextRequest) {
   const inputMode = body.inputMode === "voice" ? "voice" : "form";
 
   const admin = createAdminSupabase();
-  // One buyer = one contact row (same as /api/requests).
+  // One buyer = one contact row, tied to their account (privacy was accepted when they joined).
   const { data: existing } = await admin
     .from("buyer_contacts")
-    .select("id")
-    .eq("email", email)
+    .select("id, user_id")
+    .or(`user_id.eq.${user.id},email.eq."${email.replace(/"/g, "")}"`)
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
   let contactId = existing?.id;
+  if (contactId && !existing?.user_id) await admin.from("buyer_contacts").update({ user_id: user.id }).eq("id", contactId);
   if (!contactId) {
     const { data: created, error } = await admin
       .from("buyer_contacts")
-      .insert({ name, email, privacy_accepted_at: new Date().toISOString(), ref })
+      .insert({ user_id: user.id, name, email, privacy_accepted_at: user.meta.privacy_accepted_at ?? new Date().toISOString(), ref })
       .select("id")
       .single();
     if (error || !created) {

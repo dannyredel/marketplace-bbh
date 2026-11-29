@@ -3,6 +3,8 @@
 import { cookies } from "next/headers";
 
 export const ROLE_COOKIE = "bbh_role";
+/** Set by the brief page before sending someone to sign in, so they land back on their brief. */
+export const RETURN_COOKIE = "bbh_return";
 export type Role = "artist" | "buyer";
 
 export async function getRoleCookie(): Promise<Role | null> {
@@ -16,7 +18,7 @@ type SignedInUser = { user_metadata?: Record<string, unknown> } | null | undefin
 
 /**
  * Where to land right after a sign-in link worked.
- * - Collectors (buyers) always land on the Mecenas home page.
+ * - Collectors (buyers) land on the Mecenas home page, or back on the brief they were sending.
  * - Creators (artists) land in their studio (or the page they asked for).
  * The role cookie is missing when the link is opened in another browser (mail app, phone), so fall back to the
  * role they signed up with (user_metadata.first_role), and remember it in the cookie for next time.
@@ -29,7 +31,15 @@ export async function landingAfterSignIn(next: string, user: SignedInUser): Prom
     role = first === "buyer" || first === "artist" ? first : null;
     if (role) store.set(ROLE_COOKIE, role, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
   }
-  if (role === "buyer") return "/";
+  if (role === "buyer") {
+    // Signed in halfway through sending a brief? Go back to it (the draft is kept in the browser).
+    const back = store.get(RETURN_COOKIE)?.value;
+    if (back) {
+      store.delete(RETURN_COOKIE);
+      if (back.startsWith("/brief") && !back.startsWith("//")) return back;
+    }
+    return "/";
+  }
   if (next === "/dashboard" || next === "/studio" || next === "/account") return "/studio";
   return next;
 }

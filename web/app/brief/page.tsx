@@ -4,6 +4,7 @@
 import { Suspense } from "react";
 import { BriefStudio } from "@/components/brief/brief-studio";
 import { createServerSupabase } from "@/lib/server/supabase";
+import { getSessionUser } from "@/lib/server/makers";
 import { formatEuro, pieceImageUrl } from "@/lib/shared/format";
 import type { Suggestion } from "@/components/brief/send-brief";
 
@@ -68,10 +69,14 @@ async function Brief({ searchParams }: PageProps<"/brief">) {
     }
   }
 
+  // Signed in: the brief is sent from the account (no name/email fields). Only the display name is shown, to them.
+  const user = await getSessionUser();
+  const account = user ? { displayName: user.meta.display_name || null } : null;
+
   return (
     <>
       <BriefHeader alias={target?.alias} />
-      <BriefStudio target={target} initialDescription={initialDescription} />
+      <BriefStudio target={target} initialDescription={initialDescription} account={account} />
     </>
   );
 }

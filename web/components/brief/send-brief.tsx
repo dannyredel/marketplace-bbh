@@ -30,9 +30,7 @@ const BUDGETS = [
   { value: "800+", label: "€800 +" },
 ];
 const ERRORS: Record<string, string> = {
-  invalid_input: "Please describe your idea (a sentence or two) and add your name.",
-  invalid_email: "Please check your email address.",
-  privacy: "Please accept the privacy note.",
+  invalid_input: "Please describe your idea in a sentence or two.",
   no_makers: "Please pick at least one artist.",
   rate_limited: "You've sent a lot of requests in the last hour. Please try again later.",
   duplicate: "You've already sent this brief to these artists.",
@@ -40,7 +38,20 @@ const ERRORS: Record<string, string> = {
   server: "Something went wrong on our side. Please try again in a minute.",
 };
 
-export function SendBrief({ draft, preselected = null }: { draft: BriefDraft; preselected?: Suggestion | null }) {
+export type BriefAccount = { displayName: string | null } | null;
+export const DRAFT_KEY = "mecenas_brief_draft"; // localStorage: survives the sign-in round trip (new tab from email)
+
+export function SendBrief({
+  draft,
+  preselected = null,
+  account = null,
+  onBeforeSignIn,
+}: {
+  draft: BriefDraft;
+  preselected?: Suggestion | null;
+  account?: BriefAccount;
+  onBeforeSignIn?: (picked: string[]) => void;
+}) {
   // From an artist's page: that artist is already chosen; "Suggest more artists" can add others.
   const [suggestions, setSuggestions] = useState<Suggestion[] | null>(preselected ? [preselected] : null);
   const [picked, setPicked] = useState<string[]>(preselected ? [preselected.id] : []);
@@ -88,11 +99,8 @@ export function SendBrief({ draft, preselected = null }: { draft: BriefDraft; pr
         body: JSON.stringify({
           ...draft,
           makerIds: picked,
-          buyerName: f.get("name"),
-          buyerEmail: f.get("email"),
           budget: f.get("budget"),
           deadline: f.get("deadline"),
-          privacyAccepted: f.get("privacy") === "on",
           website: f.get("website"),
         }),
       });
@@ -100,7 +108,11 @@ export function SendBrief({ draft, preselected = null }: { draft: BriefDraft; pr
       if (data.ok) {
         setSentTo((suggestions ?? []).filter((s) => data.sent.includes(s.id)).map((s) => s.alias));
         setState("sent");
-        try { sessionStorage.removeItem("mecenas_brief_image"); } catch {}
+        try { sessionStorage.removeItem("mecenas_brief_image"); localStorage.removeItem(DRAFT_KEY); } catch {}
+        return;
+      }
+      if (data.error === "sign_in") {
+        goSignIn("/login?as=buyer");
         return;
       }
       setError(ERRORS[data.error] ?? ERRORS.server);
@@ -108,6 +120,14 @@ export function SendBrief({ draft, preselected = null }: { draft: BriefDraft; pr
       setError(ERRORS.server);
     }
     setState("idle");
+  }
+
+  /** Keep the brief, remember to come back here after signing in, then go to sign-in / sign-up. */
+  function goSignIn(to: string) {
+    onBeforeSignIn?.(picked);
+    const back = window.location.pathname + window.location.search;
+    document.cookie = `bbh_return=${encodeURIComponent(back)}; path=/; max-age=3600; samesite=lax`;
+    window.location.href = to;
   }
 
   if (state === "sent") {
@@ -194,14 +214,6 @@ export function SendBrief({ draft, preselected = null }: { draft: BriefDraft; pr
           <form onSubmit={send} className="flex flex-col gap-space-md border-t border-outline-variant pt-space-md">
             <div className="grid grid-cols-1 gap-space-md sm:grid-cols-2">
               <label className="flex flex-col gap-space-xs">
-                <span className={ui.label}>Your first name</span>
-                <input name="name" required maxLength={100} className={ui.input} />
-              </label>
-              <label className="flex flex-col gap-space-xs">
-                <span className={ui.label}>Your email</span>
-                <input name="email" type="email" required maxLength={200} className={ui.input} />
-              </label>
-              <label className="flex flex-col gap-space-xs">
                 <span className={ui.label}>Budget</span>
                 <select name="budget" className={ui.input} defaultValue="">
                   {BUDGETS.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
@@ -213,19 +225,36 @@ export function SendBrief({ draft, preselected = null }: { draft: BriefDraft; pr
               </label>
             </div>
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-            <label className="flex items-start gap-space-sm font-body-sm text-body-sm text-on-surface">
-              <input type="checkbox" name="privacy" required className="mt-1 accent-[#4A5D3E]" />
-              <span>
-                I agree to the <Link href="/privacy" className="text-primary underline">privacy note</Link>. My email is
-                never shown to the artist.
-              </span>
-            </label>
-            <div className="flex flex-wrap items-center gap-space-md">
-              <button type="submit" disabled={picked.length === 0 || state === "sending"} className={ui.primary}>
-                {state === "sending" ? "Sending…" : `Send brief to ${picked.length} artist${picked.length === 1 ? "" : "s"}`}
-              </button>
-              <span className={ui.hint}>You stay anonymous: the artist only sees your brief, never your name or email.</span>
-            </div>
+            {account ? (
+              <div className="flex flex-wrap items-center gap-space-md">
+                <button type="submit" disabled={picked.length === 0 || state === "sending"} className={ui.primary}>
+                  {state === "sending" ? "Sending…" : `Send brief to ${picked.length} artist${picked.length === 1 ? "" : "s"}`}
+                </button>
+                <span className={ui.hint}>
+                  {account.displayName ? (
+                    <>Sending as <strong className="text-on-surface">{account.displayName}</strong>.</>
+                  ) : (
+                    "Sending from your account."
+                  )}{" "}
+                  The artist only sees your brief, never your name or email.
+                </span>
+              </div>
+            ) : (
+              <div className="flex flex-col gap-space-sm rounded-xl border border-outline-variant bg-surface-container p-space-md">
+                <p className="font-body-md text-body-md text-on-surface">
+                  To send your brief, join Mecenas or sign in. It takes a minute, your brief is kept, and you&apos;ll come
+                  straight back here. Artists never see your name or email.
+                </p>
+                <div className="flex flex-wrap gap-space-sm">
+                  <button type="button" onClick={() => goSignIn("/signup?role=buyer")} disabled={picked.length === 0} className={ui.primary}>
+                    Create a free account
+                  </button>
+                  <button type="button" onClick={() => goSignIn("/login?as=buyer")} disabled={picked.length === 0} className={ui.secondary}>
+                    Sign in
+                  </button>
+                </div>
+              </div>
+            )}
           </form>
         </>
       )}
