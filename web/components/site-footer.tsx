@@ -6,8 +6,11 @@ export function SiteFooter() {
     <footer className="mt-space-xl w-full border-t border-secondary-container bg-surface-container-low">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-margin-mobile py-space-xl text-center md:px-margin lg:px-margin-desktop">
         <nav className="mb-space-lg flex flex-wrap items-center justify-center gap-x-space-lg gap-y-space-sm">
-          <Link href="/dashboard" className="font-label-md text-label-md uppercase text-on-surface-variant transition-colors hover:text-primary">
+          <Link href="/studio/join" className="font-label-md text-label-md uppercase text-on-surface-variant transition-colors hover:text-primary">
             For artists
+          </Link>
+          <Link href="/faq" className="font-label-md text-label-md uppercase text-on-surface-variant transition-colors hover:text-primary">
+            FAQ
           </Link>
           <Link href="/privacy" className="font-label-md text-label-md uppercase text-on-surface-variant transition-colors hover:text-primary">
             Privacy

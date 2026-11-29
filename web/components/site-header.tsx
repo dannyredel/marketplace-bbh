@@ -83,6 +83,13 @@ async function AccountLinks() {
           <span className={label}>Create an artist profile</span>
         </Link>
       )}
+      {/* Sign out, top right (one account for both sides) */}
+      <form action="/auth/signout" method="post">
+        <button type="submit" className={quiet} title="Sign out">
+          <span className={icon}>logout</span>
+          <span className={label}>Sign out</span>
+        </button>
+      </form>
     </>
   );
 }
