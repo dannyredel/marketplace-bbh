@@ -34,7 +34,7 @@ const MESSAGES: Record<string, string> = {
   "error=answer_empty": "Please write an answer, or dismiss the question.",
 };
 
-export default function DashboardPage(props: PageProps<"/dashboard">) {
+export default function DashboardPage(props: PageProps<"/studio">) {
   return (
     <main className="mx-auto w-full max-w-[1200px] px-margin-mobile py-space-xl md:px-margin">
       <Suspense fallback={<p className={ui.hint}>Loading your studio…</p>}>
@@ -44,10 +44,10 @@ export default function DashboardPage(props: PageProps<"/dashboard">) {
   );
 }
 
-async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
+async function Dashboard({ searchParams }: PageProps<"/studio">) {
   const q = await searchParams;
   const { user, maker } = await getCurrentMaker();
-  if (!user) redirect("/login");
+  if (!user) redirect("/studio/join");
 
   const flash = Object.entries(q)
     .map(([k, v]) => MESSAGES[`${k}=${v}`])
@@ -253,7 +253,7 @@ async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
         <div className="flex shrink-0 flex-wrap gap-space-sm">
           {maker.status === "live" && <Link href={`/m/${maker.slug}`} className={ui.secondary}>View public profile</Link>}
           {pieceCount < 12 && (
-            <Link href="/dashboard?tab=portfolio#add-piece" className={`${ui.primary} gap-1`}>
+            <Link href="/studio?tab=portfolio#add-piece" className={`${ui.primary} gap-1`}>
               <span className="material-symbols-outlined text-[18px]">add</span>Add piece
             </Link>
           )}
@@ -265,7 +265,7 @@ async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
         {TABS.map((t) => (
           <Link
             key={t.id}
-            href={t.id === "overview" ? "/dashboard" : `/dashboard?tab=${t.id}`}
+            href={t.id === "overview" ? "/studio" : `/studio?tab=${t.id}`}
             aria-current={tab === t.id ? "page" : undefined}
             className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-space-md py-space-xs font-label-lg text-label-lg transition-colors ${
               tab === t.id ? "bg-surface-container-lowest text-on-surface shadow-sm" : "text-on-surface-variant hover:text-on-surface"
@@ -286,11 +286,11 @@ async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
       {tab === "overview" && (
         <>
           <section className="grid grid-cols-1 gap-gutter-mobile md:grid-cols-3 md:gap-gutter">
-            <StatCard label="New requests" value={pending.length} icon="mail" foot={["Waiting for you", `+${newThisWeek} this week`]} href="/dashboard?tab=briefs" />
-            <StatCard label="Accepted commissions" value={accepted.length} icon="palette" foot={["Connected by email", `${all.length} requests in total`]} href="/dashboard?tab=briefs" />
+            <StatCard label="New requests" value={pending.length} icon="mail" foot={["Waiting for you", `+${newThisWeek} this week`]} href="/studio?tab=briefs" />
+            <StatCard label="Accepted commissions" value={accepted.length} icon="palette" foot={["Connected by email", `${all.length} requests in total`]} href="/studio?tab=briefs" />
             <StatCard label="Information sheet" value={`${sheetPct}%`} icon="description" progress={sheetPct}
               foot={[openQuestions.length ? `${openQuestions.length} buyer question${openQuestions.length === 1 ? "" : "s"} to answer` : "No open questions", sheetPct < 100 ? "Fill in more →" : "Complete"]}
-              href={openQuestions.length ? "/dashboard?tab=questions" : "/dashboard?tab=info"} />
+              href={openQuestions.length ? "/studio?tab=questions" : "/studio?tab=info"} />
           </section>
 
           <section className="flex flex-col gap-space-md">
@@ -304,7 +304,7 @@ async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
             {pending.length ? (
               <div className="flex flex-col gap-space-md">
                 {pending.slice(0, 3).map(briefCard)}
-                {pending.length > 3 && <Link href="/dashboard?tab=briefs" className="font-label-lg text-label-lg text-primary hover:underline">See all {pending.length} →</Link>}
+                {pending.length > 3 && <Link href="/studio?tab=briefs" className="font-label-lg text-label-lg text-primary hover:underline">See all {pending.length} →</Link>}
               </div>
             ) : (
               <p className={`${ui.card} ${ui.hint}`}>No new briefs. When a buyer sends you a brief or asks about a piece, it shows up here and in your email.</p>
@@ -317,10 +317,10 @@ async function Dashboard({ searchParams }: PageProps<"/dashboard">) {
                 <h2 className="font-headline-md text-headline-md text-on-surface">Portfolio</h2>
                 <p className={ui.hint}>Published works buyers see on Mecenas.</p>
               </div>
-              <Link href="/dashboard?tab=portfolio" className={ui.secondary}>Manage portfolio</Link>
+              <Link href="/studio?tab=portfolio" className={ui.secondary}>Manage portfolio</Link>
             </div>
             {pieceCount ? pieceGrid(pieces!.slice(0, 3), false) : (
-              <p className={`${ui.card} ${ui.hint}`}>No pieces yet. <Link href="/dashboard?tab=portfolio#add-piece" className="text-primary underline">Add your first piece</Link>.</p>
+              <p className={`${ui.card} ${ui.hint}`}>No pieces yet. <Link href="/studio?tab=portfolio#add-piece" className="text-primary underline">Add your first piece</Link>.</p>
             )}
           </section>
 

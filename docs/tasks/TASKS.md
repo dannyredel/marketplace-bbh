@@ -74,3 +74,8 @@ Source: [../../research/2026-11-28-bandit-maker-ranking.md](../../research/2026-
 - [ ] Buyer accounts: email only vs login for both sides (see supabase/SCHEMA.md)
 - [ ] Contact after match: email intro vs anonymous in-app messaging
 - [ ] Business model: evaluate business/model.md ranking
+
+## Backlog (ideas, not this weekend unless time)
+- [ ] **Calendar** in Mecenas Studio: artist availability / commission slots, and bookable studio visits or calls after an intro (feeds M2 "next step agreed").
+- [ ] Edit piece (price, category) in Studio, esp. after website import.
+- [ ] Marketplace account menu (Dylan): My requests, Switch to artist studio (`/mode?to=studio`, only if they have a studio), Sign out (`POST /auth/signout`); FAQ link (`/faq`) in header or footer.

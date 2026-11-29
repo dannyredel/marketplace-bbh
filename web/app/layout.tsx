@@ -29,9 +29,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={<BackgroundLayer />}>
           <BackgroundArt />
         </Suspense>
-        <SiteHeader />
+        <div className="market-chrome contents"><SiteHeader /></div>
         <div className="flex flex-1 flex-col">{children}</div>
-        <SiteFooter />
+        <div className="market-chrome contents"><SiteFooter /></div>
       </body>
     </html>
   );

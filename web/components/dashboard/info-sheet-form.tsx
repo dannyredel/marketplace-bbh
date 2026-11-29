@@ -1,6 +1,6 @@
 // Artist information sheet (dashboard). Plain server form → saveCommissionInfo.
 // Everything here is public on the profile and is what the "Ask about this artist" assistant answers from.
-import { saveCommissionInfo } from "@/app/dashboard/info-actions";
+import { saveCommissionInfo } from "@/app/studio/info-actions";
 import { SHEET, MAX_ANSWER, completeness, type CommissionInfo } from "@/lib/shared/commission-info";
 import { ui } from "@/lib/shared/ui";
 

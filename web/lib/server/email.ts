@@ -31,7 +31,8 @@ export async function sendEmail(email: Email): Promise<boolean> {
         subject,
         text: email.text,
         html: email.html ?? textToHtml(email.text),
-        reply_to: email.replyTo,
+        // Replies go to the other person (intros) or to our inbox (EMAIL_REPLY_TO), never to the no-inbox sender.
+        reply_to: email.replyTo ?? process.env.EMAIL_REPLY_TO ?? undefined,
       }),
     });
     if (!res.ok) {

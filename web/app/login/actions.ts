@@ -11,9 +11,11 @@ export async function sendMagicLink(formData: FormData) {
   const consent = formData.get("privacy") === "on";
   const role: Role = formData.get("role") === "buyer" ? "buyer" : "artist";
   const back = role === "buyer" ? "&as=buyer" : "";
+  // Artists who start from /studio/join get their confirmation/errors there.
+  const page = formData.get("from") === "studio" ? "/studio/join" : "/login";
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) redirect(`/login?error=email${back}`);
-  if (!consent) redirect(`/login?error=privacy${back}`);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) redirect(`${page}?error=email${back}`);
+  if (!consent) redirect(`${page}?error=privacy${back}`);
 
   const h = await headers();
   const origin = h.get("origin") ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
@@ -23,7 +25,7 @@ export async function sendMagicLink(formData: FormData) {
   // One email = one login; the same person can be an artist and a buyer.
   (await cookies()).set(ROLE_COOKIE, role, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
 
-  const next = role === "buyer" ? "/account" : "/dashboard";
+  const next = role === "buyer" ? "/account" : "/studio";
   const supabase = await createServerSupabase();
   const { error } = await supabase.auth.signInWithOtp({
     email,
@@ -36,9 +38,9 @@ export async function sendMagicLink(formData: FormData) {
 
   if (error) {
     console.error("signInWithOtp failed", error.message);
-    redirect(`/login?error=send${back}`);
+    redirect(`${page}?error=send${back}`);
   }
 
   await logEvent({ name: "signup_started", anon_id: anonId, ref, side: role === "buyer" ? "buyer" : "maker" });
-  redirect(`/login?sent=1${back}`);
+  redirect(`${page}?sent=1${back}`);
 }

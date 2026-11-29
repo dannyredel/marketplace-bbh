@@ -144,3 +144,8 @@ body {
   font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
   line-height: 1;
 }
+
+/* Studio and admin have their own header: they render <div data-own-chrome />, which hides the marketplace header/footer. */
+body:has([data-own-chrome]) .market-chrome {
+  display: none;
+}

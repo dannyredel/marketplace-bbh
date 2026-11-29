@@ -1,6 +1,6 @@
 // Maker profile form (create + edit). Plain server form posting to the saveProfile action.
 import Link from "next/link";
-import { saveProfile } from "@/app/dashboard/actions";
+import { saveProfile } from "@/app/studio/actions";
 import { BERLIN_AREAS, ui } from "@/lib/shared/ui";
 import type { CategoryTree } from "@/lib/server/makers";
 import type { Tables } from "@/lib/shared/database.types";

@@ -4,7 +4,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createBrowserSupabase } from "@/lib/shared/supabase-browser";
-import { createPiece } from "@/app/dashboard/actions";
+import { createPiece } from "@/app/studio/actions";
 import { ui } from "@/lib/shared/ui";
 
 type Category = { id: string; name: string; children: { id: string; name: string }[] };

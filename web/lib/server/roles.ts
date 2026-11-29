@@ -10,8 +10,8 @@ export async function getRoleCookie(): Promise<Role | null> {
   return v === "buyer" || v === "artist" ? v : null;
 }
 
-/** The email template always links to next=/dashboard; send buyers to /account instead. */
+/** The email template always links to next=/dashboard: buyers go to /account, artists to /studio. */
 export async function landingFor(next: string): Promise<string> {
-  if (next === "/dashboard" && (await getRoleCookie()) === "buyer") return "/account";
+  if (next === "/dashboard" || next === "/studio") return (await getRoleCookie()) === "buyer" ? "/account" : "/studio";
   return next;
 }

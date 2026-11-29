@@ -9,7 +9,7 @@ import { MAX_ANSWER, SHEET_QUESTIONS, parseCommissionInfo, toJson, type FaqItem 
 export async function saveCommissionInfo(formData: FormData) {
   const { user, maker } = await getCurrentMaker();
   if (!user) redirect("/login");
-  if (!maker) redirect("/dashboard");
+  if (!maker) redirect("/studio");
 
   const current = parseCommissionInfo(maker.commission_info);
   const answers: Record<string, string> = {};
@@ -29,7 +29,7 @@ export async function saveCommissionInfo(formData: FormData) {
     .eq("id", maker.id);
   if (error) {
     console.error("commission_info update failed", error.message);
-    redirect("/dashboard?error=save#info-sheet");
+    redirect("/studio?error=save#info-sheet");
   }
   await logEvent({
     name: "info_sheet_saved",
@@ -39,19 +39,19 @@ export async function saveCommissionInfo(formData: FormData) {
     entity_id: maker.id,
     properties: { answered: Object.keys(answers).length, faq: faq.length },
   });
-  redirect("/dashboard?saved=info#info-sheet");
+  redirect("/studio?saved=info#info-sheet");
 }
 
 /** Answer (or dismiss) a buyer question. Answers are added to the public FAQ so the assistant knows next time. */
 export async function answerQuestion(formData: FormData) {
   const { user, maker } = await getCurrentMaker();
   if (!user) redirect("/login");
-  if (!maker) redirect("/dashboard");
+  if (!maker) redirect("/studio");
 
   const id = String(formData.get("id") ?? "");
   const dismiss = formData.get("action") === "dismiss";
   const answer = String(formData.get("answer") ?? "").trim().slice(0, MAX_ANSWER);
-  if (!dismiss && !answer) redirect("/dashboard?error=answer_empty#questions");
+  if (!dismiss && !answer) redirect("/studio?error=answer_empty#questions");
 
   const supabase = await createServerSupabase();
   const { data: q } = await supabase
@@ -60,7 +60,7 @@ export async function answerQuestion(formData: FormData) {
     .eq("id", id)
     .eq("maker_id", maker.id)
     .maybeSingle();
-  if (!q || q.status !== "open") redirect("/dashboard?error=answer#questions");
+  if (!q || q.status !== "open") redirect("/studio?error=answer#questions");
 
   const now = new Date().toISOString();
   const { error } = await supabase
@@ -69,7 +69,7 @@ export async function answerQuestion(formData: FormData) {
     .eq("id", q.id);
   if (error) {
     console.error("maker_questions update failed", error.message);
-    redirect("/dashboard?error=answer#questions");
+    redirect("/studio?error=answer#questions");
   }
 
   if (!dismiss) {
@@ -84,5 +84,5 @@ export async function answerQuestion(formData: FormData) {
     entity_type: "maker_question",
     entity_id: q.id,
   });
-  redirect(`/dashboard?saved=${dismiss ? "dismissed" : "answered"}#questions`);
+  redirect(`/studio?saved=${dismiss ? "dismissed" : "answered"}#questions`);
 }

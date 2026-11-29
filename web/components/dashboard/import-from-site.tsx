@@ -2,7 +2,7 @@
 // "Import from your website": paste a portfolio URL, tick your pieces, import. Instagram stays manual.
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { importImages, scanSite, type ScanResult } from "@/app/dashboard/import-actions";
+import { importImages, scanSite, type ScanResult } from "@/app/studio/import-actions";
 import { ui } from "@/lib/shared/ui";
 
 const ERRORS: Record<string, string> = {

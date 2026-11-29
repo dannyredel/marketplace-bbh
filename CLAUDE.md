@@ -21,7 +21,7 @@ No spam, no paid ads, no rewarding signups, privacy note on signup, no holding m
 **Working mode (from Sat night, testing phase): full-stack by feature.** Either of us can change any folder; a fix touches the page *and* the code behind it in one PR. Split work by feature (e.g. "Dylan: brief flow, Daniel: dashboard"), not by layer, and say who is on what at each sync. Pull `main` often, keep PRs small.
 
 ```
-web/              Next.js app (Vercel root dir = web): app/ pages + app/api/ routes, components/, lib/server/, lib/shared/
+web/              Next.js app (Vercel root dir = web). Two experiences, one account: marketplace (buyers, `/`, header in components/site-header.tsx) and **Mecenas Studio** (artists, `/studio`, own layout; `/dashboard` redirects there). Switch with `/mode?to=studio|buy`. Admin has its own layout.
 supabase/         SCHEMA.md, migrations/, seed/
 design/           Stitch exports, design notes
 modelling/        dgp/, matching/, bandits/, experiments/, notebooks/ (Daniel)

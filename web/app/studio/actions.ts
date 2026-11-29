@@ -35,9 +35,9 @@ export async function saveProfile(formData: FormData) {
   if (!user) redirect("/login");
 
   const alias = str(formData, "alias", 80);
-  if (!alias) redirect("/dashboard?error=alias");
-  if (!maker && formData.get("pledge") !== "on") redirect("/dashboard?error=pledge");
-  if (!maker && formData.get("consent") !== "on") redirect("/dashboard?error=consent");
+  if (!alias) redirect("/studio?error=alias");
+  if (!maker && formData.get("pledge") !== "on") redirect("/studio?error=pledge");
+  if (!maker && formData.get("consent") !== "on") redirect("/studio?error=consent");
 
   const priceMin = int(formData, "price_min");
   const priceMax = int(formData, "price_max");
@@ -76,7 +76,7 @@ export async function saveProfile(formData: FormData) {
       .single();
     if (error || !data) {
       console.error("maker insert failed", error?.message);
-      redirect("/dashboard?error=save");
+      redirect("/studio?error=save");
     }
     makerId = data.id;
     await logEvent({ name: "signup", user_id: user.id, anon_id: anonId, side: "maker", ref, entity_type: "maker", entity_id: makerId });
@@ -84,7 +84,7 @@ export async function saveProfile(formData: FormData) {
     const { error } = await supabase.from("makers").update(fields).eq("id", maker.id);
     if (error) {
       console.error("maker update failed", error.message);
-      redirect("/dashboard?error=save");
+      redirect("/studio?error=save");
     }
   }
 
@@ -107,7 +107,7 @@ export async function saveProfile(formData: FormData) {
     if (catError) console.error("maker_categories insert failed", catError.message);
   }
 
-  redirect(maker ? "/dashboard?saved=profile" : "/dashboard?welcome=1");
+  redirect(maker ? "/studio?saved=profile" : "/studio?welcome=1");
 }
 
 export type NewPiece = {
@@ -181,5 +181,5 @@ export async function deletePiece(formData: FormData) {
   if (piece?.image_path && !/^https?:/.test(piece.image_path)) {
     await supabase.storage.from("pieces").remove([piece.image_path]);
   }
-  redirect("/dashboard?saved=deleted");
+  redirect("/studio?saved=deleted");
 }

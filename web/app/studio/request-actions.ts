@@ -15,8 +15,8 @@ export async function answerRequest(formData: FormData) {
   // RLS: the maker can only see their own requests, so this also checks ownership.
   const supabase = await createServerSupabase();
   const { data: own } = await supabase.from("requests").select("id").eq("id", id).eq("maker_id", maker.id).maybeSingle();
-  if (!own) redirect("/dashboard?error=answer");
+  if (!own) redirect("/studio?error=answer");
 
   const result = await respondToRequest(id, action, await getOrigin());
-  redirect(result.ok ? `/dashboard?answered=${action}` : "/dashboard?error=answer");
+  redirect(result.ok ? `/studio?answered=${action}` : "/studio?error=answer");
 }
