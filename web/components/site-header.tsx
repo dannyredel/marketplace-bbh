@@ -1,6 +1,6 @@
 // Ported from the Stitch header (design/stitch/v1/*/code.html). "Messages" left out: no in-app chat this weekend.
 // Buyer side: one primary action ("Commission a piece" → /brief), My requests, and Create an artist profile /
-// Switch to selling (same /mode switch as Mecenas Studio). The account links stream in behind <Suspense>.
+// Switch to Creator (same /mode switch as Mecenas Studio). The account links stream in behind <Suspense>.
 import { Suspense } from "react";
 import Link from "next/link";
 import { getCurrentMaker, isAdmin } from "@/lib/server/makers";
@@ -73,9 +73,9 @@ async function AccountLinks() {
         </Link>
       )}
       {maker ? (
-        <Link href="/mode?to=studio" className={quiet} title="Same account, artist view">
+        <Link href="/mode?to=studio" className={quiet} title="Same account, creator view">
           <span className={icon}>swap_horiz</span>
-          <span className={label}>Switch to selling</span>
+          <span className={label}>Switch to Creator</span>
         </Link>
       ) : (
         <Link href="/studio/join" className={quiet} title="Create an artist profile">

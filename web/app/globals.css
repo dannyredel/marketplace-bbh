@@ -145,7 +145,3 @@ body {
   line-height: 1;
 }
 
-/* Studio and admin have their own header: they render <div data-own-chrome />, which hides the marketplace header/footer. */
-body:has([data-own-chrome]) .market-chrome {
-  display: none;
-}

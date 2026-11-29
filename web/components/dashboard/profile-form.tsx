@@ -1,6 +1,8 @@
 // Maker profile form (create + edit). Plain server form posting to the saveProfile action.
 import Link from "next/link";
 import { saveProfile } from "@/app/studio/actions";
+import { NamePicker } from "@/components/signup/name-picker";
+import { isCreatorName, randomCreatorName } from "@/lib/shared/art-names";
 import { BERLIN_AREAS, ui } from "@/lib/shared/ui";
 import type { CategoryTree } from "@/lib/server/makers";
 import type { Tables } from "@/lib/shared/database.types";
@@ -9,11 +11,12 @@ type Props = {
   maker: Tables<"makers"> | null;
   priv: Pick<Tables<"maker_private">, "name" | "contact_email" | "phone"> | null;
   defaultEmail: string | null;
+  defaultAlias?: string | null; // name picked at /signup, if they came that way
   categories: CategoryTree;
   selectedCategoryIds: string[];
 };
 
-export function ProfileForm({ maker, priv, defaultEmail, categories, selectedCategoryIds }: Props) {
+export function ProfileForm({ maker, priv, defaultEmail, defaultAlias, categories, selectedCategoryIds }: Props) {
   const isNew = !maker;
   const selected = new Set(selectedCategoryIds);
   return (
@@ -21,9 +24,12 @@ export function ProfileForm({ maker, priv, defaultEmail, categories, selectedCat
       <section className={`${ui.card} flex flex-col gap-space-md`}>
         <h2 className="font-headline-sm text-headline-sm text-on-surface">About you</h2>
         <div className="grid grid-cols-1 gap-space-md sm:grid-cols-2">
-          <Field label="Name shown on Mecenas" hint="Your name or studio name">
-            <input name="alias" required defaultValue={maker?.alias ?? ""} className={ui.input} placeholder="e.g. Studio Lena Koch" />
-          </Field>
+          {/* Not a <Field>/<label>: a label would forward clicks anywhere in it to the Reroll button. */}
+          <div className="flex flex-col gap-space-xs">
+            <span className={ui.label}>Studio name shown on Mecenas</span>
+            <NamePicker kind="creator" initial={maker?.alias ?? (defaultAlias && isCreatorName(defaultAlias) ? defaultAlias : firstStudioName())} />
+            <span className={ui.hint}>Generated for you. Keep it, or reroll as often as you like.</span>
+          </div>
           <Field label="Where in Berlin">
             <select name="district" defaultValue={maker?.district ?? ""} className={ui.input}>
               <option value="">Choose…</option>
@@ -158,4 +164,9 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
       {hint && <span className={ui.hint}>{hint}</span>}
     </label>
   );
+}
+
+/** First suggested studio name (kept out of the component body: render purity). */
+function firstStudioName() {
+  return randomCreatorName();
 }
