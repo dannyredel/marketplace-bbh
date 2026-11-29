@@ -22,5 +22,5 @@ export async function confirmEmail(formData: FormData) {
     console.error("verifyOtp failed", error.message);
     redirect("/login?error=link");
   }
-  redirect(await landingAfterSignIn(next, data.user?.user_metadata));
+  redirect(await landingAfterSignIn(next, data.user));
 }

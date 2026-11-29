@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
   if (code) {
     const supabase = await createServerSupabase();
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(`${origin}${await landingAfterSignIn(next, data.user?.user_metadata)}`);
+    if (!error) return NextResponse.redirect(`${origin}${await landingAfterSignIn(next, data.user)}`);
     console.error("exchangeCodeForSession failed", error.message);
     // Most common cause: the link was opened in a different browser than the one that asked for it
     // (this ?code= flow needs a cookie from that browser). The token_hash flow (/auth/confirm) avoids it.
