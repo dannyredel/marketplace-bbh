@@ -20,6 +20,24 @@ One account, two roles ("Switch to Creator / Collector"). No passwords: email li
 
 **Match levels:** M1 = artist accepts a brief · M2 = next step agreed · M3 = deal agreed. Both sides stay anonymous; contact details are stripped from all text, and the product never holds money.
 
+## Features
+
+**For collectors**
+- **Brief studio:** describe an idea by typing or **speaking** it; add up to 6 reference photos; see an **AI sketch** of the idea and refine it; get **matched artists** and send the brief to up to 3.
+- **Browse and search:** home, categories, artist directory, artist and piece pages; voice search.
+- **"Ask about this artist":** an assistant that answers from the artist's own information sheet (price, sizes, turnaround, materials, delivery), so questions don't need a conversation.
+- **My requests:** every brief and its status in one place; drafts survive signing in halfway.
+
+**For creators (Mecenas Studio)**
+- **Sign up in minutes:** a generated studio name; **import pieces from your own website** (or upload photos); a 16-question information sheet that the assistant uses.
+- **Briefs, not DMs:** each brief arrives by email and in the Studio; accept or decline with one click (signed, expiring links, scanner-proof).
+- **Verified badge** after phone verification.
+
+**Trust and accounts**
+- One account, two roles, "Switch to Creator / Collector"; sign in by email link or **SMS code**, no passwords.
+- **Anonymity by design:** briefs are the only channel; contact details are stripped from every brief, bio, info sheet and assistant answer, and email replies only reach Mecenas.
+- Every artist reviewed before going live (admin back office at `/admin`); privacy note and consent at sign-up; FAQ at `/faq`.
+
 ## Partner technology
 
 | Partner | Where | What it does |
@@ -36,22 +54,30 @@ One account, two roles ("Switch to Creator / Collector"). No passwords: email li
 - **Channel tracking** from the first click (`?ref=` cookie, `web/proxy.ts`) onto every row; event log for the funnel.
 - **Ranking and experiments:** LinTS ranker with logged propensities (`web/lib/server/ranker.ts`), experiment registry and mSPRT readout at `/admin/experiments`, bandit and off-policy simulations in `modelling/`.
 
-## Traction (as of Sun 29 Nov, 14:00)
+## Experimentation and matching
 
-Honest numbers from the database. Our own test accounts and example studios are excluded where marked.
+Matching is the core of a marketplace, so we treated "which artists does a collector see?" as a decision we can learn from, and built the measurement in from day one. Write-up with figures: [research/2026-11-28-bandit-maker-ranking.md](research/2026-11-28-bandit-maker-ranking.md).
 
-| Metric | Count |
-|---|---|
-| Accounts | 14 (11 confirmed) |
-| Artist studios (not examples) | 5, of which 3 live |
-| Briefs sent | 3 |
-| Requests to artists | 5 (2 accepted, 3 pending) |
-| Matches (M1) | 2, both from our own end-to-end tests |
-| AI sketches · voice transcriptions · SMS codes | 20 · 13 · 14 |
+**Two layers decide who is suggested for a brief**
+1. **Fit (Gemini):** hard filters (category, commissions open, budget, capacity), then Gemini scores each plausible artist 0–1 against the brief, the artist's categories, bio, information sheet (including what they won't do) and pieces (`web/lib/server/matching.ts`).
+2. **Decision (contextual bandit):** a **contextual Thompson sampling** ranker picks the 3 artists to show (`web/lib/server/ranker.ts`):
+   - score = fit + verified + how busy the artist is this month + a **learned per-artist responsiveness**, minus a **capacity price** so busy artists don't get flooded;
+   - a **relevance floor** and a little uniform exploration;
+   - **new artists start with wide uncertainty**, so Thompson sampling gives them exposure: a fair cold start, so supply doesn't churn before its first brief.
+   Every slate is logged with each slot's **position, score and propensity**, which makes later offline evaluation possible.
 
-**Channels:** almost all traffic is tagged `direct` (our outreach went through personal messages without `?ref=` links), plus a first `ig-dm` test. Visit counts are inflated by our automated testing, so we don't report them.
+**A thin in-house experimentation platform**
+- **Registry** (`web/lib/shared/experiments.ts`): one config row per experiment, with variants and weights, a primary metric, secondary metrics and guardrails. Deterministic hash assignment per visitor (a visitor never switches arm); draft/stop acts as a kill switch.
+- **First experiment, `ranker` (running, 50/50):** Gemini's fit order (control) vs. Gemini + Thompson ranker. Primary metric: "got a match" (≥ 1 suggested artist accepts within 48 h); secondary: brief sent rate; guardrail: artist decline rate.
+- **Always-valid readouts (mSPRT)** at `/admin/experiments` (`web/lib/server/stats.ts`, `experiment-metrics.ts`): confidence sequences that stay valid however often you look, so peeking at a small live test can't produce a fake win (Johari, Pekelis & Walsh 2017). Same metric definitions as SQL in `analytics/experiments.sql`.
 
-**Where we are honestly:** the product works end to end up to an accepted brief. We did not yet get a confirmed match between two outside people before the deadline; the first real collector (via a friend) was sending a brief to a live artist at submission time.
+**Offline research before real traffic** (`modelling/`)
+- **Synthetic marketplace** (`modelling/dgp/synth.py`): buyers × artists with hidden taste, responsiveness and capacity, written in the **same tables as production**.
+- **Policy race** (`modelling/bandits/simulate.py`): random, fit-only, greedy, Beta Thompson, LinUCB and LinTS, compared on matches per brief **and** fairness of exposure across artists, including a cold-start wave of new artists.
+- **Off-policy evaluation** (`modelling/experiments/ope.py`): IPS, SNIPS, direct method and doubly robust estimators answer "what if we had shown another ranker?" from the logged propensities alone, with no A/B test.
+- **mSPRT check** (`modelling/experiments/msprt.py`): an A/A peeking simulation showing the false-positive rate stays at α; the TypeScript port is checked against it.
+
+The live ranker uses an offline prior for its shared weights (a weekend of traffic can't move them) and learns only each artist's responsiveness online. With real traffic, the logged propensities let us refit and evaluate new rankers off-policy before testing them live.
 
 ## Business model
 
