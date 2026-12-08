@@ -207,7 +207,7 @@ OPE (IPS / doubly robust) of other rankers stays separate: it uses the LinTS slo
 
 Libraries checked for the always-valid readout (Sun ~02:00): no maintained JS library exists (npm only has 0.0.x / 0.1.x packages), so the live readout keeps the ~30-line mSPRT in `web/lib/server/stats.ts`, validated against the Python reference. In Python, `spotify-confidence` 4.1.0 (Spotify, Feb 2026) offers group sequential tests, and `savvi` 0.3.1 (anytime-valid, Oct 2024) offers multinomial/Bernoulli-process tests. Use them for offline readouts and cross-checks rather than extending our own code.
 
-**Next: the experiments console (frontend, proposed, not built).** `/admin/experiments` today is a read-only readout. The console version, next to the health dashboard (`/admin/health`, block 10), not inside it:
+**Experiments console (built Sun morning).** List at `/admin/experiments`, detail at `/admin/experiments/<key>`: verdict banner, KPI tiles, the difference over time with its always-valid band (plain SVG, ported from the mobile-gaming-case LiftChart), metrics with interval bars, guardrails, controls + change log, and clearly labelled **simulated replays** ("real effect", "no effect / A/A", with the naive-peeking stop marked). Original proposal: The console version, next to the health dashboard (`/admin/health`, block 10), not inside it:
 
 | Piece | What the admin sees / does | Needs |
 |---|---|---|
@@ -224,6 +224,12 @@ Realistic 3D room previews are **overkill and risk misleading buyers**. The usef
 - **Optional Gemini pass** to match lighting and shadow, with a visible label: "AI preview. Colours and lighting are approximate; size is to scale."
 - **Only for existing pieces whose makers opted in.** Do **not** generate "a painting in this artist's style" for commissions. That is the one thing that would upset artists and the jury.
 - Works for paintings and prints; for ceramics and furniture show dimensions next to a familiar object instead.
+
+### 11b. Learning from buyer behaviour + quick intake (proposed Sun morning, after the console)
+Today the ranker learns only from the artist side (accept / decline). Next:
+- **Buyer-side signal:** which of the 3 suggestions the buyer actually picks (`brief_sent.properties.from_slate` + the request rows), profile views from a suggestion, searches. Model each pair as P(buyer picks) × P(artist accepts), as reciprocal recommenders do (LinkedIn, dating, job boards).
+- **Quick intake:** 2-3 taps before or inside the brief (what kind of piece, budget band, who it's for), each one optional and skippable. These feed Gemini's fit score and the hard filters (budget, deadline), and they make the budget / lead-time features from the offline model usable live.
+- **Weights in Supabase:** refit the shared weights offline (Python) and store the snapshot in a table the ranker reads, instead of constants in code.
 
 ### 12b. Demo mode (proposed Sun ~02:00, to do after the experimentation work)
 Example artists and real artists never share a page. A **per-viewer switch** decides which world you see:

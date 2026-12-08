@@ -10,6 +10,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           <Link href="/admin" className="font-headline-sm text-headline-sm">Mecenas <span className="font-label-md text-label-md uppercase tracking-widest opacity-70">Admin</span></Link>
           <nav className="flex items-center gap-space-md">
             <Link href="/" className={link}>Marketplace</Link>
+            <Link href="/admin/experiments" className={link}>Experiments</Link>
             <Link href="/studio" className={link}>Studio</Link>
             <form action="/auth/signout" method="post"><button className={link}>Sign out</button></form>
           </nav>

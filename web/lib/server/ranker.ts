@@ -9,8 +9,7 @@
 // The maker effect u (how responsive this artist is) is learned live from their answered requests, shrunk to 0.
 // New artists start at u = 0 with wide uncertainty, so Thompson sampling gives them exposure.
 import { createAdminSupabase } from "@/lib/server/supabase";
-import { getVariant, hash } from "@/lib/server/experiments";
-import { getExperiment } from "@/lib/shared/experiments";
+import { hash, liveExperiment, variantFor } from "@/lib/server/experiments";
 
 // Which visitors get which ranker is experiment "ranker" in web/lib/shared/experiments.ts
 // (assigned by a hash of the anon id, fixed per visitor, never adaptive).
@@ -171,7 +170,8 @@ export async function rankSlate(inputs: RankInput[], k = SLATE_SIZE, unit: strin
   const states = await makerStates(inputs);
   let eligible = inputs.filter((c) => states.get(c.id)!.loadRatio < 1);
   if (eligible.length === 0) eligible = inputs;
-  const policy = getVariant("ranker", unit);
+  const exp = await liveExperiment("ranker");
+  const policy = variantFor(exp, unit);
   const { slate, propensity, score } =
     policy === HOLDOUT_POLICY
       ? fitSlate(
@@ -190,7 +190,7 @@ export async function rankSlate(inputs: RankInput[], k = SLATE_SIZE, unit: strin
   );
   return {
     policy,
-    holdout_share: getExperiment("ranker")!.variants.find((v) => v.key === HOLDOUT_POLICY)?.weight ?? 0,
+    holdout_share: exp.variants.find((v) => v.key === HOLDOUT_POLICY)?.weight ?? 0,
     posterior_version: version,
     n_eligible: eligible.length,
     k,

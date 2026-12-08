@@ -226,6 +226,60 @@ export type Database = {
         }
         Relationships: []
       }
+      experiment_changes: {
+        Row: {
+          change: Json
+          changed_by: string | null
+          created_at: string
+          id: string
+          key: string
+          reason: string | null
+        }
+        Insert: {
+          change: Json
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          key: string
+          reason?: string | null
+        }
+        Update: {
+          change?: Json
+          changed_by?: string | null
+          created_at?: string
+          id?: string
+          key?: string
+          reason?: string | null
+        }
+        Relationships: []
+      }
+      experiment_settings: {
+        Row: {
+          key: string
+          started_at: string | null
+          status: string
+          updated_at: string
+          updated_by: string | null
+          weights: Json
+        }
+        Insert: {
+          key: string
+          started_at?: string | null
+          status: string
+          updated_at?: string
+          updated_by?: string | null
+          weights: Json
+        }
+        Update: {
+          key?: string
+          started_at?: string | null
+          status?: string
+          updated_at?: string
+          updated_by?: string | null
+          weights?: Json
+        }
+        Relationships: []
+      }
       maker_categories: {
         Row: {
           category_id: string

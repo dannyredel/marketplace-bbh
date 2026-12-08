@@ -100,11 +100,11 @@ export async function readExperiment(exp: Experiment): Promise<ExperimentReadout
     return null;
   };
   const readMetric = (m: MetricKey) => {
-    const ys = units.map((u) => ({ arm: u.arm, y: outcome(m, u) }));
+    const ys = units.map((u) => ({ arm: u.arm, y: outcome(m, u), at: u.at }));
     const pending: [number, number] = [0, 0];
     for (const y of ys) if (y.y === null) pending[y.arm] += 1;
     const r = sequentialReadout(
-      ys.filter((y) => y.y !== null) as { arm: 0 | 1; y: number }[],
+      ys.filter((y) => y.y !== null) as { arm: 0 | 1; y: number; at: string }[],
       exp.tau,
       exp.alpha,
       METRICS[m].higherIsBetter,
